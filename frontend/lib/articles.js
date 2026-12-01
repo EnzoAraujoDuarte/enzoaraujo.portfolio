@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 
+import { highlight } from './highlight';
 import { t } from '../locales/translations';
 
 const ARTICLES_DIR = path.join(process.cwd(), 'content', 'articles');
@@ -93,7 +94,7 @@ function enhance(html, locale) {
     (match, language, code) =>
       `<div class="code-block"><div class="code-bar"><span>${language ?? 'code'}</span>` +
       `<button type="button" data-copy data-copied="${copied}">${copy}</button></div>` +
-      `<pre><code${language ? ` class="language-${language}"` : ''}>${code}</code></pre></div>`
+      `<pre><code${language ? ` class="language-${language}"` : ''}>${highlight(code, language)}</code></pre></div>`
   );
 
   return { html: withCode, headings };

@@ -1,3 +1,6 @@
+// The visitor's words go into an HTML email, so they must not be able to add markup to it.
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -36,16 +39,16 @@ export default async function handler(req, res) {
         replyTo: email,
         subject: `Portfolio Contact: ${subject}`,
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-            <h2 style="color: #9333ea;">Nova mensagem do portfólio</h2>
+          <div style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #ff4d1c;">Nova mensagem do portfólio</h2>
             <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
-              <p><strong>Nome:</strong> ${name}</p>
-              <p><strong>E-mail:</strong> ${email}</p>
-              <p><strong>Assunto:</strong> ${subject}</p>
+              <p><strong>Nome:</strong> ${escapeHtml(name)}</p>
+              <p><strong>E-mail:</strong> ${escapeHtml(email)}</p>
+              <p><strong>Assunto:</strong> ${escapeHtml(subject)}</p>
             </div>
             <div style="background: #ffffff; padding: 20px; border: 1px solid #e5e5e5; border-radius: 8px;">
               <h3 style="color: #333;">Mensagem:</h3>
-              <p style="color: #666; white-space: pre-wrap;">${message}</p>
+              <p style="color: #666; white-space: pre-wrap;">${escapeHtml(message)}</p>
             </div>
           </div>
         `,

@@ -19,7 +19,17 @@ export default function ArticleContents({ headings, variant }) {
       { rootMargin: '-20% 0px -70% 0px' }
     );
     nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+
+    // The last section may never reach the observed band when the page ends first, so at the very bottom it wins.
+    const onScroll = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) setActive(nodes[nodes.length - 1].id);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [headings]);
 
   if (headings.length < 3) return null;
