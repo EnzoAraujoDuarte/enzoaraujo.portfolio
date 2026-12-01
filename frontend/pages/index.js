@@ -9,6 +9,7 @@ import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
 import PracticeSection from '../components/home/PracticeSection';
 import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
+import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getArticleSummaries } from '../lib/articles';
 import { formatArticleDate } from '../utils/dateUtils';
@@ -339,6 +340,7 @@ export default function Home({ latestArticle }) {
   const rootRef = useRef(null);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
+  const localeMeta = useLocaleMeta('/');
 
   const cvFile = isEnglish ? '/Images/Curriculo EN-US.pdf' : '/Images/Curriculo PT-BR.pdf';
 
@@ -384,12 +386,11 @@ export default function Home({ latestArticle }) {
         <title>{metaTitle}</title>
         <meta name="description" content={stripAccent(t('home.meta.description', language))} />
         <meta name="author" content="Enzo Araujo Duarte" />
-        <link rel="canonical" href="https://enzoaraujo.site" />
+        {localeMeta}
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content={metaTitle} />
         <meta property="og:description" content={stripAccent(t('home.meta.description', language))} />
-        <meta property="og:url" content="https://enzoaraujo.site" />
         <meta property="og:site_name" content="Enzo Araujo Duarte" />
         <meta property="og:locale" content={isEnglish ? 'en_US' : 'pt_BR'} />
 

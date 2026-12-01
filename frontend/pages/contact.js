@@ -3,6 +3,7 @@ import Layout from '../components/layout/Layout';
 import { useReveal } from '../hooks/useReveal';
 import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight } from 'react-icons/fi';
 import { useLanguage } from '../hooks/useLanguage';
+import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
 import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
@@ -13,6 +14,7 @@ export default function Contact() {
   useReveal(rootRef);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
+  const localeMeta = useLocaleMeta('/contact');
 
   const pageTitle = isEnglish
     ? 'Contact | Enzo Araujo Duarte — Software Developer'
@@ -55,13 +57,12 @@ export default function Contact() {
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <link rel="canonical" href="https://enzoaraujo.site/contact" />
+        {localeMeta}
 
         {/* Open Graph */}
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content="https://enzoaraujo.site/contact" />
         <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />

@@ -7,6 +7,7 @@ import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
 import PageBackdrop from '../../components/layout/PageBackdrop';
 import { useLanguage } from '../../hooks/useLanguage';
+import { useLocaleMeta } from '../../lib/seo';
 import { t } from '../../locales/translations';
 import { getArticleSummaries } from '../../lib/articles';
 import { formatArticleDate } from '../../utils/dateUtils';
@@ -16,6 +17,7 @@ export default function Blog({ articles }) {
   useReveal(rootRef);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
+  const localeMeta = useLocaleMeta('/blog');
 
   const pageTitle = isEnglish
     ? 'Writing | Enzo Araujo Duarte'
@@ -27,11 +29,10 @@ export default function Blog({ articles }) {
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={t('blog.meta.description', language)} />
-        <link rel="canonical" href="https://enzoaraujo.site/blog" />
+        {localeMeta}
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={t('blog.meta.description', language)} />
-        <meta property="og:url" content="https://enzoaraujo.site/blog" />
         <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />

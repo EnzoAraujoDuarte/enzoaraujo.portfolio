@@ -9,16 +9,19 @@ import PageBackdrop from '../../components/layout/PageBackdrop';
 import ReadingProgress from '../../components/blog/ReadingProgress';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
-import { getArticle, getArticleSlugs } from '../../lib/articles';
+import { getArticle, getArticleLocales, getArticleSlugs } from '../../lib/articles';
+import { useLocaleMeta, useLocalizedUrl } from '../../lib/seo';
 import { formatArticleDate } from '../../utils/dateUtils';
 
-export default function Article({ article }) {
+export default function Article({ article, availableLocales }) {
   const rootRef = useRef(null);
   useReveal(rootRef);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
 
-  const canonical = `https://enzoaraujo.site/blog/${article.slug}`;
+  const path = `/blog/${article.slug}`;
+  const canonical = useLocalizedUrl(path);
+  const localeMeta = useLocaleMeta(path, availableLocales);
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -36,11 +39,10 @@ export default function Article({ article }) {
       <Head>
         <title>{`${article.title} | Enzo Araujo Duarte`}</title>
         <meta name="description" content={article.description} />
-        <link rel="canonical" href={canonical} />
+        {localeMeta}
         <meta property="og:type" content="article" />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.description} />
-        <meta property="og:url" content={canonical} />
         <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -142,9 +144,9 @@ export function getStaticPaths({ locales }) {
   };
 }
 
-export function getStaticProps({ params, locale }) {
+export function getStaticProps({ params, locale, locales }) {
   const article = getArticle(params.slug, locale);
   if (!article) return { notFound: true };
 
-  return { props: { article } };
+  return { props: { article, availableLocales: getArticleLocales(params.slug, locales) } };
 }

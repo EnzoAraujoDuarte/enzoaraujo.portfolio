@@ -1,39 +1,48 @@
-import { getArticleSummaries } from '../lib/articles';
+import { getArticleLocales, getArticleSummaries } from '../lib/articles';
+import { localeUrl } from '../lib/seo';
 
-const SITE_URL = 'https://enzoaraujo.site';
-const DEFAULT_LOCALE = 'pt-BR';
-
-function localeUrl(path, locale) {
-  const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`;
-  return `${SITE_URL}${prefix}${path}`;
-}
-
-function urlEntry(path, locales, lastmod, priority) {
-  const alternates = locales
+/**
+ * One entry per language version. Each lists every version, itself included,
+ * which is what search engines expect of hreflang annotations.
+ */
+function urlEntries(path, locales, defaultLocale, lastmod, priority) {
+  const fallbackLocale = locales.includes(defaultLocale) ? defaultLocale : locales[0];
+  const alternates = [
+    ...locales.map((locale) => ({ hreflang: locale, href: localeUrl(path, locale, defaultLocale) })),
+    { hreflang: 'x-default', href: localeUrl(path, fallbackLocale, defaultLocale) },
+  ]
     .map(
-      (locale) =>
-        `    <xhtml:link rel="alternate" hreflang="${locale}" href="${localeUrl(path, locale)}"/>`
+      ({ hreflang, href }) =>
+        `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`
     )
     .join('\n');
 
-  return `  <url>
-    <loc>${localeUrl(path, DEFAULT_LOCALE)}</loc>
+  return locales.map(
+    (locale) => `  <url>
+    <loc>${localeUrl(path, locale, defaultLocale)}</loc>
 ${alternates}
     <lastmod>${lastmod}</lastmod>
     <priority>${priority}</priority>
-  </url>`;
+  </url>`
+  );
 }
 
-export function getServerSideProps({ res, locales }) {
+export function getServerSideProps({ res, locales, defaultLocale }) {
   const today = new Date().toISOString().slice(0, 10);
 
   const pages = [
-    urlEntry('/', locales, today, '1.0'),
-    urlEntry('/about', locales, today, '0.9'),
-    urlEntry('/blog', locales, today, '0.8'),
-    urlEntry('/contact', locales, today, '0.6'),
-    ...getArticleSummaries(DEFAULT_LOCALE).map((article) =>
-      urlEntry(`/blog/${article.slug}`, locales, article.date, '0.7')
+    ...urlEntries('/', locales, defaultLocale, today, '1.0'),
+    ...urlEntries('/about', locales, defaultLocale, today, '0.9'),
+    ...urlEntries('/blog', locales, defaultLocale, today, '0.8'),
+    ...urlEntries('/contact', locales, defaultLocale, today, '0.6'),
+    ...getArticleSummaries(defaultLocale).flatMap((article) =>
+      urlEntries(
+        `/blog/${article.slug}`,
+        getArticleLocales(article.slug, locales),
+        defaultLocale,
+        article.date,
+        '0.7'
+      )
     ),
   ];
 

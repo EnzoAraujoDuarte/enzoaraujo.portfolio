@@ -13,6 +13,7 @@ import CareerTimeline from '../components/about/CareerTimeline';
 import SkillDomainCard from '../components/about/SkillDomainCard';
 import ProjectCard from '../components/about/ProjectCard';
 import { useLanguage } from '../hooks/useLanguage';
+import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getCareer, getSkillDomains, getEducation, getLanguages } from '../components/about/data';
 import { getProjects } from '../components/about/projects';
@@ -266,8 +267,9 @@ export default function About() {
   const rootRef = useRef(null);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
+  const localeMeta = useLocaleMeta('/about');
 
-  const career = useMemo(() => getCareer(isEnglish), [isEnglish]);
+  const career =useMemo(() => getCareer(isEnglish), [isEnglish]);
   const skillDomains = useMemo(() => getSkillDomains(isEnglish), [isEnglish]);
   const projects = useMemo(() => getProjects(isEnglish), [isEnglish]);
 
@@ -286,12 +288,11 @@ export default function About() {
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <link rel="canonical" href="https://enzoaraujo.site/about" />
+        {localeMeta}
 
         <meta property="og:type" content="profile" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
-        <meta property="og:url" content="https://enzoaraujo.site/about" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
