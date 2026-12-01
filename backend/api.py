@@ -121,30 +121,6 @@ async def create_thread(request: Request) -> Dict[str, Any]:
     return {"thread": ThreadObj(thread_id=thread_id, created_at=created_at, values={"messages": []}).model_dump()}
 
 
-@app.get("/threads")
-async def list_threads() -> Dict[str, Any]:
-    threads = []
-    for tid, data in sorted(threads_store.items(), key=lambda x: x[1].get("created_at", ""), reverse=True):
-        threads.append({
-            "thread_id": tid,
-            "created_at": data.get("created_at"),
-            "values": {"messages": data.get("messages", [])}
-        })
-    return {"threads": threads[:50]}
-
-
-@app.get("/threads/{thread_id}")
-async def get_thread(thread_id: str) -> Dict[str, Any]:
-    if thread_id not in threads_store:
-        raise HTTPException(status_code=404, detail="Thread not found")
-    data = threads_store[thread_id]
-    return {"thread": {
-        "thread_id": thread_id,
-        "created_at": data.get("created_at"),
-        "values": {"messages": data.get("messages", [])}
-    }}
-
-
 @app.post("/threads/{thread_id}/runs/stream")
 async def run_and_stream(thread_id: str, body: RunRequest, request: Request):
     refused = limits.check(limits.client_ip(request))
