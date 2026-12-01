@@ -172,6 +172,137 @@
     shadow-md hover:shadow-lg border border-ember hover:border-ember-bright;
   }
 
+  /*
+   * The one rounded surface. A plain box with a radius is the default of every template, so cards,
+   * panels and bubbles here are made of layers: a top edge that catches the light, a dark lower edge, a
+   * hairline, a shadow that sits it on the page, a little grain, and a squircle corner (continuous
+   * curvature) where the browser supports it. Interactive ones heat up toward ember on hover.
+   */
+  .surface {
+    --surface-radius: 1.5rem;
+    position: relative;
+    isolation: isolate;
+    border-radius: var(--surface-radius);
+    background:
+      linear-gradient(180deg, rgba(var(--bone), 0.06), rgba(var(--bone), 0) 42%),
+      rgb(var(--graphite));
+    box-shadow:
+      inset 0 1px 0 rgba(var(--bone), 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(var(--bone), 0.07),
+      0 28px 48px -30px rgba(0, 0, 0, 0.95);
+  }
+
+  .surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-image: url('/Images/art/grain-256.png');
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  @supports (corner-shape: squircle) {
+    .surface {
+      corner-shape: squircle;
+      border-radius: calc(var(--surface-radius) * 1.7);
+    }
+  }
+
+  .surface-interactive {
+    transition: box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .surface-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(var(--ember), 0.45),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(var(--ember), 0.4),
+      0 0 44px -14px rgba(var(--ember), 0.4),
+      0 28px 48px -30px rgba(0, 0, 0, 0.95);
+  }
+
+  .surface-bubble {
+    --surface-radius: 0.9rem;
+  }
+
+  /* A field is carved into its surface, not drawn on top of it. */
+  .field {
+    border: 1px solid rgba(var(--bone), 0.09);
+    border-radius: 0.9rem;
+    background: rgba(var(--ink), 0.7);
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(var(--bone), 0.06);
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+
+  @supports (corner-shape: squircle) {
+    .field {
+      corner-shape: squircle;
+      border-radius: 1.5rem;
+    }
+  }
+
+  /* Buttons: a lit top edge and a weighted bottom, so they read as objects you press. */
+  .cta {
+    background: linear-gradient(180deg, #ff6a3d 0%, #ff4d1c 55%, #e8420f 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.38),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 10px 22px -10px rgba(var(--ember), 0.75);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s;
+  }
+
+  .cta:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 14px 28px -10px rgba(var(--ember), 0.85);
+  }
+
+  .cta:active {
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(0, 0, 0, 0.4),
+      0 4px 10px -6px rgba(var(--ember), 0.6);
+  }
+
+  .cta-ghost {
+    background: linear-gradient(180deg, rgba(var(--bone), 0.08), rgba(var(--bone), 0.02));
+    box-shadow:
+      inset 0 1px 0 rgba(var(--bone), 0.12),
+      0 0 0 1px rgba(var(--bone), 0.14);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, color 0.2s;
+  }
+
+  .cta-ghost:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(var(--ember), 0.4),
+      0 0 0 1px rgba(var(--ember), 0.55),
+      0 10px 24px -12px rgba(var(--ember), 0.5);
+  }
+
+  .cta-ghost:active {
+    transform: translateY(1px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .surface-interactive:hover,
+    .cta:hover,
+    .cta-ghost:hover {
+      transform: none;
+    }
+  }
+
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

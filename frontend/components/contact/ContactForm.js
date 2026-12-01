@@ -95,10 +95,9 @@ export default function ContactForm() {
   };
 
   const inputClasses = (fieldName) => `
-    w-full pl-12 pr-4 py-3.5 rounded-xl border-2 transition-colors duration-200
-    bg-graphite/60 text-bone
-    placeholder:text-ash
-    focus:outline-none focus:bg-graphite
+    field w-full pl-12 pr-4 py-3.5
+    text-bone placeholder:text-ash
+    focus:outline-none
     ${errors[fieldName]
       ? 'border-ember focus:border-ember focus:ring-4 focus:ring-ember/10'
       : focusedField === fieldName
@@ -243,10 +242,9 @@ export default function ContactForm() {
             onBlur={() => setFocusedField(null)}
             rows={5}
             className={`
-              w-full pl-12 pr-4 py-3.5 rounded-xl border-2 transition-colors duration-200
-              bg-graphite/60 text-bone
-              placeholder:text-ash
-              focus:outline-none focus:bg-ink resize-none
+              field w-full pl-12 pr-4 py-3.5
+              text-bone placeholder:text-ash
+              focus:outline-none resize-none
               ${errors.message
                 ? 'border-ember focus:border-ember focus:ring-4 focus:ring-ember/10'
                 : focusedField === 'message'
@@ -316,10 +314,9 @@ export default function ContactForm() {
         className={`
           w-full py-4 px-6 rounded-full font-semibold text-ink
           flex items-center justify-center gap-2.5
-          transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.98]
           ${isSubmitting
-            ? 'bg-ember/70 cursor-not-allowed'
-            : 'bg-ember hover:bg-ember-bright hover:shadow-lg hover:shadow-ember/25'
+            ? 'cta opacity-70 cursor-not-allowed'
+            : 'cta'
           }
         `}
       >

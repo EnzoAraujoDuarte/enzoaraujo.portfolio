@@ -105,7 +105,7 @@ export default function Contact() {
               {/* Form Section - Takes 3 columns */}
               <div data-reveal
                 className="laptop:col-span-3">
-                <div className="bg-graphite/80 backdrop-blur-sm rounded-2xl shadow-xl p-6 tablet:p-8 border border-bone/10">
+                <div className="surface p-6 tablet:p-8">
                   <div className="mb-6">
                     <h2 className="text-2xl font-bold text-bone mb-2">
                       {t('contact.form.title', language)}
@@ -133,7 +133,7 @@ export default function Contact() {
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group flex items-center gap-4 p-4 bg-graphite/60 backdrop-blur-sm rounded-2xl border border-bone/10 transition-all duration-300 hover:shadow-lg hover:border-transparent ${item.bgColor}`}>
+                        className={`surface surface-interactive group flex items-center gap-4 p-4 [--surface-radius:1.1rem] ${item.bgColor}`}>
                         <div className={`flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-graphite text-bone/55 text-2xl transition-colors duration-300 ${item.color}`}>
                           {item.icon}
                         </div>
@@ -153,7 +153,7 @@ export default function Contact() {
 
                 {/* Additional Info Card */}
                 <div data-reveal
-                  className="rounded-2xl border border-bone/[0.08] bg-graphite/60 p-6">
+                  className="surface p-6">
                   <h3 className="mb-3 font-display font-semibold text-bone">
                     {isEnglish ? 'Available for' : 'Disponível para'}
                   </h3>

@@ -146,7 +146,7 @@ function Hero({ language, cvFile }) {
           <MagneticButton>
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-ember text-ink text-sm tablet:text-base font-medium hover:bg-ember-bright transition-colors duration-200"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-medium"
             >
               {t('home.cta.button', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -158,7 +158,7 @@ function Hero({ language, cvFile }) {
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-bone/[0.06] backdrop-blur-sm border border-bone/15 text-bone text-sm tablet:text-base font-medium hover:bg-bone/[0.12] transition-colors duration-200"
+            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full cta-ghost text-bone text-sm tablet:text-base font-medium"
           >
             <FiDownload className="w-4 h-4" />
             {t('home.cta.cv', language)}
@@ -312,7 +312,7 @@ function ClosingCallToAction({ language }) {
   return (
     <section className="container section-tail">
       <div data-reveal
-        className="relative overflow-hidden rounded-3xl border border-bone/[0.08] bg-graphite px-8 py-14 tablet:px-14 tablet:py-20">
+        className="surface relative overflow-hidden [--surface-radius:2rem] px-8 py-14 tablet:px-14 tablet:py-20">
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-ember/15 blur-3xl pointer-events-none" />
 
         <div className="relative max-w-2xl">
@@ -327,7 +327,7 @@ function ClosingCallToAction({ language }) {
           <MagneticButton className="mt-9">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-ember text-ink text-sm tablet:text-base font-semibold hover:bg-ember-bright transition-colors duration-200"
+              className="group inline-flex items-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-semibold"
             >
               {t('home.cta.button', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
