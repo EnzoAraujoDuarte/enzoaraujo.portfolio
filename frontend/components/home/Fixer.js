@@ -87,8 +87,8 @@ function burst(stage, x, y, color, count, reach) {
 }
 
 /**
- * Gambiarra, the hero mascot: a dwarf who fixes what breaks, and who grows with
- * every fix the visitor asks of him. Four forms, from the Gambiarra Apprentice
+ * Kludge (Gambiarra in pt-BR), the hero mascot: a dwarf who fixes what breaks, and who grows with
+ * every fix the visitor asks of him. Four forms, from the Kludge Apprentice
  * to Atlas Sudo, the architect.
  *
  * He is a stack of cut-out layers over a scene, not a video: the head turns
@@ -385,9 +385,9 @@ export default function Fixer() {
 
       <div
         ref={stageRef}
-        className="relative aspect-[3/4] w-24 overflow-hidden rounded-2xl border border-bone/20 bg-ink shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] tablet:w-44 laptop:w-60 desktop:w-64"
+        className="relative aspect-[3/4] w-24 tablet:w-44 laptop:w-60 desktop:w-64"
       >
-        <div ref={sceneRef} aria-hidden="true" className="absolute -inset-[3%]">
+        <div ref={sceneRef} aria-hidden="true" className="absolute -inset-[3%] opacity-60" style={SCENE_FADE}>
           <Image
             src={sceneAsset(level)}
             alt=""
@@ -460,21 +460,9 @@ export default function Fixer() {
           </div>
         </button>
 
-        <span ref={flashRef} aria-hidden="true" className="pointer-events-none absolute inset-0 bg-white opacity-0" />
+        <span ref={flashRef} aria-hidden="true" className="pointer-events-none absolute -inset-[10%] bg-[radial-gradient(closest-side,rgba(255,255,255,0.95),transparent)] opacity-0" />
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-2 tablet:p-3">
-          <span className="rounded-full border border-bone/20 bg-ink/70 px-2 py-0.5 font-mono text-[9px] uppercase tracking-meta text-bone backdrop-blur-sm tablet:text-[10px]">
-            {t('fixer.level', language)} {level}
-            {level === MAX_LEVEL ? ` · ${t('fixer.max', language)}` : ''}
-          </span>
-          <span className="hidden truncate rounded-full border border-bone/20 bg-ink/70 px-2 py-0.5 font-mono text-[10px] text-bone backdrop-blur-sm tablet:block">
-            {stageName}
-          </span>
-        </div>
-
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-2 bottom-2 h-1 overflow-hidden rounded-full bg-ink/60 tablet:inset-x-3 tablet:bottom-3">
-          <div className="h-full origin-left rounded-full bg-ember transition-transform duration-500" style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
-        </div>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-[18%] bottom-[1.5%] h-[4%] rounded-[50%] bg-ember/30 blur-md" />
 
         {banner ? (
           <div className="pointer-events-none absolute inset-x-2 bottom-6 rounded-xl border border-bone/25 bg-ink/90 px-3 py-2 text-center backdrop-blur-sm tablet:bottom-8">
@@ -486,9 +474,26 @@ export default function Fixer() {
           </div>
         ) : null}
       </div>
+
+      <div aria-hidden="true" className="flex w-24 flex-col gap-1.5 tablet:w-44 laptop:w-60 desktop:w-64">
+        <div className="h-px w-full overflow-hidden bg-bone/15">
+          <div className="h-full origin-left bg-ember transition-transform duration-500" style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
+        </div>
+        <p className="font-mono text-[9px] uppercase tracking-meta text-ash tablet:text-[10px]">
+          {t('fixer.level', language)} {level}
+          {level === MAX_LEVEL ? ` · ${t('fixer.max', language)}` : ''}
+          <span className="hidden tablet:inline"> — {stageName}</span>
+        </p>
+      </div>
     </div>
   );
 }
+
+// The scene is not a framed picture: it dissolves into the hero around him.
+const SCENE_FADE = {
+  WebkitMaskImage: 'radial-gradient(ellipse 62% 58% at 50% 52%, #000 25%, transparent 100%)',
+  maskImage: 'radial-gradient(ellipse 62% 58% at 50% 52%, #000 25%, transparent 100%)',
+};
 
 function Ambient({ level }) {
   return (

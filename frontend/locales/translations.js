@@ -131,11 +131,11 @@ const translations = {
     'home.scroll': 'Scroll to see more',
 
     // Gambiarra, the hero mascot that evolves with the visitor's help
-    'fixer.aria': 'Tap Gambiarra to repair the page background and help him evolve',
+    'fixer.aria': 'Tap Kludge to repair the page background and help him evolve',
     'fixer.level': 'Lv.',
     'fixer.max': 'MAX',
-    'fixer.stage1': 'Gambiarra Apprentice',
-    'fixer.stage2': 'Gambiarra Master',
+    'fixer.stage1': 'Kludge Apprentice',
+    'fixer.stage2': 'Kludge Master',
     'fixer.stage3': 'PR Electrician',
     'fixer.stage4': 'Atlas Sudo',
     'fixer.stage4.title': 'the Architect Who Carries the System on His Back',
