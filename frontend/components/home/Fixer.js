@@ -14,6 +14,11 @@ import {
   levelForXp,
 } from '../../lib/fixer';
 
+// What he says to someone who keeps poking him at max level, in order. The one that asks for a high five waits for the next touch.
+const POKE_KEYS = ['fixer.max1', 'fixer.max2', 'fixer.max3', 'fixer.max4', 'fixer.max5'];
+const HIGH_FIVE_ASK_INDEX = POKE_KEYS.length - 1;
+const POKE_RESET_MS = 12000;
+const HIGH_FIVE_WINDOW_MS = 5000;
 const LINE_KEYS = ['fixer.line1', 'fixer.line2', 'fixer.line3', 'fixer.line4', 'fixer.line5'];
 const MAX_LEVEL = FIXER_LEVELS.length;
 const WAKE_AFTER_MS = 2600;
@@ -122,6 +127,8 @@ export default function Fixer() {
   const xpRef = useRef(0);
   const lastLineRef = useRef(null);
   const touchedRef = useRef(false);
+  const pokesRef = useRef({ count: 0, at: 0 });
+  const highFiveRef = useRef(0);
   const lineTimerRef = useRef(null);
   const bannerTimerRef = useRef(null);
 
@@ -310,6 +317,40 @@ export default function Fixer() {
       .add(announce, '-=0.5');
   };
 
+  const randomLine = () => {
+    const options = LINE_KEYS.filter((key) => key !== lastLineRef.current);
+    const key = options[Math.floor(Math.random() * options.length)];
+    lastLineRef.current = key;
+    return key;
+  };
+
+  // At max level he reacts to being poked: a greeting, annoyance, then a high five, and after that his usual lines.
+  const maxLevelLine = () => {
+    const now = performance.now();
+    if (now < highFiveRef.current) {
+      highFiveRef.current = 0;
+      pokesRef.current = { count: 0, at: now };
+      const stage = stageRef.current;
+      burst(stage, stage.offsetWidth * 0.8, stage.offsetHeight * 0.42, '#ffd76a', 18, stage.offsetWidth * 0.5);
+      return 'fixer.five';
+    }
+    if (highFiveRef.current) {
+      highFiveRef.current = 0;
+      pokesRef.current = { count: 0, at: now };
+      return 'fixer.fiveMiss';
+    }
+    const poke = pokesRef.current;
+    poke.count = now - poke.at > POKE_RESET_MS ? 0 : poke.count;
+    poke.at = now;
+    const index = poke.count;
+    poke.count += 1;
+    if (index < POKE_KEYS.length) {
+      if (index === HIGH_FIVE_ASK_INDEX) highFiveRef.current = now + HIGH_FIVE_WINDOW_MS;
+      return POKE_KEYS[index];
+    }
+    return Math.random() < 0.5 ? 'fixer.maxline' : randomLine();
+  };
+
   const repair = (event) => {
     if (meditatingRef.current) {
       wake(false);
@@ -335,11 +376,7 @@ export default function Fixer() {
       } else {
         xpRef.current = nextXp;
         setXp(nextXp);
-        const options = LINE_KEYS.filter((key) => key !== lastLineRef.current);
-        if (nextLevel === MAX_LEVEL) options.push('fixer.maxline');
-        const key = options[Math.floor(Math.random() * options.length)];
-        lastLineRef.current = key;
-        say(t(key, language));
+        say(t(nextLevel === MAX_LEVEL ? maxLevelLine() : randomLine(), language));
       }
       busyRef.current = false;
     };
