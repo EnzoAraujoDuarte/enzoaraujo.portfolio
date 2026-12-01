@@ -91,7 +91,7 @@ export default function Custom404() {
         </div>
 
         <div ref={figureRef} aria-hidden="true" className="relative aspect-[3/4] w-48 tablet:w-72 laptop:w-[26rem] shrink-0">
-          <HandNote arrow="down-right" rotate={-6} delay={1.2} className="absolute -left-4 top-2 hidden tablet:block laptop:-left-14 laptop:top-10">
+          <HandNote arrow="right" rotate={-6} delay={1.2} className="absolute left-2 top-10 hidden tablet:block">
             {t('craft.notfound', language)}
           </HandNote>
           <Image src={`/fixer/l${level}-rise.webp`} alt="" width={896} height={1200} unoptimized priority draggable={false} className="h-full w-full select-none" />

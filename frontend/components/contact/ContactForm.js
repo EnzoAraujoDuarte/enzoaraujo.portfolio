@@ -132,7 +132,7 @@ export default function ContactForm() {
     return (
       <div role="status" className="flex flex-col items-center py-6 text-center">
         <div className="relative aspect-[3/4] w-40">
-          <HandNote arrow="down-right" rotate={-6} delay={0.6} className="absolute -left-10 top-4">
+          <HandNote arrow="right" rotate={-6} delay={0.6} className="absolute right-[calc(100%+2.5rem)] top-8">
             {t('craft.received', language)}
           </HandNote>
           <Image

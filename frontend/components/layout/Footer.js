@@ -78,7 +78,7 @@ export default function Footer() {
         <div data-reveal
           className="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_auto] gap-12 laptop:gap-20">
           <div className="relative">
-            <HandNote arrow="down-left" rotate={5} delay={0.8} className="absolute -top-8 right-0 hidden laptop:block">
+            <HandNote arrow="right" rotate={-3} delay={0.8} className="absolute bottom-full right-[5.5rem] mb-6 hidden laptop:block">
               {t('craft.footer', language)}
             </HandNote>
             <Link href="/contact" className="group inline-block">

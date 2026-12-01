@@ -641,7 +641,7 @@ export default function Fixer() {
         <Ambient level={level} />
 
         {xp === 0 ? (
-          <HandNote arrow="down-right" rotate={-6} delay={2.4} className="absolute -left-24 top-[64%] hidden tablet:block laptop:-left-28">
+          <HandNote arrow="right" rotate={-6} delay={2.4} className="absolute right-[calc(100%+4.5rem)] top-[62%] hidden tablet:block">
             {t('craft.poke', language)}
           </HandNote>
         ) : null}

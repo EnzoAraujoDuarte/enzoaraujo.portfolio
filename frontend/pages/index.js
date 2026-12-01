@@ -276,7 +276,7 @@ function LatestWriting({ article, language, isEnglish }) {
             <span className="text-xs text-ash">
               {article.readingMinutes} {t('blog.readingTime', language)}
             </span>
-            <HandNote arrow="down-right" rotate={-5} delay={0.8} className="hidden laptop:block laptop:mt-4">
+            <HandNote arrow="right" rotate={-5} delay={0.8} className="hidden laptop:block laptop:mt-4">
               {t('craft.latest', language)}
             </HandNote>
           </div>
@@ -337,7 +337,7 @@ function ClosingCallToAction({ language }) {
                 <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </MagneticButton>
-            <HandNote arrow="down-left" rotate={4} delay={0.8} className="-mt-3 hidden tablet:block">
+            <HandNote arrow="left" rotate={4} delay={0.8} className="-mt-3 ml-20 hidden tablet:block">
               {t('craft.cta', language)}
             </HandNote>
           </div>

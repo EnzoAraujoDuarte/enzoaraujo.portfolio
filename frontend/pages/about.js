@@ -64,7 +64,7 @@ function AboutHero({ language, isEnglish }) {
         ref={plateRef}
         className="group relative mx-auto w-full max-w-[19rem] flex-shrink-0 tablet:mx-0 tablet:max-w-[17rem] laptop:max-w-[21rem]"
       >
-        <HandNote arrow="down-right" rotate={-7} delay={1.6} className="absolute -left-24 top-8 z-10 hidden tablet:block">
+        <HandNote arrow={null} rotate={-7} className="absolute left-3 top-3 z-10 hidden tablet:block">
           {t('craft.about', language)}
         </HandNote>
         <div className="relative aspect-[4/5] overflow-hidden">
