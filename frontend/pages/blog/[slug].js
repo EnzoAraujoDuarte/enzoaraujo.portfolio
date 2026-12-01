@@ -121,16 +121,7 @@ export default function Article({ article, availableLocales }) {
               </p>
 
               {article.tags.length > 0 && (
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  {article.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-graphite text-bone/70"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="meta mt-6 text-bone/55">{article.tags.join(' / ')}</p>
               )}
 
               <div className="mt-10 h-px bg-bone/10" />

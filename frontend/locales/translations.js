@@ -162,6 +162,7 @@ const translations = {
     'footer.builtWith': 'Feito com Next.js — e reescrito algumas vezes',
 
     // 404 page
+    '404.title': 'Página não encontrada | Enzo Araujo Duarte',
     '404.heading': 'Esse link *quebrou*.',
     '404.description': 'Erro 404: a página não existe ou mudou de endereço. Dá para consertar com um toque.',
     '404.fix': 'Consertar e voltar ao início',
@@ -332,6 +333,7 @@ const translations = {
     'footer.builtWith': 'Built with Next.js — and rewritten a few times',
 
     // 404 page
+    '404.title': 'Page not found | Enzo Araujo Duarte',
     '404.heading': 'This link is *broken*.',
     '404.description': 'Error 404: the page does not exist or moved. One tap fixes it.',
     '404.fix': 'Fix it and go home',

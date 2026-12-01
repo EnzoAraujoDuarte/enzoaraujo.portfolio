@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -69,6 +70,10 @@ export default function Custom404() {
 
   return (
     <Layout>
+      <Head>
+        <title>{t('404.title', language)}</title>
+        <meta name="robots" content="noindex" />
+      </Head>
       <div ref={rootRef} className="container min-h-[calc(100svh-4rem)] flex flex-col-reverse items-center justify-center gap-10 py-24 laptop:flex-row laptop:justify-between laptop:gap-16">
         <div data-reveal className="max-w-xl text-center laptop:text-left">
           <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-display text-bone text-balance">
