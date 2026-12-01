@@ -1,9 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
+import { FIXER_STORAGE_KEY, levelForXp } from '../../lib/fixer';
+import { HandNote } from '../ui/HandNote';
 import { FiAlertCircle, FiCheck, FiFileText, FiMail, FiMessageSquare, FiSend, FiUser } from 'react-icons/fi';
 
 export default function ContactForm() {
@@ -21,6 +24,16 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
   const [focusedField, setFocusedField] = useState(null);
+
+  // The mascot at the form he has grown into, so the confirmation is his.
+  const savedLevel = () => {
+    try {
+      const xp = parseInt(window.localStorage.getItem(FIXER_STORAGE_KEY), 10);
+      return levelForXp(Number.isFinite(xp) ? xp : 0);
+    } catch {
+      return 1;
+    }
+  };
 
   const validate = () => {
     const newErrors = {};
@@ -82,7 +95,6 @@ export default function ContactForm() {
       if (response.ok) {
         setSubmitStatus('success');
         setFormData({ name: '', email: '', subject: '', message: '' });
-        setTimeout(() => setSubmitStatus(null), 5000);
       } else {
         setSubmitStatus('error');
       }
@@ -115,6 +127,46 @@ export default function ContactForm() {
         : 'text-ash'
     }
   `;
+
+  if (submitStatus === 'success') {
+    return (
+      <div role="status" className="flex flex-col items-center py-6 text-center">
+        <div className="relative aspect-[3/4] w-40">
+          <HandNote arrow="down-right" rotate={-6} delay={0.6} className="absolute -left-10 top-4">
+            {t('craft.received', language)}
+          </HandNote>
+          <Image
+            src={`/fixer/l${savedLevel()}-rise.webp`}
+            alt=""
+            width={896}
+            height={1200}
+            unoptimized
+            draggable={false}
+            className="h-full w-full select-none"
+          />
+        </div>
+        <h3 className="mt-4 font-display text-2xl font-semibold text-bone">{t('contact.form.sentTitle', language)}</h3>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-bone/70">{t('contact.form.success', language)}</p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="https://www.linkedin.com/in/enzo-araujo-duarte/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-ink"
+          >
+            LinkedIn
+          </a>
+          <button
+            type="button"
+            onClick={() => setSubmitStatus(null)}
+            className="cta-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-bone/80 hover:text-ember"
+          >
+            {t('contact.form.another', language)}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -272,35 +324,24 @@ export default function ContactForm() {
 
       {/* Status Messages */}
       <AnimatePresence>
-        {submitStatus === 'success' && (
-          <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className="p-4 bg-signal-ok/10 border border-signal-ok/30 rounded-xl flex items-center gap-3"
-          >
-            <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-signal-ok/10">
-              <FiCheck className="text-signal-ok" size={18} />
-            </div>
-            <p className="text-sm font-medium text-signal-ok">
-              {t('contact.form.success', language)}
-            </p>
-          </motion.div>
-        )}
-
         {submitStatus === 'error' && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className="p-4 bg-ember/10 border border-ember/30 rounded-xl flex items-center gap-3"
+            role="alert"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="surface surface-bubble flex items-start gap-3 p-4 [--surface-radius:1rem]"
           >
-            <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-ember/10">
-              <FiAlertCircle className="text-ember" size={18} />
+            <FiAlertCircle className="mt-0.5 flex-shrink-0 text-ember" size={18} />
+            <div className="text-sm leading-relaxed">
+              <p className="font-medium text-bone">{t('contact.form.error', language)}</p>
+              <p className="mt-1 text-bone/70">
+                {t('contact.form.errorFallback', language)}{' '}
+                <a href="mailto:araujoduarteenzo@gmail.com" className="font-semibold text-ember underline underline-offset-4 hover:text-ember-bright">
+                  araujoduarteenzo@gmail.com
+                </a>
+              </p>
             </div>
-            <p className="text-sm font-medium text-ember">
-              {t('contact.form.error', language)}
-            </p>
           </motion.div>
         )}
       </AnimatePresence>
