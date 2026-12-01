@@ -52,7 +52,7 @@ This file records what the code does today (2026-12-01), before the redesign in 
 
 **Creative North Star (proposed): "The Workbench"** — a dark shop where serious craft happens and a small comic character keeps fixing things in the corner. The page is quiet and exact; the mascot is the only loud thing.
 
-The surface is near-black with warm off-white text and a single orange-red ember accent. Headlines are a display grotesk with one word set in italic serif. A film grain overlay, a custom cursor, a route curtain and magnetic buttons are layered on top. There is a code-level contradiction to settle: `lib/motion.js` says "nothing overshoots and nothing bounces", while the mascot uses `elastic` and `back` easings on purpose. The redesign must decide whether the site has one motion voice or two: a precise one for the site and a comic one for the mascot.
+The surface is near-black with warm off-white text and a single orange-red ember accent. Headlines are a display grotesk with one word set in italic serif. A film grain overlay, a custom cursor, a route curtain and magnetic buttons are layered on top. The site has two motion voices, kept apart in `lib/motion.js`: `EASE` and `DURATION` for the interface (precise, decelerating, nothing overshoots; 100 to 300 ms for feedback, 400 ms for each half of the route wipe), and `PLAY` for characters only (the mascot may overshoot, wobble and snap). A non-character never bounces.
 
 **Key Characteristics:**
 - One accent colour, used sparingly.

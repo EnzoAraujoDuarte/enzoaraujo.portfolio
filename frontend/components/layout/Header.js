@@ -39,7 +39,7 @@ export default function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled
           ? 'bg-ink/50 backdrop-blur-md border-b border-bone/[0.06]'
           : 'bg-transparent border-b border-transparent'
@@ -84,7 +84,7 @@ export default function Header() {
 
                 {/* Indicador de página ativa */}
                 <span
-                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-ember rounded-full transition-all duration-300 ${
+                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-ember rounded-full transition-[width,background-color] duration-300 ${
                     isActive(item.href)
                       ? 'w-6'
                       : 'w-0 group-hover:w-4 group-hover:bg-ash'
