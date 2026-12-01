@@ -85,9 +85,6 @@ export default function Contact() {
             <HandNote arrow="down-left" rotate={5} delay={1.4} className="absolute right-4 top-6 z-10 hidden laptop:block">
               {t('craft.contact', language)}
             </HandNote>
-            <p data-reveal className="meta mb-6 text-ember">
-              {isEnglish ? 'Get in touch' : 'Fale comigo'}
-            </p>
             <h1
               data-reveal
               className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance"

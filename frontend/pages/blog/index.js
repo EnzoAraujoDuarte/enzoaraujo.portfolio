@@ -49,9 +49,6 @@ export default function Blog({ articles }) {
         <div className="relative z-10 container page-top">
           <header data-reveal
             className="max-w-3xl">
-            <p className="font-display text-xs font-medium uppercase tracking-label text-ember mb-6">
-              {isEnglish ? 'Notes' : 'Notas'}
-            </p>
             <h1 className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone leading-[0.98] tracking-display text-balance">
               {t('blog.title', language)}
             </h1>

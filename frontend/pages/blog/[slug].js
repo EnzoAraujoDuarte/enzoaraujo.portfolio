@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { FiArrowLeft } from 'react-icons/fi';
@@ -8,6 +8,7 @@ import { useReveal } from '../../hooks/useReveal';
 import PageBackdrop from '../../components/layout/PageBackdrop';
 import { HandNote } from '../../components/ui/HandNote';
 import ReadingProgress from '../../components/blog/ReadingProgress';
+import ArticleContents from '../../components/blog/ArticleContents';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
 import { getArticle, getArticleLocales, getArticleSlugs } from '../../lib/articles';
@@ -16,7 +17,32 @@ import { formatArticleDate } from '../../utils/dateUtils';
 
 export default function Article({ article, availableLocales }) {
   const rootRef = useRef(null);
+  const proseRef = useRef(null);
   useReveal(rootRef);
+
+  // Code blocks carry a copy button; one listener on the article handles all of them.
+  useEffect(() => {
+    const prose = proseRef.current;
+    if (!prose) return undefined;
+    const onClick = async (event) => {
+      const button = event.target.closest('[data-copy]');
+      if (!button) return;
+      const code = button.closest('.code-block')?.querySelector('code');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        const label = button.textContent;
+        button.textContent = button.dataset.copied;
+        setTimeout(() => {
+          button.textContent = label;
+        }, 1600);
+      } catch {
+        // Clipboard access can be refused; the code stays selectable by hand.
+      }
+    };
+    prose.addEventListener('click', onClick);
+    return () => prose.removeEventListener('click', onClick);
+  }, []);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
 
@@ -64,7 +90,7 @@ export default function Article({ article, availableLocales }) {
         <PageBackdrop />
 
         <div className="relative z-10 container page-top">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-label text-ash hover:text-ember transition-colors duration-200"
@@ -112,10 +138,22 @@ export default function Article({ article, availableLocales }) {
               <div className="mt-10 h-px bg-bone/10" />
             </header>
 
-            <div data-reveal
-              className="prose-article mt-12"
-              dangerouslySetInnerHTML={{ __html: article.html }}
-            />
+            <ArticleContents headings={article.headings} variant="inline" />
+
+            <div className="mt-12 grid grid-cols-1 laptop:grid-cols-[minmax(0,38rem)_minmax(0,1fr)] laptop:gap-16">
+              <div>
+                <div
+                  ref={proseRef}
+                  data-reveal
+                  className="prose-article"
+                  dangerouslySetInnerHTML={{ __html: article.html }}
+                />
+              </div>
+
+              <aside>
+                <ArticleContents headings={article.headings} variant="margin" />
+              </aside>
+            </div>
 
             <div className="mt-16 pt-10 border-t border-bone/10 flex flex-wrap items-center justify-between gap-6">
               <div>
