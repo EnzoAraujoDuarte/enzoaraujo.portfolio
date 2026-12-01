@@ -47,8 +47,7 @@ export default function ProjectCard({ project, index }) {
           style={{ backgroundImage: 'url(/Images/art/grain-256.png)' }}
         />
 
-        <span className="meta absolute top-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-bone/15 bg-ink/60 px-2.5 py-1 backdrop-blur-sm text-bone/80">
-          {project.status === 'Online' && <span className="h-1 w-1 rounded-full bg-ember" />}
+        <span className="absolute left-3 top-3 z-10 -rotate-2 bg-bone/90 px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-label text-ink shadow-sm">
           {project.status}
         </span>
       </div>

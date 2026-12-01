@@ -11,6 +11,7 @@ import { useLocaleMeta } from '../../lib/seo';
 import { t } from '../../locales/translations';
 import { getArticleSummaries } from '../../lib/articles';
 import { formatArticleDate } from '../../utils/dateUtils';
+import TagLine from '../../components/ui/TagLine';
 
 export default function Blog({ articles }) {
   const rootRef = useRef(null);
@@ -99,16 +100,7 @@ export default function Blog({ articles }) {
                           <FiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
 
-                        <div className="flex flex-wrap gap-1.5">
-                          {article.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2 py-0.5 rounded text-xs font-medium bg-graphite text-bone/70"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
+                        <TagLine tags={article.tags} />
                       </div>
                     </div>
                   </Link>

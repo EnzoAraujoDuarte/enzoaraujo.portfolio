@@ -37,15 +37,11 @@ function AboutHero({ language, isEnglish }) {
           {t('about.lead', language)}
         </p>
 
-        <div data-reveal className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-ember/20 bg-ember/10 px-3 py-1.5 text-xs font-medium text-ember">
-            <span className="h-1.5 w-1.5 rounded-full bg-ember" />
-            {t('about.currentRole', language)}
-          </span>
-          <span className="text-xs text-ash">
-            {isEnglish ? 'New York · Remote' : 'Nova York · Remoto'}
-          </span>
-        </div>
+        <p data-reveal className="mt-8 text-sm text-bone/80">
+          <span className="font-medium text-bone">{t('about.currentRole', language)}</span>
+          <span aria-hidden="true" className="mx-2.5 text-ember">/</span>
+          <span className="text-ash">{isEnglish ? 'New York, remote' : 'Nova York, remoto'}</span>
+        </p>
 
         <div data-reveal className="mt-8">
           <Link
@@ -195,11 +191,7 @@ function EducationSection({ language, isEnglish }) {
                       item.isOngoing ? 'text-ember' : 'text-signal-ok'
                     }`}
                   >
-                    {item.isOngoing ? (
-                      <span className="w-1.5 h-1.5 rounded-full bg-ember animate-pulse" />
-                    ) : (
-                      <FiCheck size={9} />
-                    )}
+                    {item.isOngoing ? null : <FiCheck size={9} />}
                     {item.status}
                   </span>
                 </div>

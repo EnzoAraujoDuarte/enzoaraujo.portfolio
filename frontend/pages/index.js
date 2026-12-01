@@ -216,8 +216,8 @@ function NowSection({ language }) {
         {t('home.now.title', language)}
       </h2>
 
-      <p data-now-head className="mt-5 inline-flex items-center gap-2 text-sm text-bone/55">
-        <span className="w-1.5 h-1.5 rounded-full bg-ember" />
+      <p data-now-head className="mt-5 text-sm text-bone/55">
+        <span aria-hidden="true" className="mr-2.5 text-ember">/</span>
         {t('about.currentRole', language)}
       </p>
 

@@ -159,11 +159,11 @@ export default function Contact() {
                   </h3>
                   <ul className="space-y-2 text-sm text-bone/55">
                     <li className="flex items-center gap-2">
-                      <span className="h-1 w-1 rounded-full bg-ember" />
+                      <span aria-hidden="true" className="text-ember">/</span>
                       {isEnglish ? 'Freelance' : 'Freelance'} 
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="h-1 w-1 rounded-full bg-ember" />
+                      <span aria-hidden="true" className="text-ember">/</span>
                       {isEnglish ? 'Technical consulting' : 'Consultoria técnica'}
                     </li>
                   </ul>
