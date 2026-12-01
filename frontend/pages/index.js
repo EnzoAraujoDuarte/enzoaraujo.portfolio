@@ -18,7 +18,7 @@ import * as M from '../lib/motion';
 import { gsap, useGSAP, SplitText } from '../lib/gsap';
 import { withAccent, stripAccent } from '../lib/accent';
 import { useReveal } from '../hooks/useReveal';
-import { ArrowRight, ArrowUpRight, Linkedin } from '../components/ui/HandIcons';
+import { FiArrowRight, FiArrowUpRight, FiLinkedin } from 'react-icons/fi';
 
 // Lazy load effects and the chat widget to keep the hero bundle small
 const GridDistortion = dynamic(() => import('../components/effects/GridDistortion'), { ssr: false });
@@ -150,7 +150,7 @@ function Hero({ language }) {
               className="group inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-full cta text-ink text-sm tablet:text-base font-medium"
             >
               {t('home.cta.button', language)}
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </MagneticButton>
 
@@ -160,7 +160,7 @@ function Hero({ language }) {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-full cta-ghost text-bone text-sm tablet:text-base font-medium"
           >
-            <Linkedin className="w-4 h-4" />
+            <FiLinkedin className="w-4 h-4" />
             {t('home.cta.linkedin', language)}
           </a>
         </div>
@@ -244,7 +244,7 @@ function NowSection({ language }) {
           className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ember"
         >
           {t('home.now.cta', language)}
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <FiArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </Link>
       </div>
     </section>
@@ -292,7 +292,7 @@ function LatestWriting({ article, language, isEnglish }) {
 
             <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-ember">
               {isEnglish ? 'Read' : 'Ler'}
-              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <FiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
         </Link>
@@ -303,7 +303,7 @@ function LatestWriting({ article, language, isEnglish }) {
             className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-bone/55 hover:text-ember transition-colors duration-200"
           >
             {t('home.writing.all', language)}
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
       </div>
@@ -334,7 +334,7 @@ function ClosingCallToAction({ language }) {
                 className="group inline-flex items-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-semibold"
               >
                 {t('home.cta.button', language)}
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </MagneticButton>
             <HandNote arrow="down-left" rotate={4} delay={0.8} className="-mt-3 hidden tablet:block">

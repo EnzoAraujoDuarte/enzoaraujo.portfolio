@@ -17,7 +17,7 @@ import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getCareer, getSkillDomains, getEducation, getLanguages } from '../components/about/data';
 import { getProjects } from '../components/about/projects';
-import { ArrowUpRight, Check } from '../components/ui/HandIcons';
+import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 
 function AboutHero({ language, isEnglish }) {
   const plateRef = useRef(null);
@@ -49,7 +49,7 @@ function AboutHero({ language, isEnglish }) {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
             {t('home.cta.button', language)}
-            <ArrowUpRight className="w-4 h-4" />
+            <FiArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
@@ -191,7 +191,7 @@ function EducationSection({ language, isEnglish }) {
                       item.isOngoing ? 'text-ember' : 'text-signal-ok'
                     }`}
                   >
-                    {item.isOngoing ? null : <Check size={9} />}
+                    {item.isOngoing ? null : <FiCheck size={9} />}
                     {item.status}
                   </span>
                 </div>
@@ -246,7 +246,7 @@ function ClosingCallToAction({ language, isEnglish }) {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
             {isEnglish ? 'Get in touch' : 'Falar comigo'}
-            <ArrowUpRight className="w-4 h-4" />
+            <FiArrowUpRight className="w-4 h-4" />
           </Link>
 
           <Link

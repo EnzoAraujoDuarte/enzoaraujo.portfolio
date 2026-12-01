@@ -8,7 +8,7 @@ import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
 import PageBackdrop from '../components/layout/PageBackdrop';
 import { HandNote } from '../components/ui/HandNote';
-import { ArrowUpRight, Github, Linkedin, Mail } from '../components/ui/HandIcons';
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 export default function Contact() {
   const rootRef = useRef(null);
@@ -27,7 +27,7 @@ export default function Contact() {
 
   const contactLinks = [
     {
-      icon: <Github />,
+      icon: <FiGithub />,
       title: 'GitHub',
       description: t('contact.github', language),
       link: 'https://github.com/EnzoAraujoDuarte',
@@ -35,7 +35,7 @@ export default function Contact() {
       bgColor: 'group-hover:bg-bone/10',
     },
     {
-      icon: <Linkedin />,
+      icon: <FiLinkedin />,
       title: 'LinkedIn',
       description: t('contact.linkedin', language),
       link: 'https://www.linkedin.com/in/enzo-araujo-duarte/',
@@ -43,7 +43,7 @@ export default function Contact() {
       bgColor: 'group-hover:bg-bone/10',
     },
     {
-      icon: <Mail />,
+      icon: <FiMail />,
       title: 'Email',
       description: t('contact.email', language),
       link: 'mailto:araujoduarteenzo@gmail.com',
@@ -142,7 +142,7 @@ export default function Contact() {
                             {item.description}
                           </p>
                         </div>
-                        <ArrowUpRight className="flex-shrink-0 w-5 h-5 text-bone/55 group-hover:text-ember transition-colors duration-300" />
+                        <FiArrowUpRight className="flex-shrink-0 w-5 h-5 text-bone/55 group-hover:text-ember transition-colors duration-300" />
                       </a>
                     ))}
                   </div>

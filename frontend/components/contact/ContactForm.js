@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
-import { Alert, Check, Mail, Message, Page, Send, User } from '../ui/HandIcons';
+import { FiAlertCircle, FiCheck, FiFileText, FiMail, FiMessageSquare, FiSend, FiUser } from 'react-icons/fi';
 
 export default function ContactForm() {
   const { language } = useLanguage();
@@ -124,7 +124,7 @@ export default function ContactForm() {
           {t('contact.form.name', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
-          <User className={iconClasses('name')} size={18} />
+          <FiUser className={iconClasses('name')} size={18} />
           <input
             type="text"
             id="name"
@@ -145,7 +145,7 @@ export default function ContactForm() {
               exit={{ opacity: 0, y: -5 }}
               className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
-              <Alert size={14} />
+              <FiAlertCircle size={14} />
               {errors.name}
             </motion.p>
           )}
@@ -158,7 +158,7 @@ export default function ContactForm() {
           {t('contact.form.email', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
-          <Mail className={iconClasses('email')} size={18} />
+          <FiMail className={iconClasses('email')} size={18} />
           <input
             type="email"
             id="email"
@@ -179,7 +179,7 @@ export default function ContactForm() {
               exit={{ opacity: 0, y: -5 }}
               className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
-              <Alert size={14} />
+              <FiAlertCircle size={14} />
               {errors.email}
             </motion.p>
           )}
@@ -192,7 +192,7 @@ export default function ContactForm() {
           {t('contact.form.subject', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
-          <Page className={iconClasses('subject')} size={18} />
+          <FiFileText className={iconClasses('subject')} size={18} />
           <input
             type="text"
             id="subject"
@@ -213,20 +213,20 @@ export default function ContactForm() {
               exit={{ opacity: 0, y: -5 }}
               className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
-              <Alert size={14} />
+              <FiAlertCircle size={14} />
               {errors.subject}
             </motion.p>
           )}
         </AnimatePresence>
       </div>
 
-      {/* Message Field */}
+      {/* FiMessageSquare Field */}
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.message', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
-          <Message className={`absolute left-4 top-4 transition-colors duration-300 ${
+          <FiMessageSquare className={`absolute left-4 top-4 transition-colors duration-300 ${
             errors.message
               ? 'text-ember'
               : focusedField === 'message'
@@ -263,7 +263,7 @@ export default function ContactForm() {
               exit={{ opacity: 0, y: -5 }}
               className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
-              <Alert size={14} />
+              <FiAlertCircle size={14} />
               {errors.message}
             </motion.p>
           )}
@@ -280,7 +280,7 @@ export default function ContactForm() {
             className="p-4 bg-signal-ok/10 border border-signal-ok/30 rounded-xl flex items-center gap-3"
           >
             <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-signal-ok/10">
-              <Check className="text-signal-ok" size={18} />
+              <FiCheck className="text-signal-ok" size={18} />
             </div>
             <p className="text-sm font-medium text-signal-ok">
               {t('contact.form.success', language)}
@@ -296,7 +296,7 @@ export default function ContactForm() {
             className="p-4 bg-ember/10 border border-ember/30 rounded-xl flex items-center gap-3"
           >
             <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-ember/10">
-              <Alert className="text-ember" size={18} />
+              <FiAlertCircle className="text-ember" size={18} />
             </div>
             <p className="text-sm font-medium text-ember">
               {t('contact.form.error', language)}
@@ -327,7 +327,7 @@ export default function ContactForm() {
           </>
         ) : (
           <>
-            <Send size={18} />
+            <FiSend size={18} />
             <span>{t('contact.form.send', language)}</span>
           </>
         )}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems, isActiveRoute } from '../../lib/navigation';
-import { Globe } from '../ui/HandIcons';
+import { FiGlobe } from 'react-icons/fi';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -102,7 +102,7 @@ export default function Header() {
               className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-ash hover:text-bone transition-colors duration-300 rounded-lg hover:bg-bone/[0.04]"
               aria-label={`Switch to ${languageText}`}
             >
-              <Globe className="w-4 h-4" />
+              <FiGlobe className="w-4 h-4" />
               <span>{languageText}</span>
             </button>
           </div>
@@ -113,7 +113,7 @@ export default function Header() {
             className="tablet:hidden flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-medium text-bone/80 transition-colors duration-300 hover:text-bone"
             aria-label={`Switch to ${languageText}`}
           >
-            <Globe className="w-4 h-4" />
+            <FiGlobe className="w-4 h-4" />
             <span>{languageText}</span>
           </button>
         </div>

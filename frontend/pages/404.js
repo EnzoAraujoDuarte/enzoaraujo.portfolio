@@ -11,7 +11,7 @@ import { FIXER_STORAGE_KEY, levelForXp } from '../lib/fixer';
 import { gsap, useGSAP } from '../lib/gsap';
 import * as M from '../lib/motion';
 import { t } from '../locales/translations';
-import { Wrench } from '../components/ui/HandIcons';
+import { FiTool } from 'react-icons/fi';
 
 const FIX_DURATION_S = 1.1;
 
@@ -78,7 +78,7 @@ export default function Custom404() {
 
           <div className="mt-10 flex flex-col items-center gap-4 largemobile:flex-row laptop:justify-start">
             <button type="button" onClick={fix} disabled={status !== 'idle'} aria-busy={status === 'fixing'} className="btn btn-primary inline-flex items-center gap-2 disabled:opacity-70">
-              <Wrench aria-hidden="true" />
+              <FiTool aria-hidden="true" />
               {status === 'idle' ? t('404.fix', language) : t('404.fixing', language)}
             </button>
             <Link href="/blog" className="inline-flex min-h-[44px] items-center text-sm text-bone/70 underline underline-offset-4 decoration-bone/30 transition-colors hover:text-bone hover:decoration-bone">

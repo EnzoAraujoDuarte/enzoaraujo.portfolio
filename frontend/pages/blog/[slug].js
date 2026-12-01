@@ -13,7 +13,7 @@ import { t } from '../../locales/translations';
 import { getArticle, getArticleLocales, getArticleSlugs } from '../../lib/articles';
 import { useLocaleMeta, useLocalizedUrl } from '../../lib/seo';
 import { formatArticleDate } from '../../utils/dateUtils';
-import { ArrowLeft } from '../../components/ui/HandIcons';
+import { FiArrowLeft } from 'react-icons/fi';
 
 export default function Article({ article, availableLocales }) {
   const rootRef = useRef(null);
@@ -95,7 +95,7 @@ export default function Article({ article, availableLocales }) {
               href="/blog"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-label text-ash hover:text-ember transition-colors duration-200"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <FiArrowLeft className="w-3.5 h-3.5" />
               {t('blog.backToList', language)}
             </Link>
 

@@ -3,13 +3,13 @@ import { useRouter } from 'next/router';
 
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems, isActiveRoute } from '../../lib/navigation';
-import { Book, Home, Mail, User } from '../ui/HandIcons';
+import { FiBookOpen, FiHome, FiMail, FiUser } from 'react-icons/fi';
 
 const ICONS = {
-  '/': Home,
-  '/about': User,
-  '/blog': Book,
-  '/contact': Mail,
+  '/': FiHome,
+  '/about': FiUser,
+  '/blog': FiBookOpen,
+  '/contact': FiMail,
 };
 
 /**

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Code } from '../ui/HandIcons';
+import { FiCode } from 'react-icons/fi';
 
 
 /**
@@ -35,7 +35,7 @@ export default function ProjectCard({ project, index }) {
             </>
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-ember/10 to-transparent">
-              <Code className="w-10 h-10 text-ember/25" />
+              <FiCode className="w-10 h-10 text-ember/25" />
             </div>
           )}
         </div>

@@ -7,7 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
 import { HandNote } from '../ui/HandNote';
-import { ArrowUpRight, ChatBot, Close, Send } from '../ui/HandIcons';
+import { FiArrowUpRight, FiSend, FiX } from 'react-icons/fi';
+import { LuBotMessageSquare } from 'react-icons/lu';
 
 const getSuggestedQuestions = (language) => {
   const isEnglish = language === 'en-US';
@@ -210,7 +211,7 @@ export default function EnzoIAChat() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}
       >
-        <ChatBot className="h-6 w-6" />
+        <LuBotMessageSquare className="h-6 w-6" />
         {!hasOpened ? (
           <HandNote
             arrow={null}
@@ -257,7 +258,7 @@ export default function EnzoIAChat() {
                 aria-label={t('chat.close', language)}
                 className="cta-ghost flex h-10 w-10 items-center justify-center rounded-full text-bone/70 hover:text-ember"
               >
-                <Close className="h-5 w-5" />
+                <FiX className="h-5 w-5" />
               </button>
             </div>
 
@@ -337,7 +338,7 @@ export default function EnzoIAChat() {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-bone/70 underline decoration-bone/30 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
                 >
                   {t('chat.handoff', language)}
-                  <ArrowUpRight className="h-4 w-4" />
+                  <FiArrowUpRight className="h-4 w-4" />
                 </Link>
               ) : null}
               <div ref={messagesEndRef} />
@@ -363,7 +364,7 @@ export default function EnzoIAChat() {
                   {isLoading ? (
                     <span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" />
                   ) : (
-                    <Send className="h-5 w-5" />
+                    <FiSend className="h-5 w-5" />
                   )}
                 </button>
               </div>
