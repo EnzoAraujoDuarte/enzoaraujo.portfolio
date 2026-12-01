@@ -2,8 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BotMessageSquare, FastForward } from 'lucide-react';
 import { FiX, FiSend } from 'react-icons/fi';
+import { LuBotMessageSquare, LuFastForward } from 'react-icons/lu';
 import { useLanguage } from '../../hooks/useLanguage';
 
 const getInitializationCode = (language) => {
@@ -333,7 +333,7 @@ export default function EnzoIAChat() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}
       >
-        <BotMessageSquare className="w-6 h-6" />
+        <LuBotMessageSquare className="w-6 h-6" />
         <span className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-gray-900 text-bone text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
           {isEnglish ? 'Chat with my AI version' : 'Converse com minha versão IA'}
         </span>
@@ -369,7 +369,7 @@ export default function EnzoIAChat() {
                     className="absolute top-4 right-4 p-2 text-bone/55 hover:text-bone hover:bg-gray-800 rounded-lg transition-colors"
                     title={isEnglish ? 'Skip animation' : 'Pular animação'}
                   >
-                    <FastForward className="w-5 h-5" />
+                    <LuFastForward className="w-5 h-5" />
                   </button>
                   <div className="flex items-center gap-2 mb-4">
                     <div className="flex gap-1.5">
