@@ -326,7 +326,7 @@ export default function EnzoIAChat() {
     <>
       <motion.button
         onClick={handleButtonClick}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-ember hover:bg-ember-dim text-bone shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
+        className="fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-ember hover:bg-ember-dim text-bone shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 20 }}
