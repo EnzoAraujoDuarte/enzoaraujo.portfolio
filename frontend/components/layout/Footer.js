@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 import { useLanguage } from '../../hooks/useLanguage';
+import { getNavItems } from '../../lib/navigation';
 import { t } from '../../locales/translations';
 
 const SOCIAL_LINKS = [
@@ -14,12 +15,7 @@ export default function Footer() {
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
 
-  const navLinks = [
-    { name: t('nav.home', language), href: '/' },
-    { name: t('nav.about', language), href: '/about' },
-    { name: t('nav.blog', language), href: '/blog' },
-    { name: t('nav.contact', language), href: '/contact' },
-  ];
+  const navLinks = getNavItems(language);
 
   return (
     <footer className="relative border-t border-bone/[0.07] bg-ink">

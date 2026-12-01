@@ -1,17 +1,14 @@
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiMenu, FiX, FiGlobe } from 'react-icons/fi';
+import { FiGlobe } from 'react-icons/fi';
 import { useLanguage } from '../../hooks/useLanguage';
-import { t } from '../../locales/translations';
+import { getNavItems, isActiveRoute } from '../../lib/navigation';
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { language, toggleLanguage } = useLanguage();
   const router = useRouter();
-
-  const toggleMenu = () => setIsOpen(!isOpen);
 
   const languageText = language === 'pt-BR' ? 'EN' : 'PT';
 
@@ -36,26 +33,9 @@ export default function Header() {
     };
   }, []);
 
-  // Fechar menu ao redimensionar para desktop
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth >= 768) {
-        setIsOpen(false);
-      }
-    };
-    window.addEventListener('resize', handleResize, { passive: true });
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  const navItems = useMemo(() => getNavItems(language), [language]);
 
-  const navItems = useMemo(() => [
-    { name: t('nav.home', language), href: '/' },
-    { name: t('nav.about', language), href: '/about' },
-    { name: t('nav.blog', language), href: '/blog' },
-    { name: t('nav.contact', language), href: '/contact' },
-  ], [language]);
-
-  const isActive = (href) =>
-    href === '/' ? router.pathname === href : router.pathname.startsWith(href);
+  const isActive = (href) => isActiveRoute(router.pathname, href);
 
   return (
     <header
@@ -127,76 +107,17 @@ export default function Header() {
             </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* On a phone the links live in the tab bar, so the header keeps only the language switch */}
           <button
-            className="tablet:hidden relative z-10 p-2 text-bone/80 hover:text-bone transition-colors duration-300"
-            onClick={toggleMenu}
-            aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
+            onClick={toggleLanguage}
+            className="tablet:hidden flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-medium text-bone/80 transition-colors duration-300 hover:text-bone"
+            aria-label={`Switch to ${languageText}`}
           >
-            <span
-              className={`block transition-transform duration-200 ${isOpen ? 'rotate-90' : ''}`}
-            >
-              {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
-            </span>
+            <FiGlobe className="w-4 h-4" />
+            <span>{languageText}</span>
           </button>
         </div>
       </nav>
-
-      {/* Mobile navigation — always mounted so both directions transition;
-          presence trees were the only thing framer-motion was still doing here. */}
-      <div
-        aria-hidden={!isOpen}
-        onClick={() => setIsOpen(false)}
-        className={`tablet:hidden fixed inset-0 top-16 bg-ink/70 backdrop-blur-sm transition-opacity duration-200 ${
-          isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-      />
-
-      <div
-        className={`tablet:hidden absolute top-full left-0 right-0 origin-top border-t border-bone/10 bg-ink/95 backdrop-blur-lg transition-[opacity,transform] duration-200 ease-out ${
-          isOpen ? 'opacity-100 translate-y-0' : 'pointer-events-none -translate-y-2 opacity-0'
-        }`}
-      >
-        <div className="container py-4">
-          <div className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                tabIndex={isOpen ? 0 : -1}
-                className={`flex min-h-[44px] items-center rounded-lg px-4 py-3 text-base font-medium transition-colors duration-300 ${
-                  isActive(item.href)
-                    ? 'text-ember bg-ember/10'
-                    : 'text-bone/80 hover:text-bone hover:bg-bone/[0.04]'
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-                {isActive(item.href) && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-ember" />
-                )}
-              </Link>
-            ))}
-
-            <div className="mx-4 my-2 h-px bg-bone/10" />
-
-            <button
-              type="button"
-              tabIndex={isOpen ? 0 : -1}
-              onClick={() => {
-                toggleLanguage();
-                setIsOpen(false);
-              }}
-              className="flex min-h-[44px] w-full items-center rounded-lg px-4 py-3 text-base font-medium text-bone/80 transition-colors duration-300 hover:bg-bone/[0.04] hover:text-bone"
-              aria-label={`Switch to ${languageText}`}
-            >
-              <FiGlobe className="mr-3 h-5 w-5" />
-              <span>{language === 'pt-BR' ? 'English' : 'Português'}</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
     </header>
   );
 }

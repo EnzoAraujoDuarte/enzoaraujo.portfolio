@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import Head from 'next/head';
 import 'lenis/dist/lenis.css';
 import '../styles/globals.css';
 import { Analytics } from '@vercel/analytics/react';
@@ -18,6 +19,10 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <MotionConfig reducedMotion="user">
+      <Head>
+        {/* viewport-fit=cover lets the tab bar's safe-area padding read the home-indicator inset */}
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </Head>
       <div className={`${fontVariables} font-sans`}>
         <PageCurtain />
         <Component {...pageProps} />
