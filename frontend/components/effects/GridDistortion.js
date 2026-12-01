@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from 'react';
 import * as THREE from 'three';
+import { FIXER_BREAK_EVENT, FIXER_FIX_EVENT } from '../../lib/fixer';
 
 const vertexShader = `
 uniform float time;
@@ -53,6 +54,9 @@ const GridDistortion = ({
     // Only a mouse feeds the distortion. Same query the custom cursor uses.
     const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     let settled = false;
+    // Set while the hero mascot is mid-repair: the grid keeps scrambling instead of settling.
+    let glitching = false;
+    let glitchTimeout = null;
 
     // Scene setup
     const scene = new THREE.Scene();
@@ -246,6 +250,23 @@ const GridDistortion = ({
     const handleVisibilityChange = () => (document.hidden ? stopLoop() : startLoop());
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
+    const stopGlitching = () => {
+      clearTimeout(glitchTimeout);
+      glitching = false;
+    };
+
+    const handleBreak = () => {
+      if (prefersReducedMotion) return;
+      glitching = true;
+      settled = false;
+      // Never stay broken if the fix event does not arrive.
+      clearTimeout(glitchTimeout);
+      glitchTimeout = setTimeout(stopGlitching, 4000);
+      startLoop();
+    };
+    window.addEventListener(FIXER_BREAK_EVENT, handleBreak);
+    window.addEventListener(FIXER_FIX_EVENT, stopGlitching);
+
     // Animation loop
     const animate = () => {
       animationIdRef.current = requestAnimationFrame(animate);
@@ -255,6 +276,12 @@ const GridDistortion = ({
       uniforms.time.value += 0.05;
 
       const texData = dataTexture.image.data;
+      if (glitching) {
+        for (let i = 0; i < size * size; i++) {
+          texData[i * 4] = Math.random() * 255 - 125;
+          texData[i * 4 + 1] = Math.random() * 255 - 125;
+        }
+      }
       let residual = 0;
       for (let i = 0; i < size * size; i++) {
         texData[i * 4] *= relaxation;
@@ -300,6 +327,9 @@ const GridDistortion = ({
       stopLoop();
       visibilityObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener(FIXER_BREAK_EVENT, handleBreak);
+      window.removeEventListener(FIXER_FIX_EVENT, stopGlitching);
+      clearTimeout(glitchTimeout);
 
       if (resizeObserverRef.current) {
         resizeObserverRef.current.disconnect();
