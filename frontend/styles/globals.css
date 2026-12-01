@@ -64,8 +64,17 @@
     input,
     textarea,
     select,
-    [contenteditable] {
+    [contenteditable],
+    .prose-article,
+    [role='dialog'] {
       cursor: auto;
+    }
+
+    .prose-article a,
+    .prose-article button,
+    [role='dialog'] a,
+    [role='dialog'] button {
+      cursor: pointer;
     }
   }
 

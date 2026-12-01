@@ -3,6 +3,8 @@ import { gsap, useGSAP } from '../../lib/gsap';
 import { EASE, prefersReducedMotion } from '../../lib/motion';
 
 const INTERACTIVE = 'a, button, [data-cursor="target"]';
+// Where people read or type the system cursor is the better tool: the custom one steps aside.
+const NATIVE_ZONE = 'input, textarea, select, [contenteditable], .prose-article, [role="dialog"]';
 
 /**
  * Bone dot that trails the pointer, opening into an ember ring over anything
@@ -34,8 +36,10 @@ export default function Cursor() {
     const ringY = gsap.quickTo(ring, 'y', { duration: lag, ease: EASE.follow });
 
     let visible = false;
+    let inNativeZone = false;
 
     const onMove = (event) => {
+      if (inNativeZone) return;
       if (!visible) {
         visible = true;
         gsap.to([dot, ring], { autoAlpha: 1, duration: 0.3 });
@@ -52,6 +56,12 @@ export default function Cursor() {
     };
 
     const onOver = (event) => {
+      inNativeZone = Boolean(event.target.closest?.(NATIVE_ZONE));
+      if (inNativeZone) {
+        visible = false;
+        gsap.to([dot, ring], { autoAlpha: 0, duration: 0.15 });
+        return;
+      }
       if (!event.target.closest?.(INTERACTIVE)) return;
       gsap.to(ring, { scale: 1.9, borderColor: '#FF4D1C', duration: 0.35, ease: EASE.out });
       gsap.to(dot, { scale: 0, duration: 0.25, ease: EASE.out });
