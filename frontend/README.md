@@ -1,50 +1,40 @@
-# Enzo Araujo Duarte - Portfólio Pessoal
+# Frontend
 
-Este é o código-fonte do portfólio pessoal de Enzo Araujo Duarte, desenvolvido com Next.js, React e Tailwind CSS.
+The Next.js site. See the [root README](../README.md) for how it fits with the backend, the environment variables, and the deploy.
 
-## Tecnologias
+## Stack
 
-- **Next.js** - Framework React com renderização do lado do servidor
-- **React** - Biblioteca JavaScript para construção de interfaces
-- **Tailwind CSS** - Framework CSS utilitário
-- **Framer Motion** - Biblioteca de animações para React
-- **Next-i18next** - Solução de internacionalização para Next.js
+- Next.js 14, pages router
+- Tailwind CSS 3
+- GSAP (with `@gsap/react`) and Lenis for motion and smooth scroll; framer-motion for a few interactive components
+- three.js for the background effects
+- Markdown blog: `gray-matter` and `marked`, read from `content/articles/`
+- Vercel Analytics
 
-## Características
-
-- Design responsivo com abordagem Mobile First
-- Tema escuro
-- Internacionalização (Português e Inglês)
-- Animações suaves com Framer Motion
-
-## Estrutura do Projeto
-
-```
-/
-├── app/              # Páginas da aplicação Next.js
-├── components/       # Componentes React
-│   ├── common/       # Componentes comuns reutilizáveis
-│   ├── layout/       # Componentes de layout (Header, Footer, etc.)
-│   └── ui/           # Componentes de UI (botões, cards, etc.)
-├── locales/          # Arquivos de internacionalização
-├── public/           # Arquivos estáticos
-└── styles/           # Estilos CSS
-```
-
-## Executando o Projeto
+## Commands
 
 ```bash
-# Instalar dependências
 npm install
-
-# Executar em modo de desenvolvimento
-npm run dev
-
-# Construir para produção
-npm run build
-
-# Iniciar em modo de produção
-npm start
+npm run dev      # http://localhost:3000
+npm run build    # must pass before a change is done
+npm start        # serve the production build
 ```
 
-O projeto estará disponível em [http://localhost:3000](http://localhost:3000). 
+## Structure
+
+```text
+components/   UI by area: about, blog, chat, contact, effects, home, layout, ui
+content/      blog articles, one file per language: <slug>.<locale>.md
+fonts/        self-hosted Clash Display and Satoshi, loaded through lib/fonts.js
+hooks/        shared React hooks
+lib/          helpers: GSAP setup, motion presets, articles, backend URL, fonts, accent colour
+locales/      the interface strings, in pt-BR and en-US
+pages/        routes, the API routes under pages/api, and the sitemap
+public/       static files and images
+styles/       global CSS
+utils/        date helpers
+```
+
+## Languages
+
+The locale comes from Next's i18n routing (`pt-BR` is the default, `en-US` the other), and `useLanguage` reads it from the router. Every visible string lives in `locales/translations.js` in both languages, and every blog article needs one file per language.
