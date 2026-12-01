@@ -49,7 +49,7 @@ export default function MobileTabBar() {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 font-mono text-[10px] uppercase tracking-meta transition-colors duration-300 active:opacity-60 ${
+                className={`flex min-h-[56px] flex-col items-center justify-center gap-1 font-mono text-xs uppercase tracking-meta transition-colors duration-300 active:opacity-60 ${
                   active ? 'text-bone' : 'text-ash'
                 }`}
               >

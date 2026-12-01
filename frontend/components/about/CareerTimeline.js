@@ -25,7 +25,7 @@ function Role({ role, isCurrent, isEnglish }) {
         }`}
       />
 
-      <h4 className="font-display text-lg tablet:text-xl font-bold text-bone leading-snug tracking-[-0.015em]">
+      <h4 className="font-display text-lg tablet:text-xl font-semibold text-bone leading-snug tracking-title">
         {role.title}
       </h4>
 
@@ -63,13 +63,13 @@ export default function CareerTimeline({ career, isEnglish }) {
           {/* Company column — sticky on desktop so it anchors the roles beside it */}
           <div className="laptop:sticky laptop:top-28 laptop:self-start">
             {company.isCurrent && (
-              <span className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 {isEnglish ? 'Current' : 'Atual'}
               </span>
             )}
 
-            <h3 className="font-display text-xl tablet:text-2xl font-bold text-bone leading-tight tracking-[-0.02em]">
+            <h3 className="font-display text-xl tablet:text-2xl font-semibold text-bone leading-tight tracking-title">
               {company.company}
             </h3>
 

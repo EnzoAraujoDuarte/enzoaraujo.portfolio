@@ -40,7 +40,7 @@ function PracticeList({ items, isEnglish }) {
         </p>
         <h2
           data-list-head
-          className="mb-10 font-display text-3xl tablet:text-4xl font-semibold tracking-[-0.03em] leading-[1.05] text-bone text-balance"
+          className="mb-10 font-display text-3xl tablet:text-4xl font-semibold tracking-display leading-[1.05] text-bone text-balance"
         >
           {isEnglish ? 'What I actually ' : 'O que eu de fato '}
           <em className="accent">{isEnglish ? 'build' : 'construo'}</em>
@@ -72,11 +72,11 @@ function PracticeList({ items, isEnglish }) {
               </picture>
             </div>
 
-            <span className="mt-5 block font-mono text-[10px] tabular-nums text-ash">
+            <span className="mt-5 block font-mono text-xs tabular-nums text-ash">
               {pad(index + 1)}
               <span className="text-ash/50"> / {pad(items.length)}</span>
             </span>
-            <h3 className="mt-2 font-display text-xl font-semibold tracking-[-0.025em] text-bone">
+            <h3 className="mt-2 font-display text-xl font-semibold tracking-title text-bone">
               {item.title}
             </h3>
             <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-bone/55 text-pretty">
@@ -84,7 +84,7 @@ function PracticeList({ items, isEnglish }) {
             </p>
             <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1">
               {item.stack.map((tool) => (
-                <li key={tool} className="font-mono text-[11px] text-ash">
+                <li key={tool} className="font-mono text-xs text-ash">
                   {tool}
                 </li>
               ))}
@@ -138,13 +138,13 @@ function PracticeWalk({ items, isEnglish }) {
           <div className="flex items-start justify-between gap-6">
             <div>
               <p className="meta mb-4">{isEnglish ? 'The practice' : 'A prática'}</p>
-              <h2 className="max-w-[16ch] font-display text-3xl laptop:text-4xl font-semibold tracking-[-0.03em] leading-[1.05] text-bone text-balance">
+              <h2 className="max-w-[16ch] font-display text-3xl laptop:text-4xl font-semibold tracking-display leading-[1.05] text-bone text-balance">
                 {isEnglish ? 'What I actually ' : 'O que eu de fato '}
                 <em className="accent">{isEnglish ? 'build' : 'construo'}</em>
               </h2>
             </div>
 
-            <span className="font-mono text-[11px] tabular-nums text-ash">
+            <span className="font-mono text-xs tabular-nums text-ash">
               <span className="text-bone">{pad(beat + 1)}</span>
               {` / ${pad(items.length)}`}
             </span>
@@ -159,10 +159,10 @@ function PracticeWalk({ items, isEnglish }) {
                 className="absolute inset-x-0 bottom-0"
                 style={{ opacity: index === 0 ? 1 : 0 }}
               >
-                <span className="font-mono text-[11px] tabular-nums text-ember">
+                <span className="font-mono text-xs tabular-nums text-ember">
                   {pad(index + 1)}
                 </span>
-                <h3 className="mt-3 font-display text-2xl laptop:text-3xl font-semibold tracking-[-0.03em] text-bone">
+                <h3 className="mt-3 font-display text-2xl laptop:text-3xl font-semibold tracking-display text-bone">
                   {station.title}
                 </h3>
                 <p className="mt-4 text-sm laptop:text-base leading-relaxed text-bone/65 text-pretty">
@@ -170,7 +170,7 @@ function PracticeWalk({ items, isEnglish }) {
                 </p>
                 <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1">
                   {station.stack.map((tool) => (
-                    <li key={tool} className="font-mono text-[11px] text-ash">
+                    <li key={tool} className="font-mono text-xs text-ash">
                       {tool}
                     </li>
                   ))}

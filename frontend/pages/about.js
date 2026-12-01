@@ -32,7 +32,7 @@ function AboutHero({ language, isEnglish }) {
           {t('about.eyebrow', language)}
         </p>
 
-        <h1 data-reveal className="font-display text-4xl tablet:text-5xl laptop:text-6xl desktop:text-7xl font-semibold text-bone leading-[0.98] tracking-[-0.04em] text-balance">
+        <h1 data-reveal className="font-display text-4xl tablet:text-5xl laptop:text-6xl desktop:text-7xl font-semibold text-bone leading-[0.98] tracking-display text-balance">
           {t('about.headline', language)}
         </h1>
 
@@ -115,7 +115,7 @@ function AboutHero({ language, isEnglish }) {
 
         <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-ember/70 pt-3">
           <figcaption className="meta">Enzo Araujo Duarte</figcaption>
-          <span className="font-mono text-[10px] text-ash/60">
+          <span className="font-mono text-xs text-ash/60">
             {isEnglish ? 'New York · Remote' : 'Nova York · Remoto'}
           </span>
         </div>
@@ -138,7 +138,7 @@ function ApproachSection({ language, isEnglish }) {
       <div className="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 laptop:gap-14">
         <blockquote data-reveal
           className="relative pl-6 border-l-2 border-ember">
-          <p className="font-display text-xl tablet:text-2xl laptop:text-[1.75rem] font-medium text-bone/90 leading-[1.35] tracking-[-0.02em] text-balance">
+          <p className="font-display text-xl tablet:text-2xl laptop:text-3xl font-medium text-bone/90 leading-[1.35] tracking-title text-balance">
             {t('about.approach.quote', language)}
           </p>
         </blockquote>
@@ -181,11 +181,11 @@ function EducationSection({ language, isEnglish }) {
 
               <div className="min-w-0 flex-grow">
                 <div className="flex items-center gap-2.5 flex-wrap mb-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ember">
+                  <p className="text-xs font-semibold uppercase tracking-label text-ember">
                     {item.institution} — {item.period}
                   </p>
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] ${
+                    className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-label ${
                       item.isOngoing ? 'text-ember' : 'text-emerald-400'
                     }`}
                   >
@@ -198,7 +198,7 @@ function EducationSection({ language, isEnglish }) {
                   </span>
                 </div>
 
-                <h3 className="font-display text-lg laptop:text-xl font-bold text-bone leading-snug tracking-[-0.02em]">
+                <h3 className="font-display text-lg laptop:text-xl font-semibold text-bone leading-snug tracking-title">
                   {item.degree}
                 </h3>
               </div>
@@ -208,7 +208,7 @@ function EducationSection({ language, isEnglish }) {
 
         <div data-reveal
           className="laptop:self-start">
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ash mb-2">
+          <p className="text-xs font-semibold uppercase tracking-label text-ash mb-2">
             {isEnglish ? 'Languages' : 'Idiomas'}
           </p>
 
@@ -218,8 +218,8 @@ function EducationSection({ language, isEnglish }) {
                 key={item.name}
                 className="flex items-baseline justify-between gap-4 py-5 border-t border-bone/10 last:border-b"
               >
-                <dt className="font-display text-lg font-bold text-bone">{item.name}</dt>
-                <dd className="text-xs font-semibold uppercase tracking-[0.12em] text-ember">
+                <dt className="font-display text-lg font-semibold text-bone">{item.name}</dt>
+                <dd className="text-xs font-semibold uppercase tracking-label text-ember">
                   {item.level}
                 </dd>
               </div>
@@ -238,7 +238,7 @@ function ClosingCallToAction({ language, isEnglish }) {
       <div className="h-px bg-bone/10 mb-10 tablet:mb-14" />
 
       <div className="flex flex-col tablet:flex-row tablet:items-end tablet:justify-between gap-8">
-        <h2 className="font-display text-2xl tablet:text-3xl laptop:text-4xl font-bold text-bone tracking-[-0.03em] leading-tight max-w-lg text-balance">
+        <h2 className="font-display text-2xl tablet:text-3xl laptop:text-4xl font-semibold text-bone tracking-display leading-tight max-w-lg text-balance">
           {t('about.cta.title', language)}
         </h2>
 

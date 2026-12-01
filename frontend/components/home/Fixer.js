@@ -513,7 +513,7 @@ export default function Fixer() {
     <div className="absolute z-20 bottom-[4.5rem] left-4 tablet:bottom-[6%] tablet:left-auto tablet:right-[6%] flex flex-col items-start tablet:items-end gap-3">
       <p
         aria-live="polite"
-        className={`max-w-[15rem] rounded-xl border border-bone/15 bg-ink/85 px-3.5 py-2 font-mono text-[11px] leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 ${
+        className={`max-w-[15rem] rounded-xl border border-bone/15 bg-ink/85 px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 ${
           line ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -608,10 +608,10 @@ export default function Fixer() {
 
         {banner ? (
           <div className="pointer-events-none absolute inset-x-2 bottom-6 rounded-xl border border-bone/25 bg-ink/90 px-3 py-2 text-center backdrop-blur-sm tablet:bottom-8">
-            <p className="font-mono text-[10px] uppercase tracking-meta text-ember">{t('fixer.evolved', language)}</p>
+            <p className="font-mono text-xs uppercase tracking-meta text-ember">{t('fixer.evolved', language)}</p>
             <p className="mt-1 text-sm font-medium leading-tight text-bone tablet:text-base">{t(`fixer.stage${banner}`, language)}</p>
             {banner === MAX_LEVEL ? (
-              <p className="mt-1 font-mono text-[10px] leading-snug text-ash">{t('fixer.stage4.title', language)}</p>
+              <p className="mt-1 font-mono text-xs leading-snug text-ash">{t('fixer.stage4.title', language)}</p>
             ) : null}
           </div>
         ) : null}
@@ -621,7 +621,7 @@ export default function Fixer() {
         <div className="h-px w-full overflow-hidden bg-bone/15">
           <div className="h-full origin-left bg-ember transition-transform duration-500" style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
         </div>
-        <p className="font-mono text-[9px] uppercase tracking-meta text-ash tablet:text-[10px]">
+        <p className="font-mono text-xs uppercase tracking-meta text-ash">
           {t('fixer.level', language)} {level}
           {level === MAX_LEVEL ? ` · ${t('fixer.max', language)}` : ''}
           <span className="hidden tablet:inline"> — {stageName}</span>

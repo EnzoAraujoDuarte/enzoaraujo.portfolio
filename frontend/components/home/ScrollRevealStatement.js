@@ -77,7 +77,7 @@ export default function ScrollRevealStatement({ text, eyebrow }) {
         <p
           key={text}
           data-statement
-          className="font-display text-[clamp(1.75rem,5.2vw,4.25rem)] font-semibold text-bone leading-[1.12] tracking-[-0.035em] max-w-5xl text-pretty"
+          className="font-display text-[clamp(1.75rem,5.2vw,4.25rem)] font-semibold text-bone leading-[1.12] tracking-display max-w-5xl text-pretty"
         >
           {withAccent(text)}
         </p>

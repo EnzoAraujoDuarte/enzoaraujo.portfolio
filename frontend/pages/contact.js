@@ -86,7 +86,7 @@ export default function Contact() {
             </p>
             <h1
               data-reveal
-              className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-[-0.04em] leading-[0.98] text-balance"
+              className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance"
             >
               {t('contact.title', language)}
             </h1>

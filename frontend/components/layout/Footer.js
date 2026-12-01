@@ -23,12 +23,12 @@ export default function Footer() {
         <div data-reveal
           className="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_auto] gap-12 laptop:gap-20">
           <div>
-            <p className="font-display text-xs font-medium uppercase tracking-[0.28em] text-ember mb-6">
+            <p className="font-display text-xs font-medium uppercase tracking-label text-ember mb-6">
               {t('footer.eyebrow', language)}
             </p>
 
             <Link href="/contact" className="group inline-block">
-              <h2 className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-bold text-bone leading-[0.98] tracking-[-0.04em] text-balance">
+              <h2 className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone leading-[0.98] tracking-display text-balance">
                 {t('footer.title', language)}
               </h2>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ember">
@@ -40,7 +40,7 @@ export default function Footer() {
 
           <nav className="flex flex-col gap-10 largemobile:flex-row laptop:flex-col laptop:gap-12 largemobile:gap-16">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ash mb-4">
+              <p className="text-xs font-semibold uppercase tracking-label text-ash mb-4">
                 {isEnglish ? 'Navigate' : 'Navegar'}
               </p>
               <ul>
@@ -58,7 +58,7 @@ export default function Footer() {
             </div>
 
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-ash mb-4">
+              <p className="text-xs font-semibold uppercase tracking-label text-ash mb-4">
                 {isEnglish ? 'Elsewhere' : 'Onde me achar'}
               </p>
               <ul>

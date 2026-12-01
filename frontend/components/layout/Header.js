@@ -50,7 +50,7 @@ export default function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="relative z-10 font-display text-xl tablet:text-2xl font-semibold tracking-[-0.03em] group flex items-baseline gap-0.5"
+            className="relative z-10 font-display text-xl tablet:text-2xl font-semibold tracking-display group flex items-baseline gap-0.5"
           >
             <span className="text-bone">Enzo</span>
             <span className="text-ash transition-colors duration-300 group-hover:text-bone/70">
@@ -65,7 +65,7 @@ export default function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`relative flex min-h-[44px] items-center px-4 font-mono text-[11px] uppercase tracking-meta transition-colors duration-300 group ${
+                className={`relative flex min-h-[44px] items-center px-4 font-mono text-xs uppercase tracking-meta transition-colors duration-300 group ${
                   isActive(item.href) ? 'text-bone' : 'text-ash hover:text-bone'
                 }`}
               >

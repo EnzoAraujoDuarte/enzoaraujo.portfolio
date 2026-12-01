@@ -41,7 +41,12 @@ module.exports = {
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
-        meta: '0.22em',
+        // Roles, not values: the display and title tracking tighten as type grows,
+        // label and meta open up small uppercase text so it stays readable at 12px.
+        display: '-0.035em',
+        title: '-0.02em',
+        label: '0.14em',
+        meta: '0.16em',
       },
     },
   },
