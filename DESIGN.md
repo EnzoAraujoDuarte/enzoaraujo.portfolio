@@ -100,7 +100,7 @@ Warm neutrals on near-black, with one hot accent.
 **Hand-made layer.** The site is polished, so a few things are deliberately drawn by hand: a wobbly ember marker line under one word and short notes in a handwriting face (Caveat, `font-hand`) with a hand-drawn arrow, like margin notes from whoever built it. Components are `MarkerUnderline` and `HandNote` in `components/ui/HandNote.js`. The lines draw themselves on once, and are static with reduced motion.
 
 ### Named Rules
-**The Margin Note Rule.** At most one hand-made mark per screen, never on body text or inside forms, never a fact the page does not state elsewhere. The notes are the voice of a person, so they stay short and a little funny.
+**The Margin Note Rule.** The hand-made layer is the site's most loved signature (Enzo, 2026-12-01), so it appears on every page, at the moments where a person would scribble: a greeting by the portrait, a pointer to the mascot, a nudge beside the call to action, a thank-you at the end of an article. A few per page at most, one per screen, never on body text or inside forms, never a fact the page does not state elsewhere. Notes are short, a little funny, and in the language of the page. Strokes draw when they scroll into view.
 
 **The One Serif Word Rule.** At most one accent word per headline, always through `withAccent`.
 

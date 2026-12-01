@@ -322,7 +322,10 @@ export default function About() {
                 title={t('about.projects.title', language)}
                 lead={t('about.projects.lead', language)}
               />
-              <div className="grid grid-cols-1 tablet:grid-cols-2 laptop:grid-cols-3 gap-x-8 gap-y-14 laptop:gap-x-10">
+              <div className="relative grid grid-cols-1 tablet:grid-cols-2 laptop:grid-cols-3 gap-x-8 gap-y-14 laptop:gap-x-10">
+                <HandNote arrow={null} rotate={-4} delay={0.4} className="absolute -top-9 right-2 hidden laptop:block">
+                  {t('craft.projects', language)}
+                </HandNote>
                 {projects.map((project, index) => (
                   <ProjectCard
                     key={project.id}
