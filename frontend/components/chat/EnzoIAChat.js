@@ -326,7 +326,7 @@ export default function EnzoIAChat() {
     <>
       <motion.button
         onClick={handleButtonClick}
-        className="fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-ember hover:bg-ember-dim text-bone shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
+        className="fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-ember hover:bg-ember-bright text-bone shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 20 }}
@@ -548,7 +548,7 @@ export default function EnzoIAChat() {
                     <button
                       onClick={() => handleSendMessage()}
                       disabled={!inputValue.trim() || isLoading}
-                      className="p-2 bg-ember text-ink rounded-lg hover:bg-ember-dim disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="p-2 bg-ember text-ink rounded-lg hover:bg-ember-bright disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       {isLoading ? (
                         <div className="w-5 h-5 border-2 border-ink border-t-transparent rounded-full animate-spin"></div>

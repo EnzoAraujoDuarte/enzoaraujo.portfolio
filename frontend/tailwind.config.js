@@ -24,7 +24,13 @@ module.exports = {
         ash: '#8B8880',
         ember: {
           DEFAULT: '#FF4D1C',
-          dim: '#C63A13',
+          bright: '#FF6A3D',
+        },
+
+        // The one status colour besides ember. Errors use ember itself: it already means
+        // 'something here needs you', so a second red would only dilute it.
+        signal: {
+          ok: '#7BC8A4',
         },
 
         // `dark-lighter` is still the surface behind inline code in articles.

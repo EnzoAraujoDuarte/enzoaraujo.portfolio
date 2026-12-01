@@ -45,7 +45,7 @@ function AboutHero({ language, isEnglish }) {
             <span className="h-1.5 w-1.5 rounded-full bg-ember" />
             {t('about.currentRole', language)}
           </span>
-          <span className="text-xs text-ash/70">
+          <span className="text-xs text-ash">
             {isEnglish ? 'New York · Remote' : 'Nova York · Remoto'}
           </span>
         </div>
@@ -115,7 +115,7 @@ function AboutHero({ language, isEnglish }) {
 
         <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-ember/70 pt-3">
           <figcaption className="meta">Enzo Araujo Duarte</figcaption>
-          <span className="font-mono text-xs text-ash/60">
+          <span className="font-mono text-xs text-ash">
             {isEnglish ? 'New York · Remote' : 'Nova York · Remoto'}
           </span>
         </div>
@@ -186,7 +186,7 @@ function EducationSection({ language, isEnglish }) {
                   </p>
                   <span
                     className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-label ${
-                      item.isOngoing ? 'text-ember' : 'text-emerald-400'
+                      item.isOngoing ? 'text-ember' : 'text-signal-ok'
                     }`}
                   >
                     {item.isOngoing ? (
@@ -245,7 +245,7 @@ function ClosingCallToAction({ language, isEnglish }) {
         <div className="flex flex-wrap gap-3 flex-shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-ember text-ink hover:bg-ember-dim transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-ember text-ink hover:bg-ember-bright transition-colors duration-200"
           >
             {isEnglish ? 'Get in touch' : 'Falar comigo'}
             <FiArrowUpRight className="w-4 h-4" />

@@ -82,10 +82,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 tablet:mt-20 pt-8 border-t border-bone/[0.06] flex flex-col largemobile:flex-row largemobile:items-center largemobile:justify-between gap-4">
-          <p className="text-xs text-ash/70">
+          <p className="text-xs text-ash">
             © {new Date().getFullYear()} Enzo Araujo Duarte
           </p>
-          <p className="text-xs text-ash/70">{t('footer.builtWith', language)}</p>
+          <p className="text-xs text-ash">{t('footer.builtWith', language)}</p>
         </div>
       </div>
     </footer>

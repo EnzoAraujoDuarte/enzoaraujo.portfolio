@@ -8,7 +8,8 @@ colors:
   bone: "#EDEAE3"
   ash: "#8B8880"
   ember: "#FF4D1C"
-  ember-dim: "#C63A13"
+  ember-bright: "#FF6A3D"
+  signal-ok: "#7BC8A4"
 typography:
   display:
     fontFamily: "Clash Display, Satoshi, sans-serif"
@@ -40,7 +41,7 @@ components:
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-primary-hover:
-    backgroundColor: "{colors.ember-dim}"
+    backgroundColor: "{colors.ember-bright}"
 ---
 
 # Design System: enzoaraujo.portfolio
@@ -65,7 +66,8 @@ The surface is near-black with warm off-white text and a single orange-red ember
 Warm neutrals on near-black, with one hot accent.
 
 ### Primary
-- **Ember** (#FF4D1C): buttons, links in articles, quote rules, inline code, the progress line. Hover state is **Ember Dim** (#C63A13).
+- **Ember** (#FF4D1C): buttons, links in articles, quote rules, inline code, the progress line. Hover goes brighter, not darker: **Ember Bright** (#FF6A3D) keeps ink text at 6.9:1 (the old darker hover was 3.8:1). Errors use ember itself, since it already means "something here needs you".
+- **Signal Ok** (#7BC8A4): the only other status colour, for "done", "ongoing" and success. 10:1 on ink.
 
 ### Neutral
 - **Ink** (#0B0B0C): page background.
@@ -75,6 +77,8 @@ Warm neutrals on near-black, with one hot accent.
 - **Ash** (#8B8880): meta rows and counters.
 
 ### Named Rules
+**The Ash Floor Rule.** Secondary text is `ash` or `bone` at 55% or more, never `ash` at reduced opacity (ash at 60% measured 2.7:1; ash is 5.6:1, bone at 55% is 5.4:1).
+
 **The One Ember Rule (proposed).** Ember appears only where something can be acted on or has been fixed; it never decorates.
 
 ## Typography

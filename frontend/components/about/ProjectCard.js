@@ -69,7 +69,7 @@ export default function ProjectCard({ project, index }) {
             </span>
           ))}
           {project.tags.length > 3 && (
-            <span className="font-mono text-xs text-ash/60">+{project.tags.length - 3}</span>
+            <span className="font-mono text-xs text-ash">+{project.tags.length - 3}</span>
           )}
         </div>
       </div>
