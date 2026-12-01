@@ -59,7 +59,7 @@ The surface is near-black with warm off-white text and a single orange-red ember
 - Italic serif word inside a display headline (`withAccent`).
 - Mono micro-labels with wide tracking for indices and meta.
 - Pill buttons.
-- Grain, cursor, curtain, magnetic buttons: strong but common to many portfolios (judge in the baseline critique).
+- Grain, cursor, curtain, magnetic buttons: strong but common to many portfolios. Decision (2026-12-01): keep them, but the custom cursor steps aside over reading text, fields and dialogs, where the system cursor serves better, and the curtain is 0.4 s per half.
 
 ## Colors
 
