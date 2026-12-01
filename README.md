@@ -57,3 +57,7 @@ Put local values in `frontend/.env.local` and `backend/.env`. Git ignores both.
 ## Working on it
 
 [`AGENTS.md`](AGENTS.md) has the commands that must pass and the conventions for this repo. Branches, commits, and pull requests follow the rules in my personal coding tools: `<type>/<description>` branches, Conventional Commits, one purpose per pull request.
+
+## Share pictures
+
+Each page and article has its own 1200x630 picture for when a link is shared, in both languages: `frontend/public/share/<page>.<locale>.png`. They are drawn by a script from the site's own titles, fonts and mascot, and committed, so a deploy draws nothing. After changing a title or adding an article, run `cd frontend && npm run share-images` and commit the result.

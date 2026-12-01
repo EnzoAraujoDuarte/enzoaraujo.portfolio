@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import Layout from '../components/layout/Layout';
 import { useReveal } from '../hooks/useReveal';
 import { useLanguage } from '../hooks/useLanguage';
-import { useLocaleMeta } from '../lib/seo';
+import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
 import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
@@ -16,6 +16,7 @@ export default function Contact() {
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
   const localeMeta = useLocaleMeta('/contact');
+  const shareImage = useShareImage('contact');
 
   const pageTitle = isEnglish
     ? 'Contact | Enzo Araujo Duarte — Software Developer'
@@ -64,10 +65,7 @@ export default function Contact() {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
-        <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
+        {shareImage}
 
         {/* Twitter */}
         <meta name="twitter:card" content="summary" />

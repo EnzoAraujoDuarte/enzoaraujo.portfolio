@@ -6,7 +6,7 @@ import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
 import PageBackdrop from '../../components/layout/PageBackdrop';
 import { useLanguage } from '../../hooks/useLanguage';
-import { useLocaleMeta } from '../../lib/seo';
+import { useLocaleMeta, useShareImage } from '../../lib/seo';
 import { t } from '../../locales/translations';
 import { getArticleSummaries } from '../../lib/articles';
 import { formatArticleDate } from '../../utils/dateUtils';
@@ -19,6 +19,7 @@ export default function Blog({ articles }) {
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
   const localeMeta = useLocaleMeta('/blog');
+  const shareImage = useShareImage('blog');
 
   const pageTitle = isEnglish
     ? 'Writing | Enzo Araujo Duarte'
@@ -34,10 +35,7 @@ export default function Blog({ articles }) {
         <meta property="og:type" content="website" />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={t('blog.meta.description', language)} />
-        <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
+        {shareImage}
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={t('blog.meta.description', language)} />

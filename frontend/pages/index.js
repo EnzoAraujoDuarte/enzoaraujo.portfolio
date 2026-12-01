@@ -10,7 +10,7 @@ import PracticeSection from '../components/home/PracticeSection';
 import { HandNote } from '../components/ui/HandNote';
 import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
-import { useLocaleMeta } from '../lib/seo';
+import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getArticleSummaries } from '../lib/articles';
 import { formatArticleDate } from '../utils/dateUtils';
@@ -352,6 +352,7 @@ export default function Home({ latestArticle }) {
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
   const localeMeta = useLocaleMeta('/');
+  const shareImage = useShareImage('home');
 
 
   useReveal(rootRef, [isEnglish]);
@@ -405,10 +406,7 @@ export default function Home({ latestArticle }) {
         <meta property="og:locale" content={isEnglish ? 'en_US' : 'pt_BR'} />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
+        {shareImage}
         <meta name="twitter:title" content={metaTitle} />
         <meta name="twitter:description" content={stripAccent(t('home.meta.description', language))} />
 
