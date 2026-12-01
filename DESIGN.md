@@ -97,7 +97,11 @@ Warm neutrals on near-black, with one hot accent.
 - **Body** (400, 1.0625rem, 1.75): article text, at 70% bone.
 - **Label** (mono, 10px, 0.22em, uppercase): section index and meta rows.
 
+**Hand-made layer.** The site is polished, so a few things are deliberately drawn by hand: a wobbly ember marker line under one word and short notes in a handwriting face (Caveat, `font-hand`) with a hand-drawn arrow, like margin notes from whoever built it. Components are `MarkerUnderline` and `HandNote` in `components/ui/HandNote.js`. The lines draw themselves on once, and are static with reduced motion.
+
 ### Named Rules
+**The Margin Note Rule.** At most one hand-made mark per screen, never on body text or inside forms, never a fact the page does not state elsewhere. The notes are the voice of a person, so they stay short and a little funny.
+
 **The One Serif Word Rule.** At most one accent word per headline, always through `withAccent`.
 
 ## Layout

@@ -45,6 +45,7 @@ module.exports = {
         display: ['var(--font-display)', 'var(--font-body)', 'sans-serif'],
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        hand: ['var(--font-hand)', 'cursive'],
       },
       transitionTimingFunction: {
         // The same confident deceleration as EASE.expressive in lib/motion.

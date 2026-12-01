@@ -1,5 +1,7 @@
 import { Fragment } from 'react';
 
+import { MarkerUnderline } from '../components/ui/HandNote';
+
 const MARKER = /\*([^*]+)\*/g;
 
 /**
@@ -10,7 +12,7 @@ const MARKER = /\*([^*]+)\*/g;
  *
  *   'focado em *e-commerce* e sistemas'  →  focado em <em>e-commerce</em> e sistemas
  */
-export function withAccent(text) {
+export function withAccent(text, { underline = false } = {}) {
   if (!text || !text.includes('*')) return text;
 
   const parts = [];
@@ -19,8 +21,9 @@ export function withAccent(text) {
   for (const match of text.matchAll(MARKER)) {
     if (match.index > cursor) parts.push(text.slice(cursor, match.index));
     parts.push(
-      <em key={match.index} className="accent">
+      <em key={match.index} className={underline ? 'accent relative inline-block' : 'accent'}>
         {match[1]}
+        {underline ? <MarkerUnderline /> : null}
       </em>
     );
     cursor = match.index + match[0].length;

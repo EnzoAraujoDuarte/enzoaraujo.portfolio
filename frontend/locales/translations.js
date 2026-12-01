@@ -8,6 +8,9 @@ const translations = {
 
     // Home page
     'home.proof': 'Enzo Araujo Duarte · Desenvolvedor de software na 260 Sample Sale',
+    'craft.poke': 'clica nele!',
+    'craft.about': 'oi, sou eu!',
+    'craft.contact': 'pode escrever, sem cerimônia',
     'home.title': 'Resolvo problemas. A stack vem *depois*.',
     'home.subtitle': 'Desenvolvedor de software focado em *e-commerce* e sistemas web. Uso a tecnologia como ferramenta para resolver problemas reais de negócio — não o contrário.',
     'home.cta.cv': 'Baixar CV',
@@ -148,6 +151,9 @@ const translations = {
 
     // Home page
     'home.proof': 'Enzo Araujo Duarte · Software developer at 260 Sample Sale',
+    'craft.poke': 'poke him!',
+    'craft.about': "hi, it's me!",
+    'craft.contact': 'write me, no fuss',
     'home.title': 'I solve problems. The stack comes *second*.',
     'home.subtitle': 'Software developer focused on *e-commerce* and web systems. I use technology as a tool to solve real business problems — not the other way around.',
     'home.cta.cv': 'Download CV',

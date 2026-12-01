@@ -136,7 +136,7 @@ function Hero({ language, cvFile }) {
           data-hero-copy
           className="mt-8 tablet:mt-10 max-w-xl laptop:max-w-2xl text-base tablet:text-lg laptop:text-xl text-bone/70 leading-relaxed text-pretty"
         >
-          {withAccent(t('home.subtitle', language))}
+          {withAccent(t('home.subtitle', language), { underline: true })}
         </p>
 
         <div

@@ -8,6 +8,7 @@ import { t } from '../locales/translations';
 import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
 import PageBackdrop from '../components/layout/PageBackdrop';
+import { HandNote } from '../components/ui/HandNote';
 
 export default function Contact() {
   const rootRef = useRef(null);
@@ -80,7 +81,10 @@ export default function Contact() {
         {/* Content */}
         <div className="relative z-10 container page-top">
           {/* Header Section */}
-          <div data-reveal-group className="mb-12 tablet:mb-16">
+          <div data-reveal-group className="relative mb-12 tablet:mb-16">
+            <HandNote arrow="down-left" rotate={5} delay={1.4} className="absolute right-4 top-6 z-10 hidden laptop:block">
+              {t('craft.contact', language)}
+            </HandNote>
             <p data-reveal className="meta mb-6 text-ember">
               {isEnglish ? 'Get in touch' : 'Fale comigo'}
             </p>

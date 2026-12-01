@@ -9,6 +9,7 @@ import { useReveal } from '../hooks/useReveal';
 import { usePointerMask } from '../hooks/usePointerMask';
 import PageBackdrop from '../components/layout/PageBackdrop';
 import SectionHeading from '../components/about/SectionHeading';
+import { HandNote } from '../components/ui/HandNote';
 import CareerTimeline from '../components/about/CareerTimeline';
 import SkillDomainCard from '../components/about/SkillDomainCard';
 import ProjectCard from '../components/about/ProjectCard';
@@ -67,6 +68,9 @@ function AboutHero({ language, isEnglish }) {
         ref={plateRef}
         className="group relative mx-auto w-full max-w-[19rem] flex-shrink-0 tablet:mx-0 tablet:max-w-[17rem] laptop:max-w-[21rem]"
       >
+        <HandNote arrow="down-right" rotate={-7} delay={1.6} className="absolute -left-24 top-8 z-10 hidden tablet:block">
+          {t('craft.about', language)}
+        </HandNote>
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image
             src="/Images/enzo-profile.webp"
