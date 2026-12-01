@@ -28,10 +28,6 @@ function AboutHero({ language, isEnglish }) {
       data-reveal-group
       className="grid grid-cols-1 tablet:grid-cols-[minmax(0,1fr)_auto] tablet:items-end gap-10 tablet:gap-14">
       <div>
-        <p data-reveal className="meta mb-6 text-ember">
-          {t('about.eyebrow', language)}
-        </p>
-
         <h1 data-reveal className="font-display text-4xl tablet:text-5xl laptop:text-6xl desktop:text-7xl font-semibold text-bone leading-[0.98] tracking-display text-balance">
           {t('about.headline', language)}
         </h1>
@@ -48,6 +44,16 @@ function AboutHero({ language, isEnglish }) {
           <span className="text-xs text-ash">
             {isEnglish ? 'New York · Remote' : 'Nova York · Remoto'}
           </span>
+        </div>
+
+        <div data-reveal className="mt-8">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-ember text-ink hover:bg-ember-bright transition-colors duration-200"
+          >
+            {t('home.cta.button', language)}
+            <FiArrowUpRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
 
@@ -130,8 +136,6 @@ function ApproachSection({ language, isEnglish }) {
   return (
     <section>
       <SectionHeading
-        index="01"
-        label={isEnglish ? 'Approach' : 'Abordagem'}
         title={t('about.approach.title', language)}
       />
 
@@ -164,8 +168,6 @@ function EducationSection({ language, isEnglish }) {
   return (
     <section>
       <SectionHeading
-        index="05"
-        label={isEnglish ? 'Education' : 'Formação'}
         title={t('about.education.title', language)}
       />
 
@@ -314,8 +316,6 @@ export default function About() {
 
             <section>
               <SectionHeading
-                index="02"
-                label={isEnglish ? 'Experience' : 'Experiência'}
                 title={t('about.career.title', language)}
               />
               <CareerTimeline career={career} isEnglish={isEnglish} />
@@ -323,8 +323,6 @@ export default function About() {
 
             <section>
               <SectionHeading
-                index="03"
-                label={isEnglish ? 'Selected work' : 'Projetos'}
                 title={t('about.projects.title', language)}
                 lead={t('about.projects.lead', language)}
               />
@@ -342,8 +340,6 @@ export default function About() {
 
             <section>
               <SectionHeading
-                index="04"
-                label="Stack"
                 title={t('about.skills.title', language)}
                 lead={t('about.skills.lead', language)}
               />

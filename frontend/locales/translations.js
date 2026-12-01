@@ -79,7 +79,6 @@ const translations = {
     'home.cta.button': 'Falar comigo',
 
     // About page
-    'about.eyebrow': 'Sobre mim',
     'about.headline': 'Resolvo problemas. A stack vem depois.',
     'about.lead': 'Sou Software Developer na 260 Sample Sale, onde construo e mantenho soluções para lojas Shopify e sistemas internos — com foco em performance, experiência do usuário e regras de negócio que precisam funcionar em escala.',
     'about.currentRole': 'Software Developer · 260 Sample Sale',
@@ -220,7 +219,6 @@ const translations = {
     'home.cta.button': 'Get in touch',
 
     // About page
-    'about.eyebrow': 'About me',
     'about.headline': 'I solve problems. The stack comes second.',
     'about.lead': "I'm a Software Developer at 260 Sample Sale, building and maintaining solutions for Shopify storefronts and internal systems — focused on performance, user experience and business logic that has to hold up at scale.",
     'about.currentRole': 'Software Developer · 260 Sample Sale',

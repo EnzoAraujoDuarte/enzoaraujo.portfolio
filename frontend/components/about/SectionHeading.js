@@ -1,15 +1,7 @@
-
-export default function SectionHeading({ index, label, title, lead }) {
+export default function SectionHeading({ title, lead }) {
   return (
     <header data-reveal
       className="mb-10 tablet:mb-14">
-      <div className="flex items-center gap-4 mb-6">
-        <p className="text-xs font-semibold uppercase tracking-label text-bone/55 whitespace-nowrap">
-          {index} — {label}
-        </p>
-        <div className="flex-1 h-px bg-bone/10" />
-      </div>
-
       <h2 className="font-display text-3xl tablet:text-4xl laptop:text-5xl font-semibold text-bone tracking-display leading-[1.05] text-balance">
         {title}
       </h2>
