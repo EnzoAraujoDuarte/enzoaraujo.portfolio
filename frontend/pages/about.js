@@ -13,7 +13,7 @@ import CareerTimeline from '../components/about/CareerTimeline';
 import SkillDomainCard from '../components/about/SkillDomainCard';
 import ProjectCard from '../components/about/ProjectCard';
 import { useLanguage } from '../hooks/useLanguage';
-import { useLocaleMeta } from '../lib/seo';
+import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getCareer, getSkillDomains, getEducation, getLanguages } from '../components/about/data';
 import { getProjects } from '../components/about/projects';
@@ -266,6 +266,7 @@ export default function About() {
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
   const localeMeta = useLocaleMeta('/about');
+  const shareImage = useShareImage('about');
 
   const career =useMemo(() => getCareer(isEnglish), [isEnglish]);
   const skillDomains = useMemo(() => getSkillDomains(isEnglish), [isEnglish]);
@@ -293,10 +294,7 @@ export default function About() {
         <meta property="og:description" content={pageDescription} />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
+        {shareImage}
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
       </Head>

@@ -11,7 +11,7 @@ import ArticleContents from '../../components/blog/ArticleContents';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
 import { getArticle, getArticleLocales, getArticleSlugs } from '../../lib/articles';
-import { useLocaleMeta, useLocalizedUrl } from '../../lib/seo';
+import { useLocaleMeta, useShareImage, useLocalizedUrl } from '../../lib/seo';
 import { formatArticleDate } from '../../utils/dateUtils';
 import { FiArrowLeft } from 'react-icons/fi';
 
@@ -49,6 +49,7 @@ export default function Article({ article, availableLocales }) {
   const path = `/blog/${article.slug}`;
   const canonical = useLocalizedUrl(path);
   const localeMeta = useLocaleMeta(path, availableLocales);
+  const shareImage = useShareImage(`article-${article.slug}`);
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -70,10 +71,7 @@ export default function Article({ article, availableLocales }) {
         <meta property="og:type" content="article" />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.description} />
-        <meta property="og:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content="https://enzoaraujo.site/Images/art/og.jpg" />
+        {shareImage}
         <meta property="article:published_time" content={article.date} />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={article.title} />

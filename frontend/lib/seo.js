@@ -18,6 +18,21 @@ export function useLocalizedUrl(path) {
 }
 
 /**
+ * The picture that shows when a page is shared, in the language being served. They are drawn by
+ * `npm run share-images` into public/share, one per page and one per article.
+ */
+export function useShareImage(name) {
+  const { locale } = useRouter();
+  const url = `${SITE_URL}/share/${name}.${locale}.png`;
+  return [
+    <meta key="og:image" property="og:image" content={url} />,
+    <meta key="og:image:width" property="og:image:width" content="1200" />,
+    <meta key="og:image:height" property="og:image:height" content="630" />,
+    <meta key="twitter:image" name="twitter:image" content={url} />,
+  ];
+}
+
+/**
  * Head tags that say which URL this page is and where its translations live.
  * Each locale is its own canonical, so a search engine keeps both languages
  * instead of folding one into the other. `availableLocales` narrows the
