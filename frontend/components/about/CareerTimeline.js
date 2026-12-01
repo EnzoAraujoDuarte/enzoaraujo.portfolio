@@ -20,7 +20,7 @@ function Role({ role, isCurrent, isEnglish }) {
       <div
         className={`absolute left-0 top-[7px] w-[11px] h-[11px] rounded-full border-2 ${
           isCurrent
-            ? 'bg-ember border-ember shadow-[0_0_0_4px_rgba(147,51,234,0.15)]'
+            ? 'bg-ember border-ember shadow-[0_0_0_4px_rgba(255,77,28,0.15)]'
             : 'bg-ink border-bone/20'
         }`}
       />
@@ -63,8 +63,8 @@ export default function CareerTimeline({ career, isEnglish }) {
           {/* Company column — sticky on desktop so it anchors the roles beside it */}
           <div className="laptop:sticky laptop:top-28 laptop:self-start">
             {company.isCurrent && (
-              <span className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-signal-ok/10 text-signal-ok border border-signal-ok/20">
+                <span className="w-1.5 h-1.5 rounded-full bg-signal-ok animate-pulse" />
                 {isEnglish ? 'Current' : 'Atual'}
               </span>
             )}
@@ -78,7 +78,7 @@ export default function CareerTimeline({ career, isEnglish }) {
             </p>
 
             {company.duration && (
-              <p className="mt-1 text-xs text-ash/70">{company.duration}</p>
+              <p className="mt-1 text-xs text-ash">{company.duration}</p>
             )}
           </div>
 

@@ -74,7 +74,7 @@ function PracticeList({ items, isEnglish }) {
 
             <span className="mt-5 block font-mono text-xs tabular-nums text-ash">
               {pad(index + 1)}
-              <span className="text-ash/50"> / {pad(items.length)}</span>
+              <span className="text-ash"> / {pad(items.length)}</span>
             </span>
             <h3 className="mt-2 font-display text-xl font-semibold tracking-title text-bone">
               {item.title}

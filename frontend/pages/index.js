@@ -146,7 +146,7 @@ function Hero({ language, cvFile }) {
           <MagneticButton>
             <Link
               href="/about"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-ember text-ink text-sm tablet:text-base font-medium hover:bg-ember-dim transition-colors duration-200"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-ember text-ink text-sm tablet:text-base font-medium hover:bg-ember-bright transition-colors duration-200"
             >
               {t('home.cta.about', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -273,7 +273,7 @@ function LatestWriting({ article, language, isEnglish }) {
             >
               {formatArticleDate(article.date, isEnglish)}
             </time>
-            <span className="text-xs text-ash/70">
+            <span className="text-xs text-ash">
               {article.readingMinutes} {t('blog.readingTime', language)}
             </span>
           </div>
@@ -327,7 +327,7 @@ function ClosingCallToAction({ language }) {
           <MagneticButton className="mt-9">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-ember text-ink text-sm tablet:text-base font-semibold hover:bg-ember-dim transition-colors duration-200"
+              className="group inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-ember text-ink text-sm tablet:text-base font-semibold hover:bg-ember-bright transition-colors duration-200"
             >
               {t('home.cta.button', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

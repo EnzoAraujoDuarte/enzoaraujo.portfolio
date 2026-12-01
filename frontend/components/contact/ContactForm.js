@@ -100,17 +100,17 @@ export default function ContactForm() {
     placeholder:text-ash
     focus:outline-none focus:bg-graphite
     ${errors[fieldName]
-      ? 'border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+      ? 'border-ember focus:border-ember focus:ring-4 focus:ring-ember/10'
       : focusedField === fieldName
         ? 'border-ember focus:border-ember focus:ring-4 focus:ring-ember/10'
-        : 'border-gray-700 hover:border-gray-600'
+        : 'border-bone/10 hover:border-bone/20'
     }
   `;
 
   const iconClasses = (fieldName) => `
     absolute left-4 top-1/2 -translate-y-1/2 transition-colors duration-300
     ${errors[fieldName]
-      ? 'text-red-400'
+      ? 'text-ember'
       : focusedField === fieldName
         ? 'text-ember'
         : 'text-ash'
@@ -144,7 +144,7 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              className="mt-2 text-sm text-red-500 flex items-center gap-1.5"
+              className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
               <FiAlertCircle size={14} />
               {errors.name}
@@ -178,7 +178,7 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              className="mt-2 text-sm text-red-500 flex items-center gap-1.5"
+              className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
               <FiAlertCircle size={14} />
               {errors.email}
@@ -212,7 +212,7 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              className="mt-2 text-sm text-red-500 flex items-center gap-1.5"
+              className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
               <FiAlertCircle size={14} />
               {errors.subject}
@@ -229,7 +229,7 @@ export default function ContactForm() {
         <div className="relative">
           <FiMessageSquare className={`absolute left-4 top-4 transition-colors duration-300 ${
             errors.message
-              ? 'text-red-400'
+              ? 'text-ember'
               : focusedField === 'message'
                 ? 'text-ember'
                 : 'text-ash'
@@ -248,10 +248,10 @@ export default function ContactForm() {
               placeholder:text-ash
               focus:outline-none focus:bg-ink resize-none
               ${errors.message
-                ? 'border-red-500 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                ? 'border-ember focus:border-ember focus:ring-4 focus:ring-ember/10'
                 : focusedField === 'message'
                   ? 'border-ember focus:border-ember focus:ring-4 focus:ring-ember/10'
-                  : 'border-gray-700 hover:border-gray-600'
+                  : 'border-bone/10 hover:border-bone/20'
               }
             `}
             placeholder={isEnglish ? 'Your message...' : 'Sua mensagem...'}
@@ -263,7 +263,7 @@ export default function ContactForm() {
               initial={{ opacity: 0, y: -5 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -5 }}
-              className="mt-2 text-sm text-red-500 flex items-center gap-1.5"
+              className="mt-2 text-sm text-ember flex items-center gap-1.5"
             >
               <FiAlertCircle size={14} />
               {errors.message}
@@ -279,12 +279,12 @@ export default function ContactForm() {
             initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className="p-4 bg-green-900/20 border border-green-800 rounded-xl flex items-center gap-3"
+            className="p-4 bg-signal-ok/10 border border-signal-ok/30 rounded-xl flex items-center gap-3"
           >
-            <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-green-800/30">
-              <FiCheck className="text-green-400" size={18} />
+            <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-signal-ok/10">
+              <FiCheck className="text-signal-ok" size={18} />
             </div>
-            <p className="text-sm font-medium text-green-400">
+            <p className="text-sm font-medium text-signal-ok">
               {t('contact.form.success', language)}
             </p>
           </motion.div>
@@ -295,12 +295,12 @@ export default function ContactForm() {
             initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            className="p-4 bg-red-900/20 border border-red-800 rounded-xl flex items-center gap-3"
+            className="p-4 bg-ember/10 border border-ember/30 rounded-xl flex items-center gap-3"
           >
-            <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-red-800/30">
-              <FiAlertCircle className="text-red-400" size={18} />
+            <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-ember/10">
+              <FiAlertCircle className="text-ember" size={18} />
             </div>
-            <p className="text-sm font-medium text-red-400">
+            <p className="text-sm font-medium text-ember">
               {t('contact.form.error', language)}
             </p>
           </motion.div>
@@ -319,7 +319,7 @@ export default function ContactForm() {
           transition-all duration-300
           ${isSubmitting
             ? 'bg-ember/70 cursor-not-allowed'
-            : 'bg-ember hover:bg-ember-dim hover:shadow-lg hover:shadow-ember/25'
+            : 'bg-ember hover:bg-ember-bright hover:shadow-lg hover:shadow-ember/25'
           }
         `}
       >

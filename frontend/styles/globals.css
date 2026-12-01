@@ -132,8 +132,8 @@
   }
 
   .btn-primary {
-    @apply text-ink bg-ember hover:bg-ember-dim
-    shadow-md hover:shadow-lg border border-ember hover:border-ember-dim;
+    @apply text-ink bg-ember hover:bg-ember-bright
+    shadow-md hover:shadow-lg border border-ember hover:border-ember-bright;
   }
 
   .hide-scrollbar {

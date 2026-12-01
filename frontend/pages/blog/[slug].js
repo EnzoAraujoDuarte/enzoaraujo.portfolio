@@ -81,7 +81,7 @@ export default function Article({ article, availableLocales }) {
                 >
                   {formatArticleDate(article.date, isEnglish)}
                 </time>
-                <span className="text-ash/70">·</span>
+                <span className="text-ash">·</span>
                 <span className="text-ash">
                   {article.readingMinutes} {t('blog.readingTime', language)}
                 </span>
