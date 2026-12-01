@@ -1,5 +1,5 @@
 import localFont from 'next/font/local';
-import { Instrument_Serif, JetBrains_Mono } from 'next/font/google';
+import { Caveat, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 
 /** Display — Clash Display, self-hosted (Fontshare, ITF Free Font License). */
 export const displayFont = localFont({
@@ -45,9 +45,18 @@ export const monoFont = JetBrains_Mono({
   variable: '--font-mono',
 });
 
+/** Marker notes in the margins: the hand of the person who built the site. Used sparingly. */
+export const handFont = Caveat({
+  subsets: ['latin'],
+  weight: '600',
+  display: 'swap',
+  variable: '--font-hand',
+});
+
 export const fontVariables = [
   displayFont.variable,
   bodyFont.variable,
   serifFont.variable,
   monoFont.variable,
+  handFont.variable,
 ].join(' ');

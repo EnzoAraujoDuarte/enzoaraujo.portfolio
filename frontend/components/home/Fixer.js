@@ -5,6 +5,7 @@ import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
 import { gsap, useGSAP } from '../../lib/gsap';
 import * as M from '../../lib/motion';
+import { HandNote } from '../ui/HandNote';
 import {
   FIXER_BREAK_EVENT,
   FIXER_FIX_EVENT,
@@ -613,7 +614,7 @@ export default function Fixer() {
     <div className="absolute z-20 bottom-[4.5rem] left-4 tablet:bottom-[6%] tablet:left-auto tablet:right-[6%] flex flex-col items-start tablet:items-end gap-3">
       <p
         aria-live="polite"
-        className={`max-w-[15rem] rounded-xl border border-bone/15 bg-ink/85 px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 ${
+        className={`max-w-[15rem] rounded-xl border border-bone/15 bg-ink/85 px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 tablet:absolute tablet:right-[calc(100%+0.75rem)] tablet:top-[30%] tablet:w-max ${
           line ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -638,6 +639,12 @@ export default function Fixer() {
         </div>
 
         <Ambient level={level} />
+
+        {xp === 0 ? (
+          <HandNote arrow="down-right" rotate={-6} delay={2.4} className="absolute -left-24 top-[64%] hidden tablet:block laptop:-left-28">
+            {t('craft.poke', language)}
+          </HandNote>
+        ) : null}
 
         <button
           type="button"

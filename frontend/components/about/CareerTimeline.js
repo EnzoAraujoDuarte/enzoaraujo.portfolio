@@ -1,12 +1,5 @@
 import { formatPeriod } from '../../utils/dateUtils';
-
-function TechTag({ children }) {
-  return (
-    <span className="px-2.5 py-1 rounded-lg text-xs font-medium bg-graphite text-bone/70">
-      {children}
-    </span>
-  );
-}
+import TagLine from '../ui/TagLine';
 
 function Role({ role, isCurrent, isEnglish }) {
   const period = role.period ?? formatPeriod(role.startYear, role.startMonth, isEnglish);
@@ -42,13 +35,7 @@ function Role({ role, isCurrent, isEnglish }) {
         ))}
       </ul>
 
-      {role.stack.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {role.stack.map((tech) => (
-            <TechTag key={tech}>{tech}</TechTag>
-          ))}
-        </div>
-      )}
+      {role.stack.length > 0 && <TagLine tags={role.stack} className="mt-4" />}
     </div>
   );
 }
@@ -63,9 +50,8 @@ export default function CareerTimeline({ career, isEnglish }) {
           {/* Company column — sticky on desktop so it anchors the roles beside it */}
           <div className="laptop:sticky laptop:top-28 laptop:self-start">
             {company.isCurrent && (
-              <span className="inline-flex items-center gap-1.5 mb-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-signal-ok/10 text-signal-ok border border-signal-ok/20">
-                <span className="w-1.5 h-1.5 rounded-full bg-signal-ok animate-pulse" />
-                {isEnglish ? 'Current' : 'Atual'}
+              <span className="mb-2 inline-block -rotate-3 font-hand text-2xl leading-none text-ember">
+                {isEnglish ? 'right now' : 'agora'}
               </span>
             )}
 

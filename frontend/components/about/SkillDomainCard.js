@@ -1,3 +1,5 @@
+import TagLine from '../ui/TagLine';
+
 
 export default function SkillDomainCard({ domain, index }) {
   return (
@@ -8,9 +10,7 @@ export default function SkillDomainCard({ domain, index }) {
           {domain.name}
         </h3>
         {domain.note && (
-          <span className="px-2 py-0.5 rounded-full text-xs font-semibold uppercase tracking-label border border-bone/15 text-bone/55">
-            {domain.note}
-          </span>
+          <span className="meta">{domain.note}</span>
         )}
       </div>
 
@@ -18,16 +18,7 @@ export default function SkillDomainCard({ domain, index }) {
         {domain.description}
       </p>
 
-      <div className="mt-auto flex flex-wrap gap-1.5">
-        {domain.tools.map((tool) => (
-          <span
-            key={tool}
-            className="px-2.5 py-1 rounded-lg text-xs font-medium bg-graphite text-bone/70"
-          >
-            {tool}
-          </span>
-        ))}
-      </div>
+      <TagLine tags={domain.tools} className="mt-auto" />
     </article>
   );
 }
