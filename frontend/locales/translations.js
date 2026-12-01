@@ -122,9 +122,12 @@ const translations = {
     'footer.builtWith': 'Feito com Next.js — e reescrito algumas vezes',
 
     // 404 page
-    '404.title': 'Página não encontrada',
-    '404.description': 'A página que você está procurando não existe ou foi movida.',
-    '404.back': 'Voltar para a página inicial',
+    '404.heading': 'Esse link *quebrou*.',
+    '404.description': 'Erro 404: a página não existe ou mudou de endereço. Dá para consertar com um toque.',
+    '404.fix': 'Consertar e voltar ao início',
+    '404.fixing': 'Consertando…',
+    '404.fixed': 'Consertado. Te levei de volta ao início.',
+    '404.blog': 'Ou leia o blog'
   },
   'en-US': {
     // Header navigation
@@ -249,9 +252,12 @@ const translations = {
     'footer.builtWith': 'Built with Next.js — and rewritten a few times',
 
     // 404 page
-    '404.title': 'Page not found',
-    '404.description': 'The page you are looking for does not exist or has been moved.',
-    '404.back': 'Back to homepage',
+    '404.heading': 'This link is *broken*.',
+    '404.description': 'Error 404: the page does not exist or moved. One tap fixes it.',
+    '404.fix': 'Fix it and go home',
+    '404.fixing': 'Fixing…',
+    '404.fixed': 'Fixed. I took you back home.',
+    '404.blog': 'Or read the blog'
   }
 };
 
