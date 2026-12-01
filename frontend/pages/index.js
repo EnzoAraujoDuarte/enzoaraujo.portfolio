@@ -6,6 +6,7 @@ import { FiArrowRight, FiArrowUpRight, FiDownload } from 'react-icons/fi';
 
 import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
+import Fixer from '../components/home/Fixer';
 import PracticeSection from '../components/home/PracticeSection';
 import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
@@ -164,6 +165,8 @@ function Hero({ language, cvFile }) {
           </a>
         </div>
       </div>
+
+      <Fixer />
 
       <span
         data-hero-scroll
