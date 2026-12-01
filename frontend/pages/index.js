@@ -2,7 +2,6 @@ import { useMemo, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { FiArrowRight, FiArrowUpRight, FiLinkedin } from 'react-icons/fi';
 
 import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
@@ -19,6 +18,7 @@ import * as M from '../lib/motion';
 import { gsap, useGSAP, SplitText } from '../lib/gsap';
 import { withAccent, stripAccent } from '../lib/accent';
 import { useReveal } from '../hooks/useReveal';
+import { FiArrowRight, FiArrowUpRight, FiLinkedin } from 'react-icons/fi';
 
 // Lazy load effects and the chat widget to keep the hero bundle small
 const GridDistortion = dynamic(() => import('../components/effects/GridDistortion'), { ssr: false });

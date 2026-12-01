@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import Layout from '../components/layout/Layout';
 import { useReveal } from '../hooks/useReveal';
-import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight } from 'react-icons/fi';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
@@ -9,6 +8,7 @@ import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
 import PageBackdrop from '../components/layout/PageBackdrop';
 import { HandNote } from '../components/ui/HandNote';
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 export default function Contact() {
   const rootRef = useRef(null);

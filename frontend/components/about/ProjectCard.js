@@ -47,7 +47,7 @@ export default function ProjectCard({ project, index }) {
           style={{ backgroundImage: 'url(/Images/art/grain-256.png)' }}
         />
 
-        <span className="absolute left-3 top-3 z-10 -rotate-2 bg-bone/90 px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-label text-ink shadow-sm">
+        <span className="absolute left-3 top-3 z-10 -rotate-2 bg-bone/90 px-3 py-0.5 font-hand text-[1.4rem] font-bold leading-tight text-ink shadow-sm">
           {project.status}
         </span>
       </div>

@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiSend, FiCheck, FiAlertCircle, FiUser, FiMail, FiMessageSquare, FiFileText } from 'react-icons/fi';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
+import { FiAlertCircle, FiCheck, FiFileText, FiMail, FiMessageSquare, FiSend, FiUser } from 'react-icons/fi';
 
 export default function ContactForm() {
   const { language } = useLanguage();
@@ -220,7 +220,7 @@ export default function ContactForm() {
         </AnimatePresence>
       </div>
 
-      {/* Message Field */}
+      {/* FiMessageSquare Field */}
       <div>
         <label htmlFor="message" className="block text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.message', language)} <span className="text-ember">*</span>

@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FiArrowUpRight } from 'react-icons/fi';
 
 import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
@@ -12,6 +11,7 @@ import { t } from '../../locales/translations';
 import { getArticleSummaries } from '../../lib/articles';
 import { formatArticleDate } from '../../utils/dateUtils';
 import TagLine from '../../components/ui/TagLine';
+import { FiArrowUpRight } from 'react-icons/fi';
 
 export default function Blog({ articles }) {
   const rootRef = useRef(null);

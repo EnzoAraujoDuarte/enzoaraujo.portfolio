@@ -50,7 +50,7 @@ export default function CareerTimeline({ career, isEnglish }) {
           {/* Company column — sticky on desktop so it anchors the roles beside it */}
           <div className="laptop:sticky laptop:top-28 laptop:self-start">
             {company.isCurrent && (
-              <span className="mb-2 inline-block -rotate-3 font-hand text-2xl leading-none text-ember">
+              <span className="hand mb-2 inline-block -rotate-3 text-ember">
                 {isEnglish ? 'right now' : 'agora'}
               </span>
             )}

@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FiArrowLeft } from 'react-icons/fi';
 
 import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
@@ -14,6 +13,7 @@ import { t } from '../../locales/translations';
 import { getArticle, getArticleLocales, getArticleSlugs } from '../../lib/articles';
 import { useLocaleMeta, useLocalizedUrl } from '../../lib/seo';
 import { formatArticleDate } from '../../utils/dateUtils';
+import { FiArrowLeft } from 'react-icons/fi';
 
 export default function Article({ article, availableLocales }) {
   const rootRef = useRef(null);

@@ -156,6 +156,26 @@
     @apply pb-24 tablet:pb-32;
   }
 
+  /*
+   * Handwriting that can be read: the bold weight, never below 24px, a little tracking, full-strength
+   * colour and a dark halo so it holds up on the grain and over images.
+   */
+  .hand {
+    font-family: var(--font-hand), cursive;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.015em;
+    color: rgb(var(--bone));
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.7), 0 0 14px rgba(0, 0, 0, 0.9);
+  }
+
+  @media (min-width: 768px) {
+    .hand {
+      font-size: 1.75rem;
+    }
+  }
+
   /* Meta rows, section indices, counters. */
   .meta {
     @apply font-mono text-xs font-medium uppercase tracking-meta text-ash;

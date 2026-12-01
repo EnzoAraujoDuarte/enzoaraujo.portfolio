@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiBookOpen, FiHome, FiMail, FiUser } from 'react-icons/fi';
 
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems, isActiveRoute } from '../../lib/navigation';
+import { FiBookOpen, FiHome, FiMail, FiUser } from 'react-icons/fi';
 
 const ICONS = {
   '/': FiHome,

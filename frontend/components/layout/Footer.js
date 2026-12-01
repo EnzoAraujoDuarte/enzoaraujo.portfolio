@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems } from '../../lib/navigation';
 import { t } from '../../locales/translations';
 import { HandNote } from '../ui/HandNote';
+import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/EnzoAraujoDuarte', Icon: FiGithub },

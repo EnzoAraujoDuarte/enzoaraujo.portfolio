@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiGlobe } from 'react-icons/fi';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems, isActiveRoute } from '../../lib/navigation';
+import { FiGlobe } from 'react-icons/fi';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiTool } from 'react-icons/fi';
 
 import Layout from '../components/layout/Layout';
 import { HandNote } from '../components/ui/HandNote';
@@ -12,6 +11,7 @@ import { FIXER_STORAGE_KEY, levelForXp } from '../lib/fixer';
 import { gsap, useGSAP } from '../lib/gsap';
 import * as M from '../lib/motion';
 import { t } from '../locales/translations';
+import { FiTool } from 'react-icons/fi';
 
 const FIX_DURATION_S = 1.1;
 

@@ -48,7 +48,7 @@ export const monoFont = JetBrains_Mono({
 /** Marker notes in the margins: the hand of the person who built the site. Used sparingly. */
 export const handFont = Caveat({
   subsets: ['latin'],
-  weight: '600',
+  weight: '700',
   display: 'swap',
   variable: '--font-hand',
 });
