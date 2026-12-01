@@ -157,7 +157,6 @@ const translations = {
     'blog.backToList': 'Voltar para a escrita',
 
     // Footer
-    'footer.eyebrow': 'Vamos trabalhar juntos',
     'footer.title': 'Conta o problema. Eu cuido do código.',
     'footer.cta': 'Iniciar uma conversa',
     'footer.builtWith': 'Feito com Next.js — e reescrito algumas vezes',
@@ -328,7 +327,6 @@ const translations = {
     'blog.backToList': 'Back to writing',
 
     // Footer
-    'footer.eyebrow': "Let's work together",
     'footer.title': 'Tell me the problem. I will handle the code.',
     'footer.cta': 'Start a conversation',
     'footer.builtWith': 'Built with Next.js — and rewritten a few times',
