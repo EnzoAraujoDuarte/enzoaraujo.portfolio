@@ -374,7 +374,34 @@
   }
 
   .prose-article pre {
-    @apply my-8 p-5 rounded-2xl bg-graphite border border-bone/[0.06] overflow-x-auto text-sm leading-relaxed;
+    @apply p-5 overflow-x-auto text-sm leading-relaxed;
+  }
+
+  /* A code block is a small surface: a bar with the language and a copy button over the code. */
+  .prose-article .code-block {
+    @apply surface my-8 overflow-hidden [--surface-radius:1rem];
+  }
+
+  .prose-article .code-bar {
+    @apply flex items-center justify-between border-b border-bone/[0.07] px-5 py-2.5 font-mono text-xs uppercase tracking-label text-ash;
+  }
+
+  .prose-article .code-bar button {
+    @apply rounded-full px-3 py-1 text-xs uppercase tracking-label text-bone/70 transition-colors duration-200 hover:text-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-ember;
+  }
+
+  .prose-article h2,
+  .prose-article h3 {
+    @apply relative;
+  }
+
+  .prose-article .heading-anchor {
+    @apply absolute -left-6 top-0 text-ember no-underline opacity-0 transition-opacity duration-200;
+  }
+
+  .prose-article h2:hover .heading-anchor,
+  .prose-article h3:hover .heading-anchor {
+    @apply opacity-100;
   }
 
   .prose-article pre code {

@@ -3,6 +3,8 @@ import path from 'path';
 import matter from 'gray-matter';
 import { Marked } from 'marked';
 
+import { t } from '../locales/translations';
+
 const ARTICLES_DIR = path.join(process.cwd(), 'content', 'articles');
 const WORDS_READ_PER_MINUTE = 200;
 
@@ -55,10 +57,53 @@ export function getArticleSummaries(locale) {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
+
+function slugify(text) {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * What the reader needs and markdown does not give: an id and a link on every section heading, the list of
+ * those headings for a contents list, and a label and a copy button on every code block.
+ */
+function enhance(html, locale) {
+  const headings = [];
+  const used = new Set();
+
+  const withIds = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (match, level, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity]);
+    const base = slugify(text) || 'section';
+    let id = base;
+    for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+    used.add(id);
+    if (level === '2') headings.push({ id, text });
+    return `<h${level} id="${id}">${inner}<a class="heading-anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a></h${level}>`;
+  });
+
+  const copy = t('blog.copy', locale);
+  const copied = t('blog.copied', locale);
+  const withCode = withIds.replace(
+    /<pre><code(?: class="language-([\w-]+)")?>([\s\S]*?)<\/code><\/pre>/g,
+    (match, language, code) =>
+      `<div class="code-block"><div class="code-bar"><span>${language ?? 'code'}</span>` +
+      `<button type="button" data-copy data-copied="${copied}">${copy}</button></div>` +
+      `<pre><code${language ? ` class="language-${language}"` : ''}>${code}</code></pre></div>`
+  );
+
+  return { html: withCode, headings };
+}
+
 export function getArticle(slug, locale) {
   const article = readArticleFile(slug, locale);
   if (!article) return null;
 
   const { content, ...meta } = article;
-  return { ...meta, html: markdown.parse(content) };
+  const { html, headings } = enhance(markdown.parse(content), locale);
+  return { ...meta, html, headings };
 }
