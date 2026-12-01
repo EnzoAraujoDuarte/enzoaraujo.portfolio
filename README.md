@@ -8,6 +8,7 @@ Source of [enzoaraujo.site](https://enzoaraujo.site): a bilingual (pt-BR and en-
 | --- | --- | --- |
 | [`frontend/`](frontend/) | Next.js 14 site (pages router), Tailwind CSS, GSAP and Lenis for motion, three.js for the background effects | Vercel |
 | [`backend/`](backend/) | FastAPI service that runs the EnzoIA agent (LangGraph and Groq) | Fly.io |
+| [`tools/fixer-assets/`](tools/fixer-assets/) | Python script that turns a generated picture of the mascot into a pose image for the hero | local only |
 | `refs/` | Reference images used to generate artwork. Git ignores it and it is not shipped | local only |
 
 ## How the pieces talk
