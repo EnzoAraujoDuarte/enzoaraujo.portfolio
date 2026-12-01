@@ -1,47 +1,45 @@
-# EnzoIA Backend
+# Backend
 
-Backend API para o chatbot EnzoIA, desenvolvido com FastAPI e LangGraph.
+The EnzoIA service: a FastAPI app that runs a LangGraph agent on Groq. See the [root README](../README.md) for how it fits with the frontend and for the environment variables.
 
-## Tecnologias
+## Run it locally
 
-- **FastAPI**: Framework web moderno para Python
-- **LangGraph**: Framework para construção de agentes de IA
-- **LangChain Groq**: Integração com modelos Llama via Groq
-- **Uvicorn**: Servidor ASGI
-
-## Variáveis de Ambiente
-
-Crie um arquivo `.env` na raiz do backend:
-
-```env
-GROQ_API_KEY=sua_chave_groq_aqui
-```
-
-## Executar Localmente
+Python 3.11.
 
 ```bash
-# Instalar dependências
 pip install -r requirements.txt
-
-# Executar servidor
-python run.py
-# ou
-python -m uvicorn api:app --host 0.0.0.0 --port 8001 --reload
+echo "GROQ_API_KEY=your_key" > .env
+python run.py        # http://localhost:8001, reloads on change
 ```
 
-O servidor estará disponível em `http://localhost:8001`
+`main.py` is a terminal version of the same agent: `python main.py`.
 
 ## Endpoints
 
-- `POST /chat` - Enviar mensagem para o chatbot
-- `GET /health` - Verificar saúde da API
+| Method and path | What it does |
+| --- | --- |
+| `GET /health` | Health check, also used by Fly |
+| `POST /threads` | Opens a conversation and returns its id |
+| `GET /threads` | Lists the 50 most recent conversations |
+| `GET /threads/{thread_id}` | Returns one conversation, or 404 |
+| `POST /threads/{thread_id}/runs/stream` | Sends a message and streams the answer. Refuses with 429 past the rate limits |
+
+## Structure
+
+```text
+api.py            the FastAPI app and its routes
+main.py           terminal client for the agent
+src/agent.py      the LangGraph agent and its system prompt
+src/profile.py    the facts the agent may answer from
+src/limits.py     message length, per-visitor rate and daily budget guards
+src/state.py      the agent state
+```
+
+## Things to know
+
+- All state is in memory: conversations and rate-limit counters reset when the machine restarts. That is deliberate, because the app runs as one machine that sleeps between conversations (see the note in `src/limits.py`).
+- The agent answers only from `src/profile.py`. A change to my career facts starts there.
 
 ## Deploy
 
-Consulte `../DEPLOY.md` para instruções detalhadas de deploy em produção.
-
-### Opções de Deploy
-
-1. **Railway** (Recomendado) - Melhor para FastAPI
-2. **Render** - Alternativa gratuita
-3. **Vercel** - Serverless (pode ter limitações)
+`fly deploy` from this folder. [`fly.toml`](fly.toml) names the app and the [`Dockerfile`](Dockerfile).
