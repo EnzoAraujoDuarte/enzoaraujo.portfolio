@@ -105,11 +105,13 @@ export default function Fixer() {
   const [xp, setXp] = useState(0);
   const [line, setLine] = useState(null);
   const [banner, setBanner] = useState(null);
+  const [loadedLevel, setLoadedLevel] = useState(0);
 
   const stageRef = useRef(null);
   const reactRef = useRef(null);
   const figureRef = useRef(null);
   const idleRef = useRef(null);
+  const baseRef = useRef(null);
   const headRef = useRef(null);
   const actionRef = useRef(null);
   const sceneRef = useRef(null);
@@ -140,6 +142,12 @@ export default function Fixer() {
     xpRef.current = saved;
     setXp(saved);
   }, []);
+
+  // A cached image can finish loading before React attaches onLoad.
+  useEffect(() => {
+    const image = baseRef.current;
+    if (image && image.complete && image.naturalWidth) setLoadedLevel(level);
+  }, [level]);
 
   // The next form's artwork loads while he is still in this one.
   useEffect(() => {
@@ -401,9 +409,9 @@ export default function Fixer() {
           className="absolute inset-0 touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-bone"
         >
           <div ref={reactRef} aria-hidden="true" className="absolute inset-0">
-            <div ref={figureRef} className="absolute inset-0">
+            <div ref={figureRef} className="absolute inset-0 transition-opacity duration-200" style={{ opacity: loadedLevel === level ? 1 : 0 }}>
               <div ref={idleRef} className="absolute inset-0">
-                <Image src={asset(level, 'base')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
+                <Image ref={baseRef} onLoad={() => setLoadedLevel(level)} onError={() => setLoadedLevel(level)} src={asset(level, 'base')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
                 <div ref={headRef} className="absolute inset-0">
                   <Image src={asset(level, 'head')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
                   {spec.eyes.map((eye, index) => (
