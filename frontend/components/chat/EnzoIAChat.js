@@ -1,30 +1,14 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiX, FiSend } from 'react-icons/fi';
-import { LuBotMessageSquare, LuFastForward } from 'react-icons/lu';
+import { FiX, FiSend, FiArrowUpRight } from 'react-icons/fi';
+import { LuBotMessageSquare } from 'react-icons/lu';
 import { useLanguage } from '../../hooks/useLanguage';
-
-const getInitializationCode = (language) => {
-  const isEnglish = language === 'en-US';
-  return [
-    "import { EnzoIA } from './chat'",
-    "",
-    "const enzo = new EnzoIA({",
-    "  name: 'Enzo Araujo',",
-    "  mode: 'interactive',",
-    "  personality: 'friendly'",
-    "})",
-    "await enzo.initialize()",
-    "",
-    isEnglish ? "console.log('Connecting...')" : "console.log('Conectando...')",
-    isEnglish ? "console.log('Loading memories...')" : "console.log('Carregando memórias...')",
-    isEnglish ? "console.log('✓ EnzoIA is online!')" : "console.log('✓ EnzoIA está online!')",
-    "",
-    "enzo.startChat()"
-  ];
-};
+import { t } from '../../locales/translations';
+import { HandNote } from '../ui/HandNote';
 
 const getSuggestedQuestions = (language) => {
   const isEnglish = language === 'en-US';
@@ -46,11 +30,7 @@ const getSuggestedQuestions = (language) => {
 export default function EnzoIAChat() {
   const { language } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
-  const [showCodeAnimation, setShowCodeAnimation] = useState(false);
-  const [displayedCode, setDisplayedCode] = useState([]);
-  const [currentLine, setCurrentLine] = useState(0);
-  const [currentChar, setCurrentChar] = useState(0);
-  const [codeComplete, setCodeComplete] = useState(false);
+  const [hasOpened, setHasOpened] = useState(false);
   const [messages, setMessages] = useState([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -58,71 +38,26 @@ export default function EnzoIAChat() {
   const [streamingText, setStreamingText] = useState('');
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
-  const animationScrollRef = useRef(null);
 
-  const INITIALIZATION_CODE = getInitializationCode(language);
   const SUGGESTED_QUESTIONS = getSuggestedQuestions(language);
   const isEnglish = language === 'en-US';
-
-  useEffect(() => {
-    if (showCodeAnimation && !codeComplete) {
-      const code = getInitializationCode(language);
-      const timer = setTimeout(() => {
-        if (currentLine < code.length) {
-          const line = code[currentLine];
-
-          if (line === '') {
-            setDisplayedCode(prev => [...prev, '']);
-            setCurrentLine(prev => prev + 1);
-            setCurrentChar(0);
-          } else if (currentChar < line.length) {
-            setDisplayedCode(prev => {
-              const newCode = [...prev];
-              if (!newCode[currentLine]) {
-                newCode[currentLine] = '';
-              }
-              newCode[currentLine] = line.substring(0, currentChar + 1);
-              return newCode;
-            });
-            setCurrentChar(prev => prev + 1);
-          } else {
-            if (currentLine === code.length - 1) {
-              setTimeout(() => {
-                setCodeComplete(true);
-                setTimeout(() => {
-                  setShowCodeAnimation(false);
-                }, 500);
-              }, 250);
-            } else {
-              setCurrentLine(prev => prev + 1);
-              setCurrentChar(0);
-            }
-          }
-        }
-      }, currentLine >= 10 && currentLine <= 12 ? 50 : 20);
-
-      return () => clearTimeout(timer);
-    }
-  }, [showCodeAnimation, currentLine, currentChar, codeComplete, language]);
-
-  useEffect(() => {
-    if (isOpen && codeComplete && inputRef.current) {
-      setTimeout(() => {
-        inputRef.current?.focus();
-      }, 300);
-    }
-  }, [isOpen, codeComplete]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, streamingText]);
 
   useEffect(() => {
-    if (showCodeAnimation && animationScrollRef.current) {
-      const scrollContainer = animationScrollRef.current;
-      scrollContainer.scrollTop = scrollContainer.scrollHeight + 50;
-    }
-  }, [displayedCode, currentLine, currentChar, showCodeAnimation]);
+    if (!isOpen) return undefined;
+    const timer = setTimeout(() => inputRef.current?.focus(), 300);
+    const onKey = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [isOpen]);
 
   const createThread = async () => {
     try {
@@ -141,84 +76,38 @@ export default function EnzoIAChat() {
     return null;
   };
 
-  const hasSeenAnimation = () => {
-    if (typeof window === 'undefined') return false;
-    return localStorage.getItem('enzoIA-animation-seen') === 'true';
-  };
-
-  const markAnimationAsSeen = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('enzoIA-animation-seen', 'true');
-    }
-  };
-
-  /**
- * executar resetEnzoIAAnimation() dentro do console do navegador para resetar a animação
- */
-  const resetAnimation = () => {
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('enzoIA-animation-seen');
-    }
-  };
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      window.resetEnzoIAAnimation = resetAnimation;
-    }
-    return () => {
-      if (typeof window !== 'undefined') {
-        delete window.resetEnzoIAAnimation;
-      }
-    };
-  }, []);
-
   const handleButtonClick = async () => {
-    if (!isOpen) {
-      setIsOpen(true);
-      const shouldShowAnimation = !hasSeenAnimation();
-
-      if (shouldShowAnimation) {
-        setShowCodeAnimation(true);
-        setDisplayedCode([]);
-        setCurrentLine(0);
-        setCurrentChar(0);
-        setCodeComplete(false);
-        markAnimationAsSeen();
-      } else {
-        setShowCodeAnimation(false);
-        setCodeComplete(true);
-      }
-
-      if (!threadId) {
-        await createThread();
-      }
-    } else {
+    if (isOpen) {
       setIsOpen(false);
+      return;
     }
+    setIsOpen(true);
+    setHasOpened(true);
+    if (!threadId) await createThread();
   };
 
-  const handleQuestionClick = (question) => {
-    handleSendMessage(question);
-  };
+  const showError = (text, retry) => setMessages((prev) => [...prev, { type: 'error', text, retry }]);
 
-  const handleSendMessage = async (text = inputValue) => {
+  // `isRetry` resends a question whose answer failed, without asking it twice on screen.
+  const handleSendMessage = async (text = inputValue, isRetry = false) => {
     if (!text.trim() || isLoading) return;
+    const question = text.trim();
 
     let currentThreadId = threadId;
     if (!currentThreadId) {
       currentThreadId = await createThread();
       if (!currentThreadId) {
-        setMessages(prev => [...prev, {
-          type: 'bot',
-          text: isEnglish ? 'Failed to start conversation. Please try again.' : 'Falha ao iniciar conversa. Por favor, tente novamente.'
-        }]);
+        showError(t('chat.startFailed', language), question);
         return;
       }
     }
 
-    const userMessage = { type: 'user', text: text.trim() };
-    setMessages(prev => [...prev, userMessage]);
-    setInputValue('');
+    if (isRetry) {
+      setMessages((prev) => prev.filter((message) => message.type !== 'error'));
+    } else {
+      setMessages((prev) => [...prev, { type: 'user', text: question }]);
+      setInputValue('');
+    }
     setIsLoading(true);
     setStreamingText('');
 
@@ -226,19 +115,11 @@ export default function EnzoIAChat() {
       const response = await fetch(`/api/threads/${currentThreadId}/stream`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          content: text.trim(),
-          language: language,
-        }),
+        body: JSON.stringify({ content: question, language }),
       });
 
       if (response.status === 429) {
-        setMessages(prev => [...prev, {
-          type: 'bot',
-          text: isEnglish
-            ? 'You are sending too many messages. Please wait a moment before trying again.'
-            : 'Você está enviando muitas mensagens. Por favor, aguarde um momento antes de tentar novamente.'
-        }]);
+        showError(t('chat.rate', language), null);
         setIsLoading(false);
         return;
       }
@@ -278,9 +159,9 @@ export default function EnzoIAChat() {
               }
             } else if (payload.event === 'final') {
               setStreamingText('');
-              setMessages(prev => [...prev, {
+              setMessages((prev) => [...prev, {
                 type: 'bot',
-                text: accumulatedText || (isEnglish ? 'Sorry, I could not generate a response.' : 'Desculpe, não consegui gerar uma resposta.')
+                text: accumulatedText || t('chat.noAnswer', language),
               }]);
             } else if (payload.event === 'error') {
               throw new Error(payload.detail || 'Stream error');
@@ -291,276 +172,204 @@ export default function EnzoIAChat() {
         }
       }
 
-      if (accumulatedText && !messages.find(m => m.text === accumulatedText)) {
+      if (accumulatedText) {
         setStreamingText('');
-        setMessages(prev => {
+        setMessages((prev) => {
           const lastBot = prev[prev.length - 1];
-          if (lastBot?.type === 'bot' && lastBot?.text === accumulatedText) {
-            return prev;
-          }
+          if (lastBot?.type === 'bot' && lastBot?.text === accumulatedText) return prev;
           return [...prev, { type: 'bot', text: accumulatedText }];
         });
       }
-
     } catch (error) {
       console.error('Error sending message:', error);
       setStreamingText('');
-      setMessages(prev => [...prev, {
-        type: 'bot',
-        text: isEnglish ? 'Sorry, I encountered an error. Please try again.' : 'Desculpe, encontrei um erro. Por favor, tente novamente.'
-      }]);
+      showError(t('chat.error', language), question);
     } finally {
       setIsLoading(false);
       setStreamingText('');
     }
   };
 
-  const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
+  const handleKeyDown = (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
       handleSendMessage();
     }
   };
+
+  const hasAnswer = messages.some((message) => message.type === 'bot');
 
   return (
     <>
       <motion.button
         onClick={handleButtonClick}
-        className="fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-ember hover:bg-ember-bright text-bone shadow-lg hover:shadow-xl transition-all duration-200 flex items-center justify-center group"
-        whileHover={{ scale: 1.1 }}
+        aria-label={t('chat.launcher', language)}
+        aria-expanded={isOpen}
+        className="cta group fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 left-4 tablet:left-auto tablet:right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full text-ink"
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}
       >
-        <LuBotMessageSquare className="w-6 h-6" />
-        <span className="absolute bottom-full right-0 mb-2 px-3 py-1.5 bg-gray-900 text-bone text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          {isEnglish ? 'Chat with my AI version' : 'Converse com minha versão IA'}
-        </span>
+        <LuBotMessageSquare className="h-6 w-6" />
+        {!hasOpened ? (
+          <HandNote
+            arrow={null}
+            rotate={-4}
+            delay={1.6}
+            className="absolute right-full top-1/2 mr-4 hidden -translate-y-1/2 whitespace-nowrap tablet:block"
+          >
+            {t('chat.launcher', language)}
+          </HandNote>
+        ) : null}
       </motion.button>
 
       <AnimatePresence>
         {isOpen && (
-          <>
-            {showCodeAnimation && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                className="fixed inset-0 z-50 bg-ink/95 flex items-center justify-center"
-                onClick={() => {
-                  if (codeComplete) {
-                    setShowCodeAnimation(false);
-                  }
-                }}
-              >
-                <motion.div
-                  initial={{ scale: 0.9, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.9, opacity: 0 }}
-                  className="bg-gray-900 rounded-lg p-8 max-w-2xl w-full mx-4 relative"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <button
-                    onClick={() => {
-                      setShowCodeAnimation(false);
-                      setCodeComplete(true);
-                    }}
-                    className="absolute top-4 right-4 p-2 text-bone/55 hover:text-bone hover:bg-gray-800 rounded-lg transition-colors"
-                    title={isEnglish ? 'Skip animation' : 'Pular animação'}
-                  >
-                    <LuFastForward className="w-5 h-5" />
-                  </button>
-                  <div className="flex items-center gap-2 mb-4">
-                    <div className="flex gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                      <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                      <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                    </div>
-                    <span className="text-bone/55 ml-2 font-mono text-sm">terminal</span>
-                  </div>
-                  <div 
-                    ref={animationScrollRef}
-                    className="bg-ink/60 rounded p-4 h-96 overflow-auto font-mono text-sm hide-scrollbar"
-                  >
-                    {displayedCode.map((line, index) => (
-                      <div key={index} className="mb-1 text-bone/70">
-                        {line === '' ? (
-                          <span>&nbsp;</span>
-                        ) : (
-                          <>
-                            {line.includes('console.log') ? (
-                              <>
-                                <span className="text-blue-400">console</span>
-                                <span className="text-bone/55">.</span>
-                                <span className="text-yellow-400">log</span>
-                                <span className="text-bone/55">(</span>
-                                <span className="text-green-400">{line.match(/'([^']+)'/)?.[0] || ''}</span>
-                                <span className="text-bone/55">)</span>
-                              </>
-                            ) : line.includes('//') ? (
-                              <>
-                                <span>{line.split('//')[0]}</span>
-                                <span className="text-ash">{'//'}{line.split('//')[1]}</span>
-                              </>
-                            ) : (
-                              <span>{line}</span>
-                            )}
-                          </>
-                        )}
-                        {index === displayedCode.length - 1 &&
-                         currentLine < getInitializationCode(language).length &&
-                         currentChar < (getInitializationCode(language)[currentLine]?.length || 0) && (
-                          <span className="inline-block w-2 h-4 bg-ember ml-1 animate-pulse"></span>
-                        )}
-                      </div>
-                    ))}
-                    {currentLine >= getInitializationCode(language).length && !codeComplete && (
-                      <span className="inline-block w-2 h-4 bg-ember ml-1 animate-pulse"></span>
-                    )}
-                    {codeComplete && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 5 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-green-400 mt-2"
-                      >
-                        {isEnglish ? '✓ EnzoIA is online!' : '✓ EnzoIA está online!'}
-                      </motion.div>
-                    )}
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-
-            {codeComplete && !showCodeAnimation && (
-              <motion.div
-                initial={{ x: 400, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: 400, opacity: 0 }}
-                transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                className="fixed right-0 top-0 bottom-0 z-50 w-full max-w-md bg-graphite shadow-2xl flex flex-col"
-              >
-                <div className="flex items-center justify-between p-4 border-b border-gray-700">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-ember/20 flex items-center justify-center">
-                      <span className="text-ember font-bold">EA</span>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-bone">EnzoIA</h3>
-                      <p className="text-xs text-bone/55">Online</p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => setIsOpen(false)}
-                    className="p-2 hover:bg-ink rounded-full transition-colors"
-                  >
-                    <FiX className="w-5 h-5 text-bone/55" />
-                  </button>
+          <motion.div
+            role="dialog"
+            aria-label={t('chat.title', language)}
+            initial={{ x: 400, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: 400, opacity: 0 }}
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="surface fixed inset-0 z-50 flex flex-col rounded-none tablet:inset-y-3 tablet:left-auto tablet:right-3 tablet:w-[26rem] tablet:rounded-[2rem]"
+          >
+            <div className="flex items-center justify-between border-b border-bone/[0.08] p-4">
+              <div className="flex items-center gap-3">
+                <span className="surface surface-bubble relative block h-11 w-11 overflow-hidden [--surface-radius:0.9rem]">
+                  <Image
+                    src="/fixer/l1-thumbs.webp"
+                    alt=""
+                    width={896}
+                    height={1200}
+                    unoptimized
+                    className="absolute left-1/2 top-[-72%] h-auto w-[300%] max-w-none -translate-x-1/2"
+                    style={{ transformOrigin: '50% 0%' }}
+                  />
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-semibold leading-tight text-bone">{t('chat.title', language)}</h3>
+                  <p className="text-xs text-ash">{t('chat.subtitle', language)}</p>
                 </div>
+              </div>
+              <button
+                onClick={() => setIsOpen(false)}
+                aria-label={t('chat.close', language)}
+                className="cta-ghost flex h-10 w-10 items-center justify-center rounded-full text-bone/70 hover:text-ember"
+              >
+                <FiX className="h-5 w-5" />
+              </button>
+            </div>
 
-                <div className="flex-1 overflow-y-auto p-4 space-y-4">
-                  {messages.length === 0 && !streamingText && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="space-y-2 mb-4"
-                    >
-                      <p className="text-sm text-bone/55 mb-3 font-medium">
-                        {isEnglish ? 'Suggested questions:' : 'Perguntas sugeridas:'}
-                      </p>
-                      {SUGGESTED_QUESTIONS.map((question, index) => (
-                        <motion.button
-                          key={index}
-                          initial={{ opacity: 0, x: -10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.1 }}
-                          onClick={() => handleQuestionClick(question)}
-                          className="w-full text-left p-3 rounded-lg bg-ink hover:bg-graphite transition-colors text-sm text-bone/70 border border-transparent hover:border-ember/20"
+            <div className="flex-1 space-y-4 overflow-y-auto p-4" aria-live="polite">
+              {messages.length === 0 && !streamingText && (
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-4">
+                  <p className="mb-3 font-hand text-2xl leading-none text-bone/90">{t('chat.suggested', language)}</p>
+                  <ul>
+                    {SUGGESTED_QUESTIONS.map((question) => (
+                      <li key={question} className="border-t border-bone/[0.07] last:border-b">
+                        <button
+                          onClick={() => handleSendMessage(question)}
+                          className="group flex w-full items-start gap-3 py-3 text-left text-sm text-bone/70 transition-colors duration-200 hover:text-bone"
                         >
-                          {question}
-                        </motion.button>
-                      ))}
-                    </motion.div>
-                  )}
+                          <span aria-hidden="true" className="text-ember">/</span>
+                          <span>{question}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              )}
 
-                  {messages.map((message, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+              {messages.map((message, index) => {
+                if (message.type === 'error') {
+                  return (
+                    <div key={index} className="surface surface-bubble p-3 text-sm text-bone">
+                      <p>{message.text}</p>
+                      {message.retry ? (
+                        <button
+                          onClick={() => handleSendMessage(message.retry, true)}
+                          disabled={isLoading}
+                          className="mt-2 font-semibold text-ember underline underline-offset-4 hover:text-ember-bright disabled:opacity-50"
+                        >
+                          {t('chat.retry', language)}
+                        </button>
+                      ) : null}
+                    </div>
+                  );
+                }
+                const isUser = message.type === 'user';
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
+                  >
+                    <div
+                      className={`max-w-[85%] p-3 ${
+                        isUser
+                          ? 'cta rounded-2xl rounded-br-md text-ink'
+                          : 'surface surface-bubble text-bone'
+                      }`}
                     >
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        className={`max-w-[80%] rounded-lg p-3 ${
-                          message.type === 'user'
-                            ? 'bg-ember text-ink'
-                            : 'bg-graphite text-bone'
-                        }`}
-                      >
-                        <p className="text-sm whitespace-pre-wrap">{message.text}</p>
-                      </motion.div>
-                    </motion.div>
-                  ))}
+                      <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.text}</p>
+                    </div>
+                  </motion.div>
+                );
+              })}
 
-                  {streamingText && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="flex justify-start"
-                    >
-                      <div className="max-w-[80%] rounded-lg p-3 bg-ink text-bone">
-                        <p className="text-sm whitespace-pre-wrap">{streamingText}</p>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {isLoading && !streamingText && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="flex justify-start"
-                    >
-                      <div className="bg-ink rounded-lg p-3">
-                        <div className="flex gap-1">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </div>
-
-                <div className="p-4 border-t border-gray-700">
-                  <div className="flex items-center gap-2">
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      value={inputValue}
-                      onChange={(e) => setInputValue(e.target.value)}
-                      onKeyPress={handleKeyPress}
-                      placeholder={isEnglish ? 'Type your message...' : 'Digite sua mensagem...'}
-                      className="flex-1 px-4 py-2 border border-gray-600 rounded-lg bg-ink text-bone placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-ember"
-                    />
-                    <button
-                      onClick={() => handleSendMessage()}
-                      disabled={!inputValue.trim() || isLoading}
-                      className="p-2 bg-ember text-ink rounded-lg hover:bg-ember-bright disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                    >
-                      {isLoading ? (
-                        <div className="w-5 h-5 border-2 border-ink border-t-transparent rounded-full animate-spin"></div>
-                      ) : (
-                        <FiSend className="w-5 h-5" />
-                      )}
-                    </button>
+              {streamingText && (
+                <div className="flex justify-start">
+                  <div className="surface surface-bubble max-w-[85%] p-3 text-bone">
+                    <p className="whitespace-pre-wrap text-sm leading-relaxed">{streamingText}</p>
                   </div>
                 </div>
-              </motion.div>
-            )}
-          </>
+              )}
+
+              {isLoading && !streamingText && (
+                <p className="font-hand text-2xl leading-none text-ember motion-safe:animate-pulse">{t('chat.thinking', language)}</p>
+              )}
+
+              {hasAnswer && !isLoading ? (
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-bone/70 underline decoration-bone/30 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
+                >
+                  {t('chat.handoff', language)}
+                  <FiArrowUpRight className="h-4 w-4" />
+                </Link>
+              ) : null}
+              <div ref={messagesEndRef} />
+            </div>
+
+            <div className="border-t border-bone/[0.08] p-4">
+              <div className="flex items-center gap-2">
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={inputValue}
+                  onChange={(event) => setInputValue(event.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder={t('chat.placeholder', language)}
+                  className="field flex-1 px-4 py-2.5 text-sm text-bone placeholder:text-ash focus:outline-none focus:border-ember"
+                />
+                <button
+                  onClick={() => handleSendMessage()}
+                  disabled={!inputValue.trim() || isLoading}
+                  aria-label={t('chat.send', language)}
+                  className="cta flex h-11 w-11 items-center justify-center rounded-full text-ink disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isLoading ? (
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" />
+                  ) : (
+                    <FiSend className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+            </div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>
