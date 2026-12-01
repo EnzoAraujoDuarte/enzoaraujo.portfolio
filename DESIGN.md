@@ -126,6 +126,15 @@ Buttons are pills (`rounded-full`), cards, panels, images and code blocks are 16
 - **Chat (`EnzoIAChat`):** floating assistant on the home page.
 - **Article prose (`prose-article`):** bone-on-ink reading style with ember links.
 
+## Premium surfaces
+
+Wherever something is rounded it must read as a made object, not a default box (Enzo's rule, 2026-12-01). One system in `globals.css`:
+- `.surface` for cards, panels and bubbles: a vertical highlight, an inner top edge that catches the light, a dark lower edge, a 1px hairline, a deep soft shadow that seats it on the page, 8% grain, and a squircle corner (`corner-shape: squircle`, continuous curvature) where the browser supports it, with a plain radius as fallback. Radius is `--surface-radius`.
+- `.surface-interactive` adds the ember heat on hover (rim, glow, 2px lift); `.surface-bubble` is the small-radius variant for speech bubbles and banners.
+- `.field` for inputs: carved into the surface with an inner shadow, not drawn on top.
+- `.cta` (ember button) and `.cta-ghost` (outline button): a lit top edge, a weighted bottom, press moves it 1px down. Buttons stay pills; the squircle is for surfaces.
+- Never a bare `rounded-* border bg-*` box, never a pill with a dot, never rounded chips.
+
 ## Do's and Don'ts
 
 ### Do

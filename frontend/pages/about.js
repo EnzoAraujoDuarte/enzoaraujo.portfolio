@@ -46,7 +46,7 @@ function AboutHero({ language, isEnglish }) {
         <div data-reveal className="mt-8">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-ember text-ink hover:bg-ember-bright transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
             {t('home.cta.button', language)}
             <FiArrowUpRight className="w-4 h-4" />
@@ -243,7 +243,7 @@ function ClosingCallToAction({ language, isEnglish }) {
         <div className="flex flex-wrap gap-3 flex-shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-ember text-ink hover:bg-ember-bright transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
             {isEnglish ? 'Get in touch' : 'Falar comigo'}
             <FiArrowUpRight className="w-4 h-4" />
@@ -251,7 +251,7 @@ function ClosingCallToAction({ language, isEnglish }) {
 
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-bone/15 text-bone/80 hover:border-ember hover:text-ember transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta-ghost text-bone/80 hover:text-ember"
           >
             {isEnglish ? 'Read the blog' : 'Ler o blog'}
           </Link>

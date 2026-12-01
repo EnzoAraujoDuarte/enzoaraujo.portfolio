@@ -614,7 +614,7 @@ export default function Fixer() {
     <div className="absolute z-20 bottom-[4.5rem] left-4 tablet:bottom-[6%] tablet:left-auto tablet:right-[6%] flex flex-col items-start tablet:items-end gap-3">
       <p
         aria-live="polite"
-        className={`max-w-[15rem] rounded-xl border border-bone/15 bg-ink/85 px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 tablet:absolute tablet:right-[calc(100%+0.75rem)] tablet:top-[30%] tablet:w-max ${
+        className={`surface surface-bubble max-w-[15rem] px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 tablet:absolute tablet:right-[calc(100%+0.75rem)] tablet:top-[30%] tablet:w-max ${
           line ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -729,7 +729,7 @@ export default function Fixer() {
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-[18%] bottom-[1.5%] h-[4%] rounded-[50%] bg-ember/30 blur-md" />
 
         {banner ? (
-          <div className="pointer-events-none absolute inset-x-2 bottom-6 rounded-xl border border-bone/25 bg-ink/90 px-3 py-2 text-center backdrop-blur-sm tablet:bottom-8">
+          <div className="pointer-events-none absolute inset-x-2 bottom-6 surface surface-bubble px-3 py-2 text-center backdrop-blur-sm tablet:bottom-8">
             <p className="font-mono text-xs uppercase tracking-meta text-ember">{t('fixer.evolved', language)}</p>
             <p className="mt-1 text-sm font-medium leading-tight text-bone tablet:text-base">{t(`fixer.stage${banner}`, language)}</p>
             {banner === MAX_LEVEL ? (

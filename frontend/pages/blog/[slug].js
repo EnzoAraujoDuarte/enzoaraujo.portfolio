@@ -122,7 +122,7 @@ export default function Article({ article, availableLocales }) {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-bone/15 text-bone/80 hover:border-ember hover:text-ember transition-colors duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold cta-ghost text-bone/80 hover:text-ember"
               >
                 {isEnglish ? 'Get in touch' : 'Falar comigo'}
               </Link>
