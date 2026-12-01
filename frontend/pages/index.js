@@ -2,7 +2,7 @@ import { useMemo, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { FiArrowRight, FiArrowUpRight, FiDownload } from 'react-icons/fi';
+import { FiArrowRight, FiArrowUpRight, FiLinkedin } from 'react-icons/fi';
 
 import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
@@ -28,7 +28,7 @@ const EnzoIAChat = dynamic(
   { ssr: false }
 );
 
-function Hero({ language, cvFile }) {
+function Hero({ language }) {
   const rootRef = useRef(null);
 
   useGSAP(
@@ -155,14 +155,13 @@ function Hero({ language, cvFile }) {
           </MagneticButton>
 
           <a
-            href={cvFile}
+            href="https://www.linkedin.com/in/enzo-araujo-duarte/"
             target="_blank"
             rel="noopener noreferrer"
-            download
             className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full cta-ghost text-bone text-sm tablet:text-base font-medium"
           >
-            <FiDownload className="w-4 h-4" />
-            {t('home.cta.cv', language)}
+            <FiLinkedin className="w-4 h-4" />
+            {t('home.cta.linkedin', language)}
           </a>
         </div>
       </div>
@@ -354,7 +353,6 @@ export default function Home({ latestArticle }) {
   const isEnglish = language === 'en-US';
   const localeMeta = useLocaleMeta('/');
 
-  const cvFile = isEnglish ? '/Images/Curriculo EN-US.pdf' : '/Images/Curriculo PT-BR.pdf';
 
   useReveal(rootRef, [isEnglish]);
 
@@ -420,7 +418,7 @@ export default function Home({ latestArticle }) {
         />
       </Head>
 
-      <Hero language={language} cvFile={cvFile} />
+      <Hero language={language} />
 
       <div ref={rootRef} className="relative bg-ink">
         <NowSection language={language} />

@@ -19,7 +19,7 @@ const translations = {
     'craft.projects': 'minha bancada',
     'home.title': 'Resolvo problemas. A stack vem *depois*.',
     'home.subtitle': 'Desenvolvedor de software focado em *e-commerce* e sistemas web. Uso a tecnologia como ferramenta para resolver problemas reais de negócio — não o contrário.',
-    'home.cta.cv': 'Baixar CV',
+    'home.cta.linkedin': 'LinkedIn',
     'home.meta.description': 'Software Developer na 260 Sample Sale. Desenvolvimento Shopify, sistemas internos e aplicações web com PHP, Laravel, React, Next.js, Liquid e GraphQL.',
     'home.scroll': 'Role para ver mais',
 
@@ -168,7 +168,7 @@ const translations = {
     'craft.projects': 'my workbench',
     'home.title': 'I solve problems. The stack comes *second*.',
     'home.subtitle': 'Software developer focused on *e-commerce* and web systems. I use technology as a tool to solve real business problems — not the other way around.',
-    'home.cta.cv': 'Download CV',
+    'home.cta.linkedin': 'LinkedIn',
     'home.meta.description': 'Software Developer at 260 Sample Sale. Shopify development, internal systems and web applications with PHP, Laravel, React, Next.js, Liquid and GraphQL.',
     'home.scroll': 'Scroll to see more',
 
