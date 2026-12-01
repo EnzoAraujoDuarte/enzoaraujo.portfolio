@@ -4,11 +4,10 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiX, FiSend, FiArrowUpRight } from 'react-icons/fi';
-import { LuBotMessageSquare } from 'react-icons/lu';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
 import { HandNote } from '../ui/HandNote';
+import { ArrowUpRight, ChatBot, Close, Send } from '../ui/HandIcons';
 
 const getSuggestedQuestions = (language) => {
   const isEnglish = language === 'en-US';
@@ -211,7 +210,7 @@ export default function EnzoIAChat() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1 }}
       >
-        <LuBotMessageSquare className="h-6 w-6" />
+        <ChatBot className="h-6 w-6" />
         {!hasOpened ? (
           <HandNote
             arrow={null}
@@ -258,14 +257,14 @@ export default function EnzoIAChat() {
                 aria-label={t('chat.close', language)}
                 className="cta-ghost flex h-10 w-10 items-center justify-center rounded-full text-bone/70 hover:text-ember"
               >
-                <FiX className="h-5 w-5" />
+                <Close className="h-5 w-5" />
               </button>
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-4" aria-live="polite">
               {messages.length === 0 && !streamingText && (
                 <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-4">
-                  <p className="mb-3 font-hand text-2xl leading-none text-bone/90">{t('chat.suggested', language)}</p>
+                  <p className="hand mb-3">{t('chat.suggested', language)}</p>
                   <ul>
                     {SUGGESTED_QUESTIONS.map((question) => (
                       <li key={question} className="border-t border-bone/[0.07] last:border-b">
@@ -329,7 +328,7 @@ export default function EnzoIAChat() {
               )}
 
               {isLoading && !streamingText && (
-                <p className="font-hand text-2xl leading-none text-ember motion-safe:animate-pulse">{t('chat.thinking', language)}</p>
+                <p className="hand text-ember motion-safe:animate-pulse">{t('chat.thinking', language)}</p>
               )}
 
               {hasAnswer && !isLoading ? (
@@ -338,7 +337,7 @@ export default function EnzoIAChat() {
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-bone/70 underline decoration-bone/30 underline-offset-4 transition-colors hover:text-ember hover:decoration-ember"
                 >
                   {t('chat.handoff', language)}
-                  <FiArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               ) : null}
               <div ref={messagesEndRef} />
@@ -364,7 +363,7 @@ export default function EnzoIAChat() {
                   {isLoading ? (
                     <span className="h-5 w-5 animate-spin rounded-full border-2 border-ink border-t-transparent" />
                   ) : (
-                    <FiSend className="h-5 w-5" />
+                    <Send className="h-5 w-5" />
                   )}
                 </button>
               </div>

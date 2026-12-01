@@ -1,15 +1,15 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FiBookOpen, FiHome, FiMail, FiUser } from 'react-icons/fi';
 
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems, isActiveRoute } from '../../lib/navigation';
+import { Book, Home, Mail, User } from '../ui/HandIcons';
 
 const ICONS = {
-  '/': FiHome,
-  '/about': FiUser,
-  '/blog': FiBookOpen,
-  '/contact': FiMail,
+  '/': Home,
+  '/about': User,
+  '/blog': Book,
+  '/contact': Mail,
 };
 
 /**

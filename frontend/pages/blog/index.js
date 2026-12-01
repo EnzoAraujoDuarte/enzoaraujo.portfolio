@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FiArrowUpRight } from 'react-icons/fi';
 
 import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
@@ -12,6 +11,7 @@ import { t } from '../../locales/translations';
 import { getArticleSummaries } from '../../lib/articles';
 import { formatArticleDate } from '../../utils/dateUtils';
 import TagLine from '../../components/ui/TagLine';
+import { ArrowUpRight } from '../../components/ui/HandIcons';
 
 export default function Blog({ articles }) {
   const rootRef = useRef(null);
@@ -94,7 +94,7 @@ export default function Blog({ articles }) {
                       <div className="mt-5 flex items-center gap-4 flex-wrap">
                         <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ember">
                           {isEnglish ? 'Read' : 'Ler'}
-                          <FiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </span>
 
                         <TagLine tags={article.tags} />

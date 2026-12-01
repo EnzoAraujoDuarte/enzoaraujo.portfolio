@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FiArrowLeft } from 'react-icons/fi';
 
 import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
@@ -14,6 +13,7 @@ import { t } from '../../locales/translations';
 import { getArticle, getArticleLocales, getArticleSlugs } from '../../lib/articles';
 import { useLocaleMeta, useLocalizedUrl } from '../../lib/seo';
 import { formatArticleDate } from '../../utils/dateUtils';
+import { ArrowLeft } from '../../components/ui/HandIcons';
 
 export default function Article({ article, availableLocales }) {
   const rootRef = useRef(null);
@@ -95,7 +95,7 @@ export default function Article({ article, availableLocales }) {
               href="/blog"
               className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-label text-ash hover:text-ember transition-colors duration-200"
             >
-              <FiArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-3.5 h-3.5" />
               {t('blog.backToList', language)}
             </Link>
 

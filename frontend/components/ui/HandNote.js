@@ -66,7 +66,7 @@ export function HandNote({ children, arrow = 'down-right', rotate = -4, delay = 
       className={`pointer-events-none select-none ${className}`}
       style={{ transform: `rotate(${rotate}deg)` }}
     >
-      <span className="block font-hand text-xl leading-none text-bone/90 tablet:text-2xl">{children}</span>
+      <span className="hand block">{children}</span>
       {shape ? (
       <svg
         viewBox={shape.box}

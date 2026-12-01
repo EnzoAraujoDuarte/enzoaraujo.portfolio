@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import Layout from '../components/layout/Layout';
 import { useReveal } from '../hooks/useReveal';
-import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight } from 'react-icons/fi';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
@@ -9,6 +8,7 @@ import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
 import PageBackdrop from '../components/layout/PageBackdrop';
 import { HandNote } from '../components/ui/HandNote';
+import { ArrowUpRight, Github, Linkedin, Mail } from '../components/ui/HandIcons';
 
 export default function Contact() {
   const rootRef = useRef(null);
@@ -27,7 +27,7 @@ export default function Contact() {
 
   const contactLinks = [
     {
-      icon: <FiGithub />,
+      icon: <Github />,
       title: 'GitHub',
       description: t('contact.github', language),
       link: 'https://github.com/EnzoAraujoDuarte',
@@ -35,7 +35,7 @@ export default function Contact() {
       bgColor: 'group-hover:bg-bone/10',
     },
     {
-      icon: <FiLinkedin />,
+      icon: <Linkedin />,
       title: 'LinkedIn',
       description: t('contact.linkedin', language),
       link: 'https://www.linkedin.com/in/enzo-araujo-duarte/',
@@ -43,7 +43,7 @@ export default function Contact() {
       bgColor: 'group-hover:bg-bone/10',
     },
     {
-      icon: <FiMail />,
+      icon: <Mail />,
       title: 'Email',
       description: t('contact.email', language),
       link: 'mailto:araujoduarteenzo@gmail.com',
@@ -142,7 +142,7 @@ export default function Contact() {
                             {item.description}
                           </p>
                         </div>
-                        <FiArrowUpRight className="flex-shrink-0 w-5 h-5 text-bone/55 group-hover:text-ember transition-colors duration-300" />
+                        <ArrowUpRight className="flex-shrink-0 w-5 h-5 text-bone/55 group-hover:text-ember transition-colors duration-300" />
                       </a>
                     ))}
                   </div>

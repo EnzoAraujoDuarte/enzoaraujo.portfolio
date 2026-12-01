@@ -2,7 +2,6 @@ import { useMemo, useRef } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 
 import Layout from '../components/layout/Layout';
 import { useReveal } from '../hooks/useReveal';
@@ -18,6 +17,7 @@ import { useLocaleMeta } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getCareer, getSkillDomains, getEducation, getLanguages } from '../components/about/data';
 import { getProjects } from '../components/about/projects';
+import { ArrowUpRight, Check } from '../components/ui/HandIcons';
 
 function AboutHero({ language, isEnglish }) {
   const plateRef = useRef(null);
@@ -49,7 +49,7 @@ function AboutHero({ language, isEnglish }) {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
             {t('home.cta.button', language)}
-            <FiArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </div>
@@ -191,7 +191,7 @@ function EducationSection({ language, isEnglish }) {
                       item.isOngoing ? 'text-ember' : 'text-signal-ok'
                     }`}
                   >
-                    {item.isOngoing ? null : <FiCheck size={9} />}
+                    {item.isOngoing ? null : <Check size={9} />}
                     {item.status}
                   </span>
                 </div>
@@ -246,7 +246,7 @@ function ClosingCallToAction({ language, isEnglish }) {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
             {isEnglish ? 'Get in touch' : 'Falar comigo'}
-            <FiArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
 
           <Link
@@ -342,7 +342,10 @@ export default function About() {
                 title={t('about.skills.title', language)}
                 lead={t('about.skills.lead', language)}
               />
-              <div className="grid grid-cols-1 tablet:grid-cols-2 gap-x-10 gap-y-10 laptop:gap-x-14">
+              <div className="relative grid grid-cols-1 tablet:grid-cols-2 gap-x-10 gap-y-10 laptop:gap-x-14">
+                <HandNote arrow={null} rotate={3} delay={0.4} className="absolute -top-9 right-2 hidden laptop:block">
+                  {t('craft.skills', language)}
+                </HandNote>
                 {skillDomains.map((domain, index) => (
                   <SkillDomainCard key={domain.id} domain={domain} index={index} />
                 ))}

@@ -1,15 +1,15 @@
 import Link from 'next/link';
-import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems } from '../../lib/navigation';
 import { t } from '../../locales/translations';
 import { HandNote } from '../ui/HandNote';
+import { ArrowUpRight, Github, Linkedin, Mail } from '../ui/HandIcons';
 
 const SOCIAL_LINKS = [
-  { label: 'GitHub', href: 'https://github.com/EnzoAraujoDuarte', Icon: FiGithub },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/enzo-araujo-duarte/', Icon: FiLinkedin },
-  { label: 'Email', href: 'mailto:araujoduarteenzo@gmail.com', Icon: FiMail },
+  { label: 'GitHub', href: 'https://github.com/EnzoAraujoDuarte', Icon: Github },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/enzo-araujo-duarte/', Icon: Linkedin },
+  { label: 'Email', href: 'mailto:araujoduarteenzo@gmail.com', Icon: Mail },
 ];
 
 export default function Footer() {
@@ -37,7 +37,7 @@ export default function Footer() {
               </h2>
               <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ember">
                 {t('footer.cta', language)}
-                <FiArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
           </div>
@@ -76,7 +76,7 @@ export default function Footer() {
                     >
                       <Icon className="w-3.5 h-3.5" />
                       {label}
-                      <FiArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                      <ArrowUpRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
                     </a>
                   </li>
                 ))}
