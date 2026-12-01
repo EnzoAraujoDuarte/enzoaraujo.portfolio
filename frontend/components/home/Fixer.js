@@ -26,6 +26,16 @@ const HINT_DELAY_MS = 7000;
 const LINE_VISIBLE_MS = 3800;
 const BANNER_VISIBLE_MS = 3200;
 const ACTION_HOLD_S = 0.8;
+// What each form does while nobody touches him, and how often. They do not share a rhythm: the apprentice
+// fidgets, the master waits for his applause, the electrician never sits still, the architect barely moves.
+const GESTURES = {
+  1: ['yawn', 'tape', 'thumbs', 'trip'],
+  2: ['bow', 'shrug', 'juggle', 'point'],
+  3: ['shock', 'plug', 'review', 'merge'],
+  4: [],
+};
+const GESTURE_EVERY_S = { 1: [6, 10], 2: [9, 14], 3: [5, 8], 4: [14, 22] };
+const FIRST_GESTURE_AFTER_S = 5;
 // Where the neck is in the artwork: the head turns around this point.
 const NECK_ORIGIN = '50% 39%';
 
@@ -61,7 +71,7 @@ function saveXp(xp) {
 }
 
 function preloadLevel(level) {
-  ['base', 'head', 'action', 'sit', 'rise', 'iris-l', 'iris-r'].forEach((name) => {
+  ['base', 'head', 'action', 'sit', 'rise', 'iris-l', 'iris-r', ...GESTURES[level]].forEach((name) => {
     const image = new window.Image();
     image.src = asset(level, name);
   });
@@ -124,6 +134,10 @@ export default function Fixer() {
   const sitRef = useRef(null);
   const riseRef = useRef(null);
   const fiveRef = useRef(null);
+  const poseRefs = useRef({});
+  const gestureRef = useRef(null);
+  const languageRef = useRef(language);
+  languageRef.current = language;
   const sceneRef = useRef(null);
   const flashRef = useRef(null);
 
@@ -164,6 +178,17 @@ export default function Fixer() {
   useEffect(() => {
     const image = baseRef.current;
     if (image && image.complete && image.naturalWidth) setLoadedLevel(level);
+  }, [level]);
+
+  // The gestures of this form load once the intro is over, so they never compete with it.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      GESTURES[level].forEach((name) => {
+        const image = new window.Image();
+        image.src = asset(level, name);
+      });
+    }, 3000);
+    return () => clearTimeout(timer);
   }, [level]);
 
   // The next form's artwork loads while he is still in this one.
@@ -251,6 +276,16 @@ export default function Fixer() {
         .to(rise, { opacity: 0, duration: 0.5, ease: 'none' }, '<')
         .fromTo(idle, { yPercent: -3 }, { yPercent: 0, duration: 0.9, ease: 'sine.out' }, '<');
     }
+  };
+
+  // A touch interrupts a gesture: he drops the pose and is standing again before the reaction starts.
+  const abortGesture = () => {
+    const running = gestureRef.current;
+    if (!running) return;
+    gestureRef.current = null;
+    running.kill();
+    gsap.set(Object.values(poseRefs.current).filter(Boolean), { opacity: 0, clearProps: 'transform' });
+    gsap.set(idleRef.current, { opacity: 1 });
   };
 
   // Meditating on arrival, awake a moment later.
@@ -358,9 +393,73 @@ export default function Fixer() {
       };
       glanceCall = gsap.delayedCall(3, glance);
 
+      // Now and then he does something on his own, in his own way.
+      const bag = [];
+      const nextGesture = () => {
+        if (!bag.length) bag.push(...[...GESTURES[level]].sort(() => Math.random() - 0.5));
+        return bag.pop();
+      };
+
+      const playGesture = (name) => {
+        const pose = poseRefs.current[name];
+        const idle = idleRef.current;
+        if (!pose) return;
+        const spark = () => burst(stage, stage.offsetWidth * 0.5, stage.offsetHeight * 0.4, spec.spark, 8, stage.offsetWidth * 0.4);
+        gsap.set(pose, { transformOrigin: '50% 100%' });
+        const tl = gsap.timeline({ onComplete: () => { gestureRef.current = null; } });
+        gestureRef.current = tl;
+        setLine(t(`fixer.pose.${level}.${name}`, languageRef.current));
+        clearTimeout(lineTimerRef.current);
+        lineTimerRef.current = setTimeout(() => setLine(null), LINE_VISIBLE_MS);
+
+        if (level === 1) {
+          // Pops in squashed, wobbles back out.
+          tl.to(pose, { opacity: 1, duration: 0.08, ease: 'none' })
+            .to(idle, { opacity: 0, duration: 0.08, ease: 'none' }, '<')
+            .fromTo(pose, { scaleY: 0.93, scaleX: 1.05 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: M.PLAY.settle }, '<')
+            .to({}, { duration: 1.5 })
+            .to(pose, { rotation: -2, duration: 0.1, ease: 'sine.inOut' })
+            .to(pose, { rotation: 2, duration: 0.12, ease: 'sine.inOut' })
+            .to(pose, { rotation: 0, duration: 0.1, ease: 'sine.out' })
+            .to(idle, { opacity: 1, duration: 0.16, ease: 'none' })
+            .to(pose, { opacity: 0, duration: 0.16, ease: 'none' }, '<');
+        } else if (level === 2) {
+          // Takes the stage slowly, holds it for the applause.
+          tl.to(pose, { opacity: 1, duration: 0.3, ease: 'none' })
+            .to(idle, { opacity: 0, duration: 0.3, ease: 'none' }, '<')
+            .fromTo(pose, { yPercent: 1.5 }, { yPercent: 0, duration: 0.5, ease: M.PLAY.pop }, '<')
+            .to({}, { duration: 2.2 })
+            .to(idle, { opacity: 1, duration: 0.4, ease: 'none' })
+            .to(pose, { opacity: 0, duration: 0.4, ease: 'none' }, '<');
+        } else {
+          // Frame by frame, jittering, with sparks.
+          tl.to(pose, { opacity: 1, duration: 0.06, ease: 'none' })
+            .to(idle, { opacity: 0, duration: 0.06, ease: 'none' }, '<')
+            .add(spark, '<')
+            .fromTo(pose, { xPercent: -0.8 }, { xPercent: 0.8, duration: 0.15, ease: 'steps(2)', repeat: 7, yoyo: true })
+            .set(pose, { xPercent: 0 })
+            .to(idle, { opacity: 1, duration: 0.06, ease: 'none' })
+            .to(pose, { opacity: 0, duration: 0.06, ease: 'none' }, '<');
+        }
+      };
+
+      let gestureCall;
+      const scheduleGesture = (first) => {
+        const [low, high] = GESTURE_EVERY_S[level];
+        const wait = first ? FIRST_GESTURE_AFTER_S + Math.random() * 3 : low + Math.random() * (high - low);
+        gestureCall = gsap.delayedCall(wait, () => {
+          const ready = !busyRef.current && !meditatingRef.current && !gestureRef.current && !document.hidden;
+          if (ready && GESTURES[level].length) playGesture(nextGesture());
+          scheduleGesture(false);
+        });
+      };
+      if (GESTURES[level].length) scheduleGesture(true);
+
       return () => {
         blinkCall?.kill();
         glanceCall?.kill();
+        gestureCall?.kill();
+        abortGesture();
         window.removeEventListener('pointermove', onMove);
       };
     },
@@ -456,6 +555,7 @@ export default function Fixer() {
       wake(false);
       return;
     }
+    abortGesture();
     if (busyRef.current) return;
     busyRef.current = true;
     touchedRef.current = true;
@@ -585,6 +685,21 @@ export default function Fixer() {
               </div>
               <Image ref={sitRef} src={asset(level, 'sit')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" style={{ opacity: startsSeated ? 1 : 0 }} />
               <Image ref={riseRef} src={asset(level, 'rise')} alt="" width={896} height={1200} unoptimized draggable={false} className="absolute inset-0 h-full w-full select-none opacity-0" />
+              {GESTURES[level].map((name) => (
+                <Image
+                  key={`${level}-${name}`}
+                  ref={(node) => {
+                    poseRefs.current[name] = node;
+                  }}
+                  src={asset(level, name)}
+                  alt=""
+                  width={896}
+                  height={1200}
+                  unoptimized
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full select-none opacity-0"
+                />
+              ))}
               {level === MAX_LEVEL ? (
                 <Image ref={fiveRef} src={asset(level, 'five')} alt="" width={896} height={1200} unoptimized draggable={false} className="absolute inset-0 h-full w-full select-none opacity-0" />
               ) : null}
