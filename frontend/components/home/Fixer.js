@@ -61,7 +61,7 @@ function saveXp(xp) {
 }
 
 function preloadLevel(level) {
-  ['base', 'head', 'action', 'iris-l', 'iris-r'].forEach((name) => {
+  ['base', 'head', 'action', 'sit', 'iris-l', 'iris-r'].forEach((name) => {
     const image = new window.Image();
     image.src = asset(level, name);
   });
@@ -119,6 +119,8 @@ export default function Fixer() {
   const baseRef = useRef(null);
   const headRef = useRef(null);
   const actionRef = useRef(null);
+  const sitRef = useRef(null);
+  const fiveRef = useRef(null);
   const sceneRef = useRef(null);
   const flashRef = useRef(null);
 
@@ -136,6 +138,11 @@ export default function Fixer() {
   const spec = FIXER_LEVELS[level - 1];
   const nextStep = FIXER_XP_STEPS[level] ?? null;
   const progress = nextStep === null ? 1 : (xp - FIXER_XP_STEPS[level - 1]) / (nextStep - FIXER_XP_STEPS[level - 1]);
+
+  const wakeKey = () => {
+    const form = levelForXp(xpRef.current);
+    return form <= 2 ? `fixer.wake${form}` : 'fixer.wake';
+  };
 
   const say = (text) => {
     setLine(text);
@@ -163,17 +170,49 @@ export default function Fixer() {
     return () => clearTimeout(timer);
   }, [level]);
 
+  // He is sitting on the floor until woken, then gets up in one motion: crouch, push up, stretch, settle.
   const wake = (instant) => {
     if (!meditatingRef.current) return;
     meditatingRef.current = false;
     hasWoken = true;
     const stage = stageRef.current;
     if (!stage) return;
-    const duration = instant ? 0 : 0.6;
-    gsap.to(stage.querySelectorAll('[data-lid]'), { scaleY: 0, duration: duration * 0.7, ease: M.EASE.out });
-    gsap.to(reactRef.current, { scaleY: 1, duration, ease: M.EASE.out });
-    gsap.to(headRef.current, { rotation: 0, duration, ease: M.EASE.out });
-    if (!instant) say(t('fixer.wake', language));
+    const sit = sitRef.current;
+    const idle = idleRef.current;
+    gsap.killTweensOf([sit, idle]);
+
+    if (instant || M.prefersReducedMotion()) {
+      gsap.set(sit, { opacity: 0 });
+      gsap.set(idle, { opacity: 1 });
+      gsap.set(stage.querySelectorAll('[data-lid]'), { scaleY: 0 });
+      gsap.set(headRef.current, { rotation: 0 });
+      gsap.set(reactRef.current, { scaleY: 1 });
+      if (!instant) say(t(wakeKey(), language));
+      return;
+    }
+
+    const startled = levelForXp(xpRef.current) === 1;
+    say(t(wakeKey(), language));
+    gsap.set(stage.querySelectorAll('[data-lid]'), { scaleY: 0 });
+    gsap.set(headRef.current, { rotation: 0 });
+    gsap.set(reactRef.current, { scaleY: 1 });
+    gsap.set(idle, { opacity: 0, scaleX: 1.05, scaleY: 0.8, transformOrigin: '50% 100%' });
+    gsap.set(sit, { transformOrigin: '50% 100%' });
+
+    const tl = gsap.timeline();
+    if (startled) {
+      // The sleeper jolts: up in the air, then the scramble to look dignified.
+      tl.to(sit, { yPercent: -9, scaleY: 1.07, scaleX: 0.96, rotation: 0, duration: 0.16, ease: 'power3.out' })
+        .to(sit, { yPercent: 0, scaleY: 1, scaleX: 1, duration: 0.22, ease: 'power2.in' })
+        .to({}, { duration: 0.35 });
+    } else {
+      tl.to(sit, { scaleY: 0.955, scaleX: 1.03, duration: 0.22, ease: 'power2.inOut' });
+    }
+    tl.to(sit, { scaleY: 1.1, scaleX: 0.95, yPercent: -3, duration: 0.2, ease: 'power2.out' })
+      .to(sit, { opacity: 0, duration: 0.22, ease: 'none' }, '<0.1')
+      .to(idle, { opacity: 1, scaleY: 1.07, scaleX: 0.97, duration: 0.24, ease: 'power2.out' }, '<')
+      .add(() => burst(stage, stage.offsetWidth / 2, stage.offsetHeight * 0.93, FIXER_LEVELS[levelForXp(xpRef.current) - 1].spark, 8, stage.offsetWidth * 0.3), '<')
+      .to(idle, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)' });
   };
 
   // Meditating on arrival, awake a moment later.
@@ -182,7 +221,7 @@ export default function Fixer() {
       wake(true);
       return undefined;
     }
-    say(t('fixer.meditate', language));
+    say(t(`fixer.meditate${levelForXp(xpRef.current)}`, language));
     const timer = setTimeout(() => wake(false), WAKE_AFTER_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -217,6 +256,12 @@ export default function Fixer() {
       gsap.set(reactRef.current, { scaleY: meditatingRef.current ? 0.985 : 1, transformOrigin: '50% 100%' });
 
       if (M.prefersReducedMotion()) return undefined;
+
+      if (meditatingRef.current && level === 1) {
+        // He is asleep, not meditating: the head slowly sinks and jerks back up.
+        gsap.set(sitRef.current, { transformOrigin: '50% 100%' });
+        gsap.to(sitRef.current, { rotation: 2.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      }
 
       gsap.to(figureRef.current, {
         scaleY: 1.012,
@@ -308,12 +353,14 @@ export default function Fixer() {
 
     gsap
       .timeline()
-      .to(flashRef.current, { opacity: 0.95, duration: 0.18, ease: 'power2.in' })
+      .to(reactRef.current, { scale: 1.1, duration: 0.18, ease: 'power2.out', transformOrigin: '50% 100%' })
+      .to(flashRef.current, { opacity: 0.95, duration: 0.18, ease: 'power2.in' }, '<')
       .add(() => {
         showForm();
         burst(stage, stage.offsetWidth / 2, stage.offsetHeight * 0.45, FIXER_LEVELS[nextLevel - 1].spark, 22, stage.offsetWidth * 0.55);
       })
-      .to(flashRef.current, { opacity: 0, duration: 0.7, ease: M.EASE.out })
+      .fromTo(reactRef.current, { scale: 0.9 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)' })
+      .to(flashRef.current, { opacity: 0, duration: 0.7, ease: M.EASE.out }, '<')
       .add(announce, '-=0.5');
   };
 
@@ -324,6 +371,20 @@ export default function Fixer() {
     return key;
   };
 
+  // His raised hand swaps in over the standing pose, then he settles back.
+  const showFivePose = () => {
+    const five = fiveRef.current;
+    if (!five || M.prefersReducedMotion()) return;
+    gsap
+      .timeline()
+      .to(five, { opacity: 1, duration: 0.14 })
+      .to(idleRef.current, { opacity: 0, duration: 0.14 }, '<')
+      .fromTo(reactRef.current, { yPercent: 0 }, { yPercent: -3, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }, '<')
+      .to({}, { duration: 1.1 })
+      .to(five, { opacity: 0, duration: 0.25 })
+      .to(idleRef.current, { opacity: 1, duration: 0.25 }, '<');
+  };
+
   // At max level he reacts to being poked: a greeting, annoyance, then a high five, and after that his usual lines.
   const maxLevelLine = () => {
     const now = performance.now();
@@ -332,6 +393,7 @@ export default function Fixer() {
       pokesRef.current = { count: 0, at: now };
       const stage = stageRef.current;
       burst(stage, stage.offsetWidth * 0.8, stage.offsetHeight * 0.42, '#ffd76a', 18, stage.offsetWidth * 0.5);
+      showFivePose();
       return 'fixer.five';
     }
     if (highFiveRef.current) {
@@ -398,12 +460,12 @@ export default function Fixer() {
       // A squash on contact, then he swaps to the action pose and holds it while the background glitches.
       .to(reactRef.current, { scaleY: 0.95, scaleX: 1.03, duration: 0.09, transformOrigin: '50% 100%', ease: 'power2.in' })
       .to(reactRef.current, { scaleY: 1.025, scaleX: 0.99, duration: 0.14, ease: 'power2.out' })
-      .set(idleRef.current, { opacity: 0 })
-      .set(actionRef.current, { opacity: 1 })
+      .to(actionRef.current, { opacity: 1, duration: 0.08 }, '>')
+      .to(idleRef.current, { opacity: 0, duration: 0.08 }, '<')
       .to(reactRef.current, { scaleY: 1, scaleX: 1, duration: 0.25, ease: M.EASE.out })
       .to({}, { duration: ACTION_HOLD_S })
-      .set(actionRef.current, { opacity: 0 })
-      .set(idleRef.current, { opacity: 1 });
+      .to(idleRef.current, { opacity: 1, duration: 0.15 })
+      .to(actionRef.current, { opacity: 0, duration: 0.15 }, '<');
   };
 
   const stageName = t(`fixer.stage${level}`, language);
@@ -447,7 +509,7 @@ export default function Fixer() {
         >
           <div ref={reactRef} aria-hidden="true" className="absolute inset-0">
             <div ref={figureRef} className="absolute inset-0 transition-opacity duration-200" style={{ opacity: loadedLevel === level ? 1 : 0 }}>
-              <div ref={idleRef} className="absolute inset-0">
+              <div ref={idleRef} className="absolute inset-0" style={{ opacity: hasWoken ? 1 : 0 }}>
                 <Image ref={baseRef} onLoad={() => setLoadedLevel(level)} onError={() => setLoadedLevel(level)} src={asset(level, 'base')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
                 <div ref={headRef} className="absolute inset-0">
                   <Image src={asset(level, 'head')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
@@ -483,6 +545,10 @@ export default function Fixer() {
                   ))}
                 </div>
               </div>
+              <Image ref={sitRef} src={asset(level, 'sit')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" style={{ opacity: hasWoken ? 0 : 1 }} />
+              {level === MAX_LEVEL ? (
+                <Image ref={fiveRef} src={asset(level, 'five')} alt="" width={896} height={1200} unoptimized draggable={false} className="absolute inset-0 h-full w-full select-none opacity-0" />
+              ) : null}
               <Image
                 ref={actionRef}
                 src={asset(level, 'action')}
