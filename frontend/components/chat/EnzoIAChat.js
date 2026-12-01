@@ -401,7 +401,7 @@ export default function EnzoIAChat() {
                             ) : line.includes('//') ? (
                               <>
                                 <span>{line.split('//')[0]}</span>
-                                <span className="text-ash">//{line.split('//')[1]}</span>
+                                <span className="text-ash">{'//'}{line.split('//')[1]}</span>
                               </>
                             ) : (
                               <span>{line}</span>
