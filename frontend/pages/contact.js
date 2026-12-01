@@ -82,7 +82,7 @@ export default function Contact() {
         <div className="relative z-10 container page-top">
           {/* Header Section */}
           <div data-reveal-group className="relative mb-12 tablet:mb-16">
-            <HandNote arrow="down-left" rotate={5} delay={1.4} className="absolute right-4 top-6 z-10 hidden laptop:block">
+            <HandNote arrow="down" rotate={3} delay={1.4} className="absolute left-[46%] top-full -mt-1 z-10 hidden laptop:block">
               {t('craft.contact', language)}
             </HandNote>
             <h1

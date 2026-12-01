@@ -32,11 +32,12 @@ function useDrawOnView() {
 
 // Paths are in a 100x20 box, drawn by eye so no two ever match.
 const UNDERLINE = 'M2 13 C 14 6, 24 16, 38 10 S 62 5, 74 11 S 92 8, 98 6';
+// Each arrow hangs off the words on the side it points to, so the note is placed by its words and the
+// tip lands a few pixels from whatever it means. `box` is the drawing area, `place` where it sits.
 const ARROWS = {
-  // Curls down and to the right, ending in a small head.
-  'down-right': { box: '0 0 60 60', line: 'M4 6 C 14 4, 40 8, 48 40', head: 'M40 33 L48 42 L53 30' },
-  // Curls down and to the left.
-  'down-left': { box: '0 0 60 60', line: 'M56 6 C 46 4, 20 8, 12 40', head: 'M20 33 L12 42 L7 30' },
+  right: { box: '0 0 64 32', line: 'M3 19 C 18 8, 40 8, 58 17', head: 'M50 8 L59 17 L48 25', place: 'left-full ml-1 top-1/2 -translate-y-1/2 h-8 w-16' },
+  left: { box: '0 0 64 32', line: 'M61 19 C 46 8, 24 8, 6 17', head: 'M14 8 L5 17 L16 25', place: 'right-full mr-1 top-1/2 -translate-y-1/2 h-8 w-16' },
+  down: { box: '0 0 32 56', line: 'M17 3 C 8 17, 24 31, 16 47', head: 'M8 39 L16 49 L25 37', place: 'top-full mt-1 left-1/2 -translate-x-1/2 h-14 w-8' },
 };
 
 export function MarkerUnderline({ className = '', delay = 0.6 }) {
@@ -55,28 +56,24 @@ export function MarkerUnderline({ className = '', delay = 0.6 }) {
   );
 }
 
-/** A short handwritten note with an arrow. `arrow` says which way the arrow curls, or null for the words alone. */
-export function HandNote({ children, arrow = 'down-right', rotate = -4, delay = 1.2, className = '' }) {
+/**
+ * A short handwritten note. `arrow` is the side it points to (`right`, `left` or `down`), or null for the
+ * words alone. Place the note by its words: the arrow reaches out from the edge that faces its target.
+ */
+export function HandNote({ children, arrow = null, rotate = -4, delay = 1.2, className = '' }) {
   const shape = arrow ? ARROWS[arrow] : null;
   const ref = useDrawOnView();
   return (
-    <span
-      ref={ref}
-      aria-hidden="true"
-      className={`pointer-events-none select-none ${className}`}
-      style={{ transform: `rotate(${rotate}deg)` }}
-    >
-      <span className="hand block">{children}</span>
-      {shape ? (
-      <svg
-        viewBox={shape.box}
-        className={`mt-1 h-10 w-10 overflow-visible text-ember ${arrow === 'down-left' ? 'ml-auto' : ''}`}
-        style={{ '--marker-delay': `${delay}s` }}
-      >
-        <path d={shape.line} pathLength="1" className="marker-stroke" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
-        <path d={shape.head} pathLength="1" className="marker-stroke" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ '--marker-delay': `${delay + 0.5}s` }} />
-      </svg>
-      ) : null}
+    <span ref={ref} aria-hidden="true" className={`pointer-events-none select-none ${className}`}>
+      <span className="relative inline-block" style={{ transform: `rotate(${rotate}deg)` }}>
+        <span className="hand block whitespace-nowrap">{children}</span>
+        {shape ? (
+          <svg viewBox={shape.box} className={`absolute overflow-visible text-ember ${shape.place}`} style={{ '--marker-delay': `${delay}s` }}>
+            <path d={shape.line} pathLength="1" className="marker-stroke" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+            <path d={shape.head} pathLength="1" className="marker-stroke" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ '--marker-delay': `${delay + 0.5}s` }} />
+          </svg>
+        ) : null}
+      </span>
     </span>
   );
 }
