@@ -61,7 +61,7 @@ function saveXp(xp) {
 }
 
 function preloadLevel(level) {
-  ['base', 'head', 'action', 'sit', 'iris-l', 'iris-r'].forEach((name) => {
+  ['base', 'head', 'action', 'sit', 'rise', 'iris-l', 'iris-r'].forEach((name) => {
     const image = new window.Image();
     image.src = asset(level, name);
   });
@@ -111,6 +111,8 @@ export default function Fixer() {
   const [line, setLine] = useState(null);
   const [banner, setBanner] = useState(null);
   const [loadedLevel, setLoadedLevel] = useState(0);
+  // Fixed at the first render: later renders must not undo what the animation did to these layers.
+  const [startsSeated] = useState(() => !hasWoken);
 
   const stageRef = useRef(null);
   const reactRef = useRef(null);
@@ -120,6 +122,7 @@ export default function Fixer() {
   const headRef = useRef(null);
   const actionRef = useRef(null);
   const sitRef = useRef(null);
+  const riseRef = useRef(null);
   const fiveRef = useRef(null);
   const sceneRef = useRef(null);
   const flashRef = useRef(null);
@@ -179,7 +182,7 @@ export default function Fixer() {
     if (!stage) return;
     const sit = sitRef.current;
     const idle = idleRef.current;
-    gsap.killTweensOf([sit, idle]);
+    gsap.killTweensOf([sit, idle, riseRef.current]);
 
     if (instant || M.prefersReducedMotion()) {
       gsap.set(sit, { opacity: 0 });
@@ -191,28 +194,63 @@ export default function Fixer() {
       return;
     }
 
-    const startled = levelForXp(xpRef.current) === 1;
+    const form = levelForXp(xpRef.current);
     say(t(wakeKey(), language));
     gsap.set(stage.querySelectorAll('[data-lid]'), { scaleY: 0 });
     gsap.set(headRef.current, { rotation: 0 });
     gsap.set(reactRef.current, { scaleY: 1 });
-    gsap.set(idle, { opacity: 0, scaleX: 1.05, scaleY: 0.8, transformOrigin: '50% 100%' });
+    const rise = riseRef.current;
+    gsap.set([idle, rise], { opacity: 0, transformOrigin: '50% 100%' });
     gsap.set(sit, { transformOrigin: '50% 100%' });
+    const dust = () => burst(stage, stage.offsetWidth / 2, stage.offsetHeight * 0.93, FIXER_LEVELS[form - 1].spark, 8, stage.offsetWidth * 0.3);
 
+    // Every form gets up in his own way: the apprentice scrambles, the master swaggers,
+    // the electrician is pushed up by his arms, the architect simply rises.
     const tl = gsap.timeline();
-    if (startled) {
-      // The sleeper jolts: up in the air, then the scramble to look dignified.
+    if (form === 1) {
       tl.to(sit, { yPercent: -9, scaleY: 1.07, scaleX: 0.96, rotation: 0, duration: 0.16, ease: 'power3.out' })
         .to(sit, { yPercent: 0, scaleY: 1, scaleX: 1, duration: 0.22, ease: 'power2.in' })
-        .to({}, { duration: 0.35 });
+        .to({}, { duration: 0.3 })
+        .to(sit, { opacity: 0, duration: 0.12, ease: 'none' })
+        .to(rise, { opacity: 1, rotation: -5, duration: 0.12, ease: 'none' }, '<')
+        .to(rise, { rotation: 5, duration: 0.16, ease: 'sine.inOut' })
+        .to(rise, { rotation: -3, duration: 0.16, ease: 'sine.inOut' })
+        .to(rise, { rotation: 0, duration: 0.14, ease: 'sine.out' })
+        .to(idle, { opacity: 1, duration: 0.14, ease: 'none' }, '<')
+        .to(rise, { opacity: 0, duration: 0.14, ease: 'none' }, '<')
+        .add(dust, '<')
+        .fromTo(idle, { scaleY: 0.92, scaleX: 1.04 }, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)' }, '<');
+    } else if (form === 2) {
+      tl.to(sit, { scaleY: 0.97, duration: 0.3, ease: 'power2.inOut' })
+        .to(sit, { yPercent: -4, scaleY: 1.05, duration: 0.3, ease: 'power2.out' })
+        .to(sit, { opacity: 0, duration: 0.25, ease: 'none' }, '<0.1')
+        .to(rise, { opacity: 1, duration: 0.25, ease: 'none' }, '<')
+        .fromTo(rise, { yPercent: 2 }, { yPercent: 0, duration: 0.4, ease: 'back.out(2)' }, '<')
+        .to({}, { duration: 0.55 })
+        .to(idle, { opacity: 1, duration: 0.3, ease: 'none' })
+        .to(rise, { opacity: 0, duration: 0.3, ease: 'none' }, '<')
+        .add(dust, '<')
+        .fromTo(idle, { scaleY: 1.03, scaleX: 0.98 }, { scaleY: 1, scaleX: 1, duration: 0.6, ease: 'power3.out' }, '<');
+    } else if (form === 3) {
+      tl.to(sit, { yPercent: -2, duration: 0.14, ease: 'steps(2)' })
+        .to(sit, { opacity: 0, duration: 0.1, ease: 'none' })
+        .to(rise, { opacity: 1, duration: 0.1, ease: 'none' }, '<')
+        .add(dust, '<')
+        .fromTo(rise, { yPercent: 3 }, { yPercent: 0, duration: 0.5, ease: 'steps(5)' })
+        .add(dust)
+        .to(idle, { opacity: 1, duration: 0.12, ease: 'none' })
+        .to(rise, { opacity: 0, duration: 0.12, ease: 'none' }, '<')
+        .fromTo(idle, { yPercent: -2 }, { yPercent: 0, duration: 0.3, ease: 'bounce.out' }, '<');
     } else {
-      tl.to(sit, { scaleY: 0.955, scaleX: 1.03, duration: 0.22, ease: 'power2.inOut' });
+      tl.to(sit, { yPercent: -7, duration: 0.7, ease: 'sine.inOut' })
+        .to(sit, { opacity: 0, duration: 0.45, ease: 'none' }, '<0.2')
+        .to(rise, { opacity: 1, yPercent: 0, duration: 0.45, ease: 'none' }, '<')
+        .add(dust, '<0.2')
+        .to({}, { duration: 0.35 })
+        .to(idle, { opacity: 1, duration: 0.5, ease: 'none' })
+        .to(rise, { opacity: 0, duration: 0.5, ease: 'none' }, '<')
+        .fromTo(idle, { yPercent: -3 }, { yPercent: 0, duration: 0.9, ease: 'sine.out' }, '<');
     }
-    tl.to(sit, { scaleY: 1.1, scaleX: 0.95, yPercent: -3, duration: 0.2, ease: 'power2.out' })
-      .to(sit, { opacity: 0, duration: 0.22, ease: 'none' }, '<0.1')
-      .to(idle, { opacity: 1, scaleY: 1.07, scaleX: 0.97, duration: 0.24, ease: 'power2.out' }, '<')
-      .add(() => burst(stage, stage.offsetWidth / 2, stage.offsetHeight * 0.93, FIXER_LEVELS[levelForXp(xpRef.current) - 1].spark, 8, stage.offsetWidth * 0.3), '<')
-      .to(idle, { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)' });
   };
 
   // Meditating on arrival, awake a moment later.
@@ -509,7 +547,7 @@ export default function Fixer() {
         >
           <div ref={reactRef} aria-hidden="true" className="absolute inset-0">
             <div ref={figureRef} className="absolute inset-0 transition-opacity duration-200" style={{ opacity: loadedLevel === level ? 1 : 0 }}>
-              <div ref={idleRef} className="absolute inset-0" style={{ opacity: hasWoken ? 1 : 0 }}>
+              <div ref={idleRef} className="absolute inset-0" style={{ opacity: startsSeated ? 0 : 1 }}>
                 <Image ref={baseRef} onLoad={() => setLoadedLevel(level)} onError={() => setLoadedLevel(level)} src={asset(level, 'base')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
                 <div ref={headRef} className="absolute inset-0">
                   <Image src={asset(level, 'head')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" />
@@ -545,7 +583,8 @@ export default function Fixer() {
                   ))}
                 </div>
               </div>
-              <Image ref={sitRef} src={asset(level, 'sit')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" style={{ opacity: hasWoken ? 0 : 1 }} />
+              <Image ref={sitRef} src={asset(level, 'sit')} alt="" width={896} height={1200} unoptimized priority draggable={false} className="absolute inset-0 h-full w-full select-none" style={{ opacity: startsSeated ? 1 : 0 }} />
+              <Image ref={riseRef} src={asset(level, 'rise')} alt="" width={896} height={1200} unoptimized draggable={false} className="absolute inset-0 h-full w-full select-none opacity-0" />
               {level === MAX_LEVEL ? (
                 <Image ref={fiveRef} src={asset(level, 'five')} alt="" width={896} height={1200} unoptimized draggable={false} className="absolute inset-0 h-full w-full select-none opacity-0" />
               ) : null}
