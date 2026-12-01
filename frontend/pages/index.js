@@ -118,8 +118,8 @@ function Hero({ language }) {
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-ink/70 via-transparent to-ink pointer-events-none" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-ink via-ink/70 to-ink/35 tablet:to-transparent pointer-events-none" />
 
-      <div data-hero-content className="relative z-20 container pt-32 pb-72 largemobile:pb-48 tablet:py-40">
-        <p className="overflow-hidden mb-6 tablet:mb-8">
+      <div data-hero-content className="relative z-20 container pt-24 pb-64 tablet:py-40">
+        <p className="overflow-hidden mb-4 tablet:mb-8">
           <span data-hero-eyebrow className="meta block text-ember">
             {t('home.proof', language)}
           </span>
@@ -128,26 +128,26 @@ function Hero({ language }) {
         <h1
           key={language}
           data-hero-heading
-          className="font-display text-[clamp(2.5rem,9vw,7.5rem)] ultrawide:text-[8.5rem] font-semibold text-bone leading-[0.92] tracking-[-0.045em]"
+          className="font-display text-[clamp(2.5rem,9vw,7.5rem)] [@media(max-height:700px)]:text-[2.125rem] tablet:[@media(max-height:700px)]:text-[clamp(2.5rem,9vw,7.5rem)] ultrawide:text-[8.5rem] font-semibold text-bone leading-[0.92] tracking-[-0.045em]"
         >
           {withAccent(t('home.title', language))}
         </h1>
 
         <p
           data-hero-copy
-          className="mt-8 tablet:mt-10 max-w-xl laptop:max-w-2xl text-base tablet:text-lg laptop:text-xl text-bone/70 leading-relaxed text-pretty"
+          className="mt-5 [@media(max-height:700px)]:mt-4 tablet:mt-10 max-w-xl laptop:max-w-2xl text-base [@media(max-height:700px)]:text-sm tablet:[@media(max-height:700px)]:text-lg tablet:text-lg laptop:text-xl text-bone/70 leading-relaxed text-pretty"
         >
           {withAccent(t('home.subtitle', language), { underline: true })}
         </p>
 
         <div
           data-hero-copy
-          className="mt-10 tablet:mt-12 flex flex-col largemobile:flex-row largemobile:items-center gap-4"
+          className="mt-6 [@media(max-height:700px)]:mt-5 tablet:mt-12 flex flex-row items-center gap-3 tablet:gap-4"
         >
           <MagneticButton>
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-medium"
+              className="group inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-full cta text-ink text-sm tablet:text-base font-medium"
             >
               {t('home.cta.button', language)}
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -158,7 +158,7 @@ function Hero({ language }) {
             href="https://www.linkedin.com/in/enzo-araujo-duarte/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full cta-ghost text-bone text-sm tablet:text-base font-medium"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-full cta-ghost text-bone text-sm tablet:text-base font-medium"
           >
             <Linkedin className="w-4 h-4" />
             {t('home.cta.linkedin', language)}
