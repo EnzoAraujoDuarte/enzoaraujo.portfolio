@@ -117,10 +117,10 @@ function Hero({ language, cvFile }) {
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-ink/70 via-transparent to-ink pointer-events-none" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-ink via-ink/70 to-ink/35 tablet:to-transparent pointer-events-none" />
 
-      <div data-hero-content className="relative z-20 container py-32 tablet:py-40">
+      <div data-hero-content className="relative z-20 container pt-32 pb-72 largemobile:pb-48 tablet:py-40">
         <p className="overflow-hidden mb-6 tablet:mb-8">
           <span data-hero-eyebrow className="meta block text-ember">
-            {t('home.greeting', language)}
+            {t('home.proof', language)}
           </span>
         </p>
 
@@ -129,7 +129,7 @@ function Hero({ language, cvFile }) {
           data-hero-heading
           className="font-display text-[clamp(2.5rem,9vw,7.5rem)] ultrawide:text-[8.5rem] font-semibold text-bone leading-[0.92] tracking-[-0.045em]"
         >
-          {t('home.title', language)}
+          {withAccent(t('home.title', language))}
         </h1>
 
         <p
@@ -145,10 +145,10 @@ function Hero({ language, cvFile }) {
         >
           <MagneticButton>
             <Link
-              href="/about"
+              href="/contact"
               className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-ember text-ink text-sm tablet:text-base font-medium hover:bg-ember-bright transition-colors duration-200"
             >
-              {t('home.cta.about', language)}
+              {t('home.cta.button', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </MagneticButton>
