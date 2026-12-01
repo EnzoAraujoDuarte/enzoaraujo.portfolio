@@ -124,7 +124,7 @@ export default function Contact() {
 
                   <div className="space-y-4">
                     {contactLinks.map((item, index) => (
-                      <a data-reveal
+                      <a
                         key={item.title}
                         href={item.link}
                         target="_blank"

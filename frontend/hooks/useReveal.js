@@ -8,6 +8,9 @@ import { STAGGER, START } from '../lib/motion';
  * in `data-reveal-group` and they stagger together off the group's trigger,
  * which is what you want for a grid or a list — seven separate triggers firing
  * a few pixels apart reads as noise, not choreography.
+ *
+ * Never put `data-reveal` inside another `data-reveal`: the inner element
+ * stays at opacity 0 and never appears (it hid the contact links on phones).
  */
 export function useReveal(scopeRef, dependencies = []) {
   useGSAP(
