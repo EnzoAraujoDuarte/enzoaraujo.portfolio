@@ -314,7 +314,7 @@ export default function ContactForm() {
         whileHover={{ scale: isSubmitting ? 1 : 1.01 }}
         whileTap={{ scale: isSubmitting ? 1 : 0.99 }}
         className={`
-          w-full py-4 px-6 rounded-xl font-semibold text-ink
+          w-full py-4 px-6 rounded-full font-semibold text-ink
           flex items-center justify-center gap-2.5
           transition-all duration-300
           ${isSubmitting

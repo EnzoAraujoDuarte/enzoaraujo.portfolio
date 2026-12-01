@@ -116,6 +116,21 @@
     @apply px-4 mx-auto max-w-7xl largemobile:px-6 laptop:px-8;
   }
 
+  /* Vertical rhythm: three roles, so no page invents its own padding.
+     page-top clears the fixed header, section separates stacked sections,
+     section-tail closes a page before the footer. */
+  .page-top {
+    @apply pt-28 tablet:pt-36 pb-24 tablet:pb-32;
+  }
+
+  .section {
+    @apply py-24 tablet:py-32;
+  }
+
+  .section-tail {
+    @apply pb-24 tablet:pb-32;
+  }
+
   /* Meta rows, section indices, counters. */
   .meta {
     @apply font-mono text-xs font-medium uppercase tracking-meta text-ash;

@@ -62,7 +62,7 @@ export default function Article({ article, availableLocales }) {
       <div className="relative min-h-screen">
         <PageBackdrop />
 
-        <div className="relative z-10 container pt-28 tablet:pt-36 pb-24 tablet:pb-32">
+        <div className="relative z-10 container page-top">
           <div className="max-w-3xl mx-auto">
             <Link
               href="/blog"
@@ -122,7 +122,7 @@ export default function Article({ article, availableLocales }) {
               </p>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-bone/15 text-bone/80 hover:border-ember hover:text-ember transition-colors duration-200"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-bone/15 text-bone/80 hover:border-ember hover:text-ember transition-colors duration-200"
               >
                 {isEnglish ? 'Get in touch' : 'Falar comigo'}
               </Link>

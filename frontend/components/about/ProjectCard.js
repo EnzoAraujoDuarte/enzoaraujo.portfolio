@@ -12,7 +12,7 @@ export default function ProjectCard({ project, index }) {
     <article data-reveal
       className="group flex flex-col h-full">
       <div
-      className="relative aspect-[16/10] overflow-hidden rounded-xl bg-graphite">
+      className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-graphite">
         <div className="absolute -inset-y-[9%] inset-x-0">
           {project.images?.[0] ? (
             <>

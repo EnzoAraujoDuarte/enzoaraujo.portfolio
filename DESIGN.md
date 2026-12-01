@@ -104,13 +104,15 @@ Warm neutrals on near-black, with one hot accent.
 
 Single container, `max-w-7xl`, with side padding 16px, 24px from 640px and 32px from 1024px. Breakpoints are `largemobile` 640, `tablet` 768, `laptop` 1024, `desktop` 1280, `wide` 1536, `ultrawide` 1920 and `4k` 2560. Sections share a heading pattern: mono index and label with a hairline, then the headline, then a lead paragraph. There is a mobile tab bar. The mascot sits bottom-left on phones and bottom-right from 768px up, over the hero background.
 
+Vertical rhythm has three roles in `globals.css`: `page-top` (clears the fixed header on inner pages), `section` (separates stacked sections) and `section-tail` (closes a page before the footer). The hero, the pinned Practice sequence, the scroll statement and the footer set their own padding on purpose, because they are immersive or pinned.
+
 ## Elevation & Depth
 
 Mostly flat: depth comes from tonal layers (ink, graphite, graphite lifted) and 1px bone hairlines at 6 to 10% opacity. Buttons carry soft shadows. The hero adds a three.js grid distortion and a film grain overlay.
 
 ## Shapes
 
-Pill buttons, 16px rounded code blocks and images, 6px inline code. Hairline borders and 1px progress lines.
+Buttons are pills (`rounded-full`), cards, panels, images and code blocks are 16px (`rounded-2xl`; the closing call to action is `rounded-3xl`), inline code is 6px. The chat and the mascot bubble still use `rounded-lg` and `rounded-xl`; they are rebuilt in later steps. Hairline borders and 1px progress lines.
 
 ## Components
 

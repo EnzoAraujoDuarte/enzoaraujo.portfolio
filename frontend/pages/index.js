@@ -146,7 +146,7 @@ function Hero({ language, cvFile }) {
           <MagneticButton>
             <Link
               href="/about"
-              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-ember text-ink text-sm tablet:text-base font-medium hover:bg-ember-bright transition-colors duration-200"
+              className="group inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-ember text-ink text-sm tablet:text-base font-medium hover:bg-ember-bright transition-colors duration-200"
             >
               {t('home.cta.about', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -158,7 +158,7 @@ function Hero({ language, cvFile }) {
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-bone/[0.06] backdrop-blur-sm border border-bone/15 text-bone text-sm tablet:text-base font-medium hover:bg-bone/[0.12] transition-colors duration-200"
+            className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-bone/[0.06] backdrop-blur-sm border border-bone/15 text-bone text-sm tablet:text-base font-medium hover:bg-bone/[0.12] transition-colors duration-200"
           >
             <FiDownload className="w-4 h-4" />
             {t('home.cta.cv', language)}
@@ -203,7 +203,7 @@ function NowSection({ language }) {
   );
 
   return (
-    <section ref={rootRef} className="container py-24 tablet:py-32">
+    <section ref={rootRef} className="container section">
       <div data-now-head className="flex items-center gap-4 mb-6">
         <p className="meta whitespace-nowrap">{t('home.now.eyebrow', language)}</p>
         <div className="flex-1 h-px bg-bone/10" />
@@ -253,7 +253,7 @@ function NowSection({ language }) {
 
 function LatestWriting({ article, language, isEnglish }) {
   return (
-    <section className="container pb-24 tablet:pb-32">
+    <section className="container section-tail">
       <div data-reveal>
         <div className="flex items-center gap-4 mb-10">
           <p className="text-xs font-semibold uppercase tracking-label text-bone/55 whitespace-nowrap">
@@ -310,7 +310,7 @@ function LatestWriting({ article, language, isEnglish }) {
 
 function ClosingCallToAction({ language }) {
   return (
-    <section className="container pb-28 tablet:pb-36">
+    <section className="container section-tail">
       <div data-reveal
         className="relative overflow-hidden rounded-3xl border border-bone/[0.08] bg-graphite px-8 py-14 tablet:px-14 tablet:py-20">
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-ember/15 blur-3xl pointer-events-none" />
@@ -327,7 +327,7 @@ function ClosingCallToAction({ language }) {
           <MagneticButton className="mt-9">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-ember text-ink text-sm tablet:text-base font-semibold hover:bg-ember-bright transition-colors duration-200"
+              className="group inline-flex items-center gap-2 px-7 py-4 rounded-full bg-ember text-ink text-sm tablet:text-base font-semibold hover:bg-ember-bright transition-colors duration-200"
             >
               {t('home.cta.button', language)}
               <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
