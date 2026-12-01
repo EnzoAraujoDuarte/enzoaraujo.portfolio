@@ -437,6 +437,12 @@
     @apply p-0 bg-transparent text-bone/80 font-mono;
   }
 
+  /* Code colours stay inside the palette: ember only for strings, everything else is bone and ash. */
+  .prose-article .tok-c { @apply italic text-ash; }
+  .prose-article .tok-s { @apply text-ember-bright/85; }
+  .prose-article .tok-n { @apply text-bone; }
+  .prose-article .tok-k { @apply font-semibold text-bone; }
+
   .prose-article table {
     @apply w-full my-8 text-sm border-collapse;
   }
