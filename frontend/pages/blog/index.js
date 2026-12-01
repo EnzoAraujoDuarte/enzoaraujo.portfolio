@@ -41,7 +41,7 @@ export default function Blog({ articles }) {
         <meta name="twitter:description" content={t('blog.meta.description', language)} />
       </Head>
 
-      <div className="relative min-h-screen">
+      <div className="relative min-h-[60svh] pb-12 tablet:pb-16">
         <PageBackdrop />
 
         <div className="relative z-10 container page-top">
