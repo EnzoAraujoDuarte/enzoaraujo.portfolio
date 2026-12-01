@@ -78,7 +78,7 @@ export default function Contact() {
         <PageBackdrop />
 
         {/* Content */}
-        <div className="relative z-10 container py-24 tablet:py-32">
+        <div className="relative z-10 container page-top">
           {/* Header Section */}
           <div data-reveal-group className="mb-12 tablet:mb-16">
             <p data-reveal className="meta mb-6 text-ember">
@@ -129,7 +129,7 @@ export default function Contact() {
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`group flex items-center gap-4 p-4 bg-graphite/60 backdrop-blur-sm rounded-xl border border-bone/10 transition-all duration-300 hover:shadow-lg hover:border-transparent ${item.bgColor}`}>
+                        className={`group flex items-center gap-4 p-4 bg-graphite/60 backdrop-blur-sm rounded-2xl border border-bone/10 transition-all duration-300 hover:shadow-lg hover:border-transparent ${item.bgColor}`}>
                         <div className={`flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-graphite text-bone/55 text-2xl transition-colors duration-300 ${item.color}`}>
                           {item.icon}
                         </div>

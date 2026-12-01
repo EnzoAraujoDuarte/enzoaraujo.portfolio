@@ -245,7 +245,7 @@ function ClosingCallToAction({ language, isEnglish }) {
         <div className="flex flex-wrap gap-3 flex-shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-ember text-ink hover:bg-ember-bright transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-ember text-ink hover:bg-ember-bright transition-colors duration-200"
           >
             {isEnglish ? 'Get in touch' : 'Falar comigo'}
             <FiArrowUpRight className="w-4 h-4" />
@@ -253,7 +253,7 @@ function ClosingCallToAction({ language, isEnglish }) {
 
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold border border-bone/15 text-bone/80 hover:border-ember hover:text-ember transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold border border-bone/15 text-bone/80 hover:border-ember hover:text-ember transition-colors duration-200"
           >
             {isEnglish ? 'Read the blog' : 'Ler o blog'}
           </Link>
@@ -306,7 +306,7 @@ export default function About() {
       <div ref={rootRef} className="relative min-h-screen">
         <PageBackdrop />
 
-        <div className="relative z-10 container pt-28 tablet:pt-36 pb-24 tablet:pb-32">
+        <div className="relative z-10 container page-top">
           <AboutHero language={language} isEnglish={isEnglish} />
 
           <div className="mt-20 tablet:mt-28 space-y-20 tablet:space-y-28">

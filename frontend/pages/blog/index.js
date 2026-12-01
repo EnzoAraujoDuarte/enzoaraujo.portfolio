@@ -45,7 +45,7 @@ export default function Blog({ articles }) {
       <div className="relative min-h-screen">
         <PageBackdrop />
 
-        <div className="relative z-10 container pt-28 tablet:pt-36 pb-24 tablet:pb-32">
+        <div className="relative z-10 container page-top">
           <header data-reveal
             className="max-w-3xl">
             <p className="font-display text-xs font-medium uppercase tracking-label text-ember mb-6">
