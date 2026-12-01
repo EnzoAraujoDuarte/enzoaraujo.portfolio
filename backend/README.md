@@ -20,8 +20,6 @@ python run.py        # http://localhost:8001, reloads on change
 | --- | --- |
 | `GET /health` | Health check, also used by Fly |
 | `POST /threads` | Opens a conversation and returns its id |
-| `GET /threads` | Lists the 50 most recent conversations |
-| `GET /threads/{thread_id}` | Returns one conversation, or 404 |
 | `POST /threads/{thread_id}/runs/stream` | Sends a message and streams the answer. Refuses with 429 past the rate limits |
 
 ## Structure

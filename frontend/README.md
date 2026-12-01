@@ -16,6 +16,7 @@ The Next.js site. See the [root README](../README.md) for how it fits with the b
 ```bash
 npm install
 npm run dev      # http://localhost:3000
+npm run lint     # must pass before a change is done
 npm run build    # must pass before a change is done
 npm start        # serve the production build
 ```
@@ -27,7 +28,7 @@ components/   UI by area: about, blog, chat, contact, effects, home, layout, ui
 content/      blog articles, one file per language: <slug>.<locale>.md
 fonts/        self-hosted Clash Display and Satoshi, loaded through lib/fonts.js
 hooks/        shared React hooks
-lib/          helpers: GSAP setup, motion presets, articles, backend URL, fonts, accent colour
+lib/          helpers: GSAP setup, motion presets, articles, backend URL, fonts, accent colour, main navigation links
 locales/      the interface strings, in pt-BR and en-US
 pages/        routes, the API routes under pages/api, and the sitemap
 public/       static files and images
