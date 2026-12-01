@@ -87,11 +87,16 @@
 .marker-stroke {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
+}
+
+/* The stroke starts drawing when its note scrolls into view, not when the page loads. */
+[data-drawn] .marker-stroke {
   animation: marker-draw 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--marker-delay, 0.6s) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marker-stroke {
+  .marker-stroke,
+  [data-drawn] .marker-stroke {
     animation: none;
     stroke-dashoffset: 0;
   }

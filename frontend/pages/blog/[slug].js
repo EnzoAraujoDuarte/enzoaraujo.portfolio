@@ -6,6 +6,7 @@ import { FiArrowLeft } from 'react-icons/fi';
 import Layout from '../../components/layout/Layout';
 import { useReveal } from '../../hooks/useReveal';
 import PageBackdrop from '../../components/layout/PageBackdrop';
+import { HandNote } from '../../components/ui/HandNote';
 import ReadingProgress from '../../components/blog/ReadingProgress';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
@@ -117,9 +118,14 @@ export default function Article({ article, availableLocales }) {
             />
 
             <div className="mt-16 pt-10 border-t border-bone/10 flex flex-wrap items-center justify-between gap-6">
-              <p className="text-sm text-ash">
-                {isEnglish ? 'Written by Enzo Araujo Duarte' : 'Escrito por Enzo Araujo Duarte'}
-              </p>
+              <div>
+                <HandNote arrow={null} rotate={-3} className="mb-2 block">
+                  {t('craft.thanks', language)}
+                </HandNote>
+                <p className="text-sm text-ash">
+                  {isEnglish ? 'Written by Enzo Araujo Duarte' : 'Escrito por Enzo Araujo Duarte'}
+                </p>
+              </div>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold cta-ghost text-bone/80 hover:text-ember"

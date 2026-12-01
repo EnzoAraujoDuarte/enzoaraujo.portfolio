@@ -8,6 +8,7 @@ import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
 import Fixer from '../components/home/Fixer';
 import PracticeSection from '../components/home/PracticeSection';
+import { HandNote } from '../components/ui/HandNote';
 import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta } from '../lib/seo';
@@ -276,6 +277,9 @@ function LatestWriting({ article, language, isEnglish }) {
             <span className="text-xs text-ash">
               {article.readingMinutes} {t('blog.readingTime', language)}
             </span>
+            <HandNote arrow="down-right" rotate={-5} delay={0.8} className="hidden laptop:block laptop:mt-4">
+              {t('craft.latest', language)}
+            </HandNote>
           </div>
 
           <div>
@@ -324,15 +328,20 @@ function ClosingCallToAction({ language }) {
             {t('home.cta.text', language)}
           </p>
 
-          <MagneticButton className="mt-9">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-semibold"
-            >
-              {t('home.cta.button', language)}
-              <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </MagneticButton>
+          <div className="mt-9 flex items-start gap-5">
+            <MagneticButton>
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-semibold"
+              >
+                {t('home.cta.button', language)}
+                <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            </MagneticButton>
+            <HandNote arrow="down-left" rotate={4} delay={0.8} className="-mt-3 hidden tablet:block">
+              {t('craft.cta', language)}
+            </HandNote>
+          </div>
         </div>
       </div>
     </section>

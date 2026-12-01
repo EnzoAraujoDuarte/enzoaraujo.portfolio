@@ -4,6 +4,32 @@
  * so it is hidden from assistive technology; anything that matters is also in the page text.
  */
 
+import { useEffect, useRef } from 'react';
+
+/** Marks the element once it is on screen, so its strokes draw when someone can see them. */
+function useDrawOnView() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      node.setAttribute('data-drawn', '');
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        node.setAttribute('data-drawn', '');
+        observer.disconnect();
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}
+
 // Paths are in a 100x20 box, drawn by eye so no two ever match.
 const UNDERLINE = 'M2 13 C 14 6, 24 16, 38 10 S 62 5, 74 11 S 92 8, 98 6';
 const ARROWS = {
@@ -14,8 +40,10 @@ const ARROWS = {
 };
 
 export function MarkerUnderline({ className = '', delay = 0.6 }) {
+  const ref = useDrawOnView();
   return (
     <svg
+      ref={ref}
       aria-hidden="true"
       viewBox="0 0 100 20"
       preserveAspectRatio="none"
@@ -27,16 +55,19 @@ export function MarkerUnderline({ className = '', delay = 0.6 }) {
   );
 }
 
-/** A short handwritten note with an arrow. `arrow` says which way the arrow curls. */
+/** A short handwritten note with an arrow. `arrow` says which way the arrow curls, or null for the words alone. */
 export function HandNote({ children, arrow = 'down-right', rotate = -4, delay = 1.2, className = '' }) {
-  const shape = ARROWS[arrow];
+  const shape = arrow ? ARROWS[arrow] : null;
+  const ref = useDrawOnView();
   return (
     <span
+      ref={ref}
       aria-hidden="true"
       className={`pointer-events-none select-none ${className}`}
       style={{ transform: `rotate(${rotate}deg)` }}
     >
       <span className="block font-hand text-xl leading-none text-bone/90 tablet:text-2xl">{children}</span>
+      {shape ? (
       <svg
         viewBox={shape.box}
         className={`mt-1 h-10 w-10 overflow-visible text-ember ${arrow === 'down-left' ? 'ml-auto' : ''}`}
@@ -45,6 +76,7 @@ export function HandNote({ children, arrow = 'down-right', rotate = -4, delay = 
         <path d={shape.line} pathLength="1" className="marker-stroke" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
         <path d={shape.head} pathLength="1" className="marker-stroke" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ '--marker-delay': `${delay + 0.5}s` }} />
       </svg>
+      ) : null}
     </span>
   );
 }

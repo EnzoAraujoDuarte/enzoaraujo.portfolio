@@ -4,6 +4,7 @@ import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems } from '../../lib/navigation';
 import { t } from '../../locales/translations';
+import { HandNote } from '../ui/HandNote';
 
 const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/EnzoAraujoDuarte', Icon: FiGithub },
@@ -22,7 +23,10 @@ export default function Footer() {
       <div className="container pt-20 tablet:pt-28 pb-10">
         <div data-reveal
           className="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_auto] gap-12 laptop:gap-20">
-          <div>
+          <div className="relative">
+            <HandNote arrow="down-left" rotate={5} delay={0.8} className="absolute -top-8 right-0 hidden laptop:block">
+              {t('craft.footer', language)}
+            </HandNote>
             <p className="font-display text-xs font-medium uppercase tracking-label text-ember mb-6">
               {t('footer.eyebrow', language)}
             </p>

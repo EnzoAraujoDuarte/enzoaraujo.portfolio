@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { FiTool } from 'react-icons/fi';
 
 import Layout from '../components/layout/Layout';
+import { HandNote } from '../components/ui/HandNote';
 import { useLanguage } from '../hooks/useLanguage';
 import { withAccent } from '../lib/accent';
 import { FIXER_STORAGE_KEY, levelForXp } from '../lib/fixer';
@@ -90,6 +91,9 @@ export default function Custom404() {
         </div>
 
         <div ref={figureRef} aria-hidden="true" className="relative aspect-[3/4] w-48 tablet:w-72 laptop:w-[26rem] shrink-0">
+          <HandNote arrow="down-right" rotate={-6} delay={1.2} className="absolute -left-4 top-2 hidden tablet:block laptop:-left-14 laptop:top-10">
+            {t('craft.notfound', language)}
+          </HandNote>
           <Image src={`/fixer/l${level}-rise.webp`} alt="" width={896} height={1200} unoptimized priority draggable={false} className="h-full w-full select-none" />
         </div>
       </div>
