@@ -12,6 +12,7 @@ My personal portfolio ([enzoaraujo.site](https://enzoaraujo.site)): a bilingual 
 
 ## Commands
 
+- Lint the site (must pass before a task is done): `cd frontend && npm run lint`
 - Build the site (must pass before a task is done): `cd frontend && npm run build`
 - Run the site: `cd frontend && npm run dev`
 - Run the backend: `cd backend && python run.py`
