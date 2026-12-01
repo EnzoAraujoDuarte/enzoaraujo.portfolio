@@ -1,0 +1,130 @@
+---
+name: enzoaraujo.portfolio
+description: Dark ink-and-ember portfolio with one italic serif accent word per headline and a comic mascot.
+colors:
+  ink: "#0B0B0C"
+  graphite: "#16161A"
+  graphite-lifted: "#22222A"
+  bone: "#EDEAE3"
+  ash: "#8B8880"
+  ember: "#FF4D1C"
+  ember-dim: "#C63A13"
+typography:
+  display:
+    fontFamily: "Clash Display, Satoshi, sans-serif"
+    fontWeight: 600
+    lineHeight: 1.05
+    letterSpacing: "-0.03em"
+  body:
+    fontFamily: "Satoshi, system-ui, sans-serif"
+    fontWeight: 400
+    lineHeight: 1.75
+  accent:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontStyle: italic
+    fontWeight: 400
+    letterSpacing: "-0.01em"
+  meta:
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontSize: "10px"
+    fontWeight: 500
+    letterSpacing: "0.22em"
+rounded:
+  pill: "9999px"
+  card: "16px"
+  inline: "6px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ember}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "10px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.ember-dim}"
+---
+
+# Design System: enzoaraujo.portfolio
+
+This file records what the code does today (2026-12-01), before the redesign in progress. Names and rules marked *proposed* are mine, not confirmed by Enzo. The baseline critique and the redesign steps update it.
+
+## Overview
+
+**Creative North Star (proposed): "The Workbench"** — a dark shop where serious craft happens and a small comic character keeps fixing things in the corner. The page is quiet and exact; the mascot is the only loud thing.
+
+The surface is near-black with warm off-white text and a single orange-red ember accent. Headlines are a display grotesk with one word set in italic serif. A film grain overlay, a custom cursor, a route curtain and magnetic buttons are layered on top. There is a code-level contradiction to settle: `lib/motion.js` says "nothing overshoots and nothing bounces", while the mascot uses `elastic` and `back` easings on purpose. The redesign must decide whether the site has one motion voice or two: a precise one for the site and a comic one for the mascot.
+
+**Key Characteristics:**
+- One accent colour, used sparingly.
+- Italic serif word inside a display headline (`withAccent`).
+- Mono micro-labels with wide tracking for indices and meta.
+- Pill buttons.
+- Grain, cursor, curtain, magnetic buttons: strong but common to many portfolios (judge in the baseline critique).
+
+## Colors
+
+Warm neutrals on near-black, with one hot accent.
+
+### Primary
+- **Ember** (#FF4D1C): buttons, links in articles, quote rules, inline code, the progress line. Hover state is **Ember Dim** (#C63A13).
+
+### Neutral
+- **Ink** (#0B0B0C): page background.
+- **Graphite** (#16161A): code blocks and raised panels.
+- **Graphite Lifted** (#22222A): inline code background.
+- **Bone** (#EDEAE3): text, at opacities from 100 down to 55 for secondary copy.
+- **Ash** (#8B8880): meta rows and counters.
+
+### Named Rules
+**The One Ember Rule (proposed).** Ember appears only where something can be acted on or has been fixed; it never decorates.
+
+## Typography
+
+**Display Font:** Clash Display (500, 600), fallback Satoshi
+**Body Font:** Satoshi (400, 500, 700)
+**Accent Font:** Instrument Serif, italic
+**Label/Mono Font:** JetBrains Mono
+
+**Character:** a confident grotesk with one expressive serif word, which gives each headline a single point of voice.
+
+### Hierarchy
+- **Display** (600, `clamp(2.5rem, 7vw, 5.5rem)`, 1.05, tracking -0.03em): hero and 404 headlines.
+- **Headline** (700, 1.875rem to 3rem, 1.05, tracking -0.03em): section headings.
+- **Title** (600, 1.25rem to 1.5rem, tracking -0.02em): article subheadings.
+- **Body** (400, 1.0625rem, 1.75): article text, at 70% bone.
+- **Label** (mono, 10px, 0.22em, uppercase): section index and meta rows.
+
+### Named Rules
+**The One Serif Word Rule.** At most one accent word per headline, always through `withAccent`.
+
+## Layout
+
+Single container, `max-w-7xl`, with side padding 16px, 24px from 640px and 32px from 1024px. Breakpoints are `largemobile` 640, `tablet` 768, `laptop` 1024, `desktop` 1280, `wide` 1536, `ultrawide` 1920 and `4k` 2560. Sections share a heading pattern: mono index and label with a hairline, then the headline, then a lead paragraph. There is a mobile tab bar. The mascot sits bottom-left on phones and bottom-right from 768px up, over the hero background.
+
+## Elevation & Depth
+
+Mostly flat: depth comes from tonal layers (ink, graphite, graphite lifted) and 1px bone hairlines at 6 to 10% opacity. Buttons carry soft shadows. The hero adds a three.js grid distortion and a film grain overlay.
+
+## Shapes
+
+Pill buttons, 16px rounded code blocks and images, 6px inline code. Hairline borders and 1px progress lines.
+
+## Components
+
+- **Button primary:** ember pill, ink text, 300 ms transition, scales to 1.02 on hover and 0.98 on press, wrapped in `MagneticButton` on the hero and closing call to action.
+- **Section heading:** mono index, hairline, display headline, optional lead.
+- **Mascot (`Fixer`):** layered 896x1200 poses, a level caption and a 1px ember progress line; talks in short lines, reacts to pokes and to the background breaking.
+- **Chat (`EnzoIAChat`):** floating assistant on the home page.
+- **Article prose (`prose-article`):** bone-on-ink reading style with ember links.
+
+## Do's and Don'ts
+
+### Do
+- Keep every visible string in both languages.
+- Honour `prefers-reduced-motion` with a parallel design, not just an off switch.
+- Give each mascot form its own motion and gestures.
+
+### Don't
+- Don't add a second accent colour.
+- Don't use gradient text, glass cards, identical card grids or purple gradients.
+- Don't add eyebrow labels above headings; the current mono index pattern is a known violation to be replaced in the audit step.
+- Don't copy the same cursor, curtain and magnetic pattern into new places without checking it earns its place.
