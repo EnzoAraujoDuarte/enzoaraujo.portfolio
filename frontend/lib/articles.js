@@ -30,6 +30,11 @@ function readArticleFile(slug, locale) {
   };
 }
 
+/** The locales an article is written in, out of the ones the site serves. */
+export function getArticleLocales(slug, locales) {
+  return locales.filter((locale) => fs.existsSync(articlePath(slug, locale)));
+}
+
 export function getArticleSlugs() {
   if (!fs.existsSync(ARTICLES_DIR)) return [];
 
