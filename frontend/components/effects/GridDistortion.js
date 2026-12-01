@@ -24,6 +24,9 @@ void main() {
   gl_FragColor = texture2D(uTexture, uv - 0.02 * offset.rg);
 }`;
 
+// Below this, the grid's offsets move the image by far less than a pixel.
+const SETTLED_BELOW = 0.05;
+
 const GridDistortion = ({
   grid = 15,
   mouse = 0.1,
@@ -47,6 +50,9 @@ const GridDistortion = ({
 
     const container = containerRef.current;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Only a mouse feeds the distortion. Same query the custom cursor uses.
+    const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let settled = false;
 
     // Scene setup
     const scene = new THREE.Scene();
@@ -56,16 +62,15 @@ const GridDistortion = ({
     // in which case the component degrades to a static backdrop
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
+      // One textured quad has no edges to smooth, and the default GPU is enough
+      // for it, so skip multisampling and don't wake the discrete GPU.
+      renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true });
     } catch {
       setIsWebGLAvailable(false);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // A full-screen buffer at 2x or 3x is the largest cost on a phone.
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, hasFinePointer ? 2 : 1.5));
     renderer.setClearColor(0x000000, 0);
     rendererRef.current = renderer;
 
@@ -159,8 +164,9 @@ const GridDistortion = ({
 
       uniforms.resolution.value.set(width, height, 1, 1);
 
-      // The animation loop is idle under reduced motion, so repaint on resize
-      if (prefersReducedMotion) renderer.render(scene, camera);
+      // The animation loop is idle under reduced motion and once it has settled,
+      // so repaint on resize
+      if (prefersReducedMotion || settled) renderer.render(scene, camera);
     };
 
     // ResizeObserver
@@ -225,7 +231,7 @@ const GridDistortion = ({
     };
 
     const startLoop = () => {
-      if (prefersReducedMotion) return;
+      if (prefersReducedMotion || settled) return;
       if (animationIdRef.current === null && isOnScreen && !document.hidden) {
         animationIdRef.current = requestAnimationFrame(animate);
       }
@@ -249,9 +255,11 @@ const GridDistortion = ({
       uniforms.time.value += 0.05;
 
       const texData = dataTexture.image.data;
+      let residual = 0;
       for (let i = 0; i < size * size; i++) {
         texData[i * 4] *= relaxation;
         texData[i * 4 + 1] *= relaxation;
+        residual = Math.max(residual, Math.abs(texData[i * 4]), Math.abs(texData[i * 4 + 1]));
       }
 
       const gridMouseX = size * mouseState.x;
@@ -272,6 +280,13 @@ const GridDistortion = ({
 
       dataTexture.needsUpdate = true;
       renderer.render(scene, camera);
+
+      // Without a mouse nothing disturbs the grid once the opening noise has
+      // decayed, and every further frame would repaint the same image.
+      if (!hasFinePointer && residual < SETTLED_BELOW) {
+        settled = true;
+        stopLoop();
+      }
     };
 
     if (prefersReducedMotion) {
