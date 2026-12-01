@@ -32,7 +32,7 @@ export default function ScrollRevealStatement({ text, eyebrow }) {
       const build = () => {
         if (cancelled || !line) return;
 
-        split = SplitText.create(line, { type: 'words' });
+        split = SplitText.create(line, { type: 'words', aria: 'none' });
 
         if (reduced) {
           // Same reveal, no scrub: the words simply arrive.
