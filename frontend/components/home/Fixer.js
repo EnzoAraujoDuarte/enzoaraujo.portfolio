@@ -225,7 +225,7 @@ export default function Fixer() {
         .to(sit, { yPercent: -4, scaleY: 1.05, duration: 0.3, ease: 'power2.out' })
         .to(sit, { opacity: 0, duration: 0.25, ease: 'none' }, '<0.1')
         .to(rise, { opacity: 1, duration: 0.25, ease: 'none' }, '<')
-        .fromTo(rise, { yPercent: 2 }, { yPercent: 0, duration: 0.4, ease: 'back.out(2)' }, '<')
+        .fromTo(rise, { yPercent: 2 }, { yPercent: 0, duration: 0.4, ease: M.PLAY.pop }, '<')
         .to({}, { duration: 0.55 })
         .to(idle, { opacity: 1, duration: 0.3, ease: 'none' })
         .to(rise, { opacity: 0, duration: 0.3, ease: 'none' }, '<')
@@ -397,7 +397,7 @@ export default function Fixer() {
         showForm();
         burst(stage, stage.offsetWidth / 2, stage.offsetHeight * 0.45, FIXER_LEVELS[nextLevel - 1].spark, 22, stage.offsetWidth * 0.55);
       })
-      .fromTo(reactRef.current, { scale: 0.9 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)' })
+      .fromTo(reactRef.current, { scale: 0.9 }, { scale: 1, duration: 0.8, ease: M.PLAY.settle })
       .to(flashRef.current, { opacity: 0, duration: 0.7, ease: M.EASE.out }, '<')
       .add(announce, '-=0.5');
   };

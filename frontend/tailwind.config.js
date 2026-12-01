@@ -46,6 +46,10 @@ module.exports = {
         serif: ['var(--font-serif)', 'Georgia', 'serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
+      transitionTimingFunction: {
+        // The same confident deceleration as EASE.expressive in lib/motion.
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
       letterSpacing: {
         // Roles, not values: the display and title tracking tighten as type grows,
         // label and meta open up small uppercase text so it stays readable at 12px.

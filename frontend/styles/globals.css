@@ -127,8 +127,9 @@
   }
 
   .btn {
-    @apply px-5 py-2.5 font-medium rounded-full shadow-sm transition-all duration-300
-    hover:scale-[1.02] active:scale-[0.98];
+    @apply px-5 py-2.5 font-medium rounded-full shadow-sm
+    transition-[transform,background-color,border-color,box-shadow] duration-200 ease-out-expo
+    hover:scale-[1.02] active:scale-[0.97];
   }
 
   .btn-primary {

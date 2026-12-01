@@ -62,7 +62,7 @@ export default function Custom404() {
       .to(figureRef.current, { scaleY: 0.94, scaleX: 1.03, transformOrigin: '50% 100%', duration: 0.12, ease: 'power2.in' })
       .to(figureRef.current, { scaleY: 1.04, scaleX: 0.98, duration: 0.16, ease: 'power2.out' })
       .to(figureRef.current, { x: 4, duration: 0.05, repeat: 7, yoyo: true, ease: 'none' })
-      .to(figureRef.current, { x: 0, scaleY: 1, scaleX: 1, duration: 0.4, ease: 'elastic.out(1, 0.5)' })
+      .to(figureRef.current, { x: 0, scaleY: 1, scaleX: 1, duration: 0.4, ease: M.PLAY.settle })
       .to({}, { duration: FIX_DURATION_S - 0.9 });
   };
 
