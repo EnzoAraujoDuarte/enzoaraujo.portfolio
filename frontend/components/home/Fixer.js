@@ -611,10 +611,10 @@ export default function Fixer() {
   const label = `${t('fixer.aria', language)}. ${t('fixer.level', language)} ${level}: ${stageName}`;
 
   return (
-    <div className="absolute z-20 bottom-[4.5rem] left-4 tablet:bottom-[6%] tablet:left-auto tablet:right-[6%] flex flex-col items-start tablet:items-end gap-3">
+    <div className="absolute z-20 top-[calc(100svh-16.25rem)] [@media(max-height:700px)]:top-[calc(100svh-14.75rem)] right-3 flex flex-col items-end gap-3 tablet:top-auto tablet:bottom-[6%] tablet:right-[6%]">
       <p
         aria-live="polite"
-        className={`surface surface-bubble max-w-[15rem] px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 tablet:absolute tablet:right-[calc(100%+0.75rem)] tablet:top-[30%] tablet:w-max ${
+        className={`surface surface-bubble tablet:max-w-[15rem] px-3.5 py-2 font-mono text-xs leading-snug text-bone backdrop-blur-sm transition-opacity duration-300 absolute right-[calc(100%+0.5rem)] top-[22%] w-max max-w-[11.5rem] tablet:right-[calc(100%+0.75rem)] tablet:top-[30%] ${
           line ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -623,7 +623,7 @@ export default function Fixer() {
 
       <div
         ref={stageRef}
-        className="relative aspect-[3/4] w-24 tablet:w-44 laptop:w-60 desktop:w-64"
+        className="relative aspect-[3/4] w-28 [@media(max-height:700px)]:w-24 tablet:[@media(max-height:700px)]:w-44 tablet:w-44 laptop:w-60 desktop:w-64"
       >
         <div ref={sceneRef} aria-hidden="true" className="absolute -inset-[3%] opacity-60" style={SCENE_FADE}>
           <Image
@@ -739,7 +739,7 @@ export default function Fixer() {
         ) : null}
       </div>
 
-      <div aria-hidden="true" className="flex w-24 flex-col gap-1.5 tablet:w-44 laptop:w-60 desktop:w-64">
+      <div aria-hidden="true" className="flex w-28 [@media(max-height:700px)]:w-24 flex-col gap-1.5 tablet:[@media(max-height:700px)]:w-44 tablet:w-44 laptop:w-60 desktop:w-64">
         <div className="h-px w-full overflow-hidden bg-bone/15">
           <div className="h-full origin-left bg-ember transition-transform duration-500" style={{ transform: `scaleX(${Math.max(0.04, progress)})` }} />
         </div>
