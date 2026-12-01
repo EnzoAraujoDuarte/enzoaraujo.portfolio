@@ -7,10 +7,9 @@ const translations = {
     'nav.contact': 'Contato',
 
     // Home page
-    'home.greeting': 'Olá, eu sou',
-    'home.title': 'Enzo Araujo Duarte',
+    'home.proof': 'Enzo Araujo Duarte · Desenvolvedor de software na 260 Sample Sale',
+    'home.title': 'Resolvo problemas. A stack vem *depois*.',
     'home.subtitle': 'Desenvolvedor de software focado em *e-commerce* e sistemas web. Uso a tecnologia como ferramenta para resolver problemas reais de negócio — não o contrário.',
-    'home.cta.about': 'Saiba mais',
     'home.cta.cv': 'Baixar CV',
     'home.meta.description': 'Software Developer na 260 Sample Sale. Desenvolvimento Shopify, sistemas internos e aplicações web com PHP, Laravel, React, Next.js, Liquid e GraphQL.',
     'home.scroll': 'Role para ver mais',
@@ -149,10 +148,9 @@ const translations = {
     'nav.contact': 'Contact',
 
     // Home page
-    'home.greeting': "Hi, I'm",
-    'home.title': 'Enzo Araujo Duarte',
+    'home.proof': 'Enzo Araujo Duarte · Software developer at 260 Sample Sale',
+    'home.title': 'I solve problems. The stack comes *second*.',
     'home.subtitle': 'Software developer focused on *e-commerce* and web systems. I use technology as a tool to solve real business problems — not the other way around.',
-    'home.cta.about': 'Learn more',
     'home.cta.cv': 'Download CV',
     'home.meta.description': 'Software Developer at 260 Sample Sale. Shopify development, internal systems and web applications with PHP, Laravel, React, Next.js, Liquid and GraphQL.',
     'home.scroll': 'Scroll to see more',
