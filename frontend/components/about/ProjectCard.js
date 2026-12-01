@@ -54,22 +54,22 @@ export default function ProjectCard({ project, index }) {
       </div>
 
       <div className="flex flex-col flex-grow pt-5">
-        <h3 className="font-display text-base laptop:text-lg font-semibold text-bone leading-snug tracking-[-0.015em]">
+        <h3 className="font-display text-base laptop:text-lg font-semibold text-bone leading-snug tracking-title">
           {project.title}
         </h3>
 
-        <p className="mt-2.5 text-[0.8125rem] text-bone/55 leading-relaxed line-clamp-3 text-pretty">
+        <p className="mt-2.5 text-sm text-bone/55 leading-relaxed line-clamp-3 text-pretty">
           {project.description}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5">
           {project.tags.slice(0, 3).map((tag) => (
-            <span key={tag} className="font-mono text-[11px] text-ash">
+            <span key={tag} className="font-mono text-xs text-ash">
               {tag}
             </span>
           ))}
           {project.tags.length > 3 && (
-            <span className="font-mono text-[11px] text-ash/60">+{project.tags.length - 3}</span>
+            <span className="font-mono text-xs text-ash/60">+{project.tags.length - 3}</span>
           )}
         </div>
       </div>

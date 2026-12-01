@@ -66,7 +66,7 @@ export default function Article({ article, availableLocales }) {
           <div className="max-w-3xl mx-auto">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-ash hover:text-ember transition-colors duration-200"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-label text-ash hover:text-ember transition-colors duration-200"
             >
               <FiArrowLeft className="w-3.5 h-3.5" />
               {t('blog.backToList', language)}
@@ -77,7 +77,7 @@ export default function Article({ article, availableLocales }) {
               <div className="flex items-center gap-3 flex-wrap text-xs">
                 <time
                   dateTime={article.date}
-                  className="font-semibold uppercase tracking-[0.14em] text-ember tabular-nums"
+                  className="font-semibold uppercase tracking-label text-ember tabular-nums"
                 >
                   {formatArticleDate(article.date, isEnglish)}
                 </time>
@@ -87,7 +87,7 @@ export default function Article({ article, availableLocales }) {
                 </span>
               </div>
 
-              <h1 className="mt-5 font-display text-3xl tablet:text-4xl laptop:text-5xl font-bold text-bone leading-[1.05] tracking-[-0.035em] text-balance">
+              <h1 className="mt-5 font-display text-3xl tablet:text-4xl laptop:text-5xl font-semibold text-bone leading-[1.05] tracking-display text-balance">
                 {article.title}
               </h1>
 

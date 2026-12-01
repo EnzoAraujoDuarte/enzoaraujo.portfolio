@@ -211,7 +211,7 @@ function NowSection({ language }) {
 
       <h2
         data-now-head
-        className="font-display text-3xl tablet:text-4xl laptop:text-5xl font-semibold text-bone tracking-[-0.03em] leading-[1.05] text-balance"
+        className="font-display text-3xl tablet:text-4xl laptop:text-5xl font-semibold text-bone tracking-display leading-[1.05] text-balance"
       >
         {t('home.now.title', language)}
       </h2>
@@ -227,10 +227,10 @@ function NowSection({ language }) {
       >
         {focusAreas.map((area) => (
           <div key={area.index} data-now-item className="border-t border-bone/10 pt-6">
-            <span className="font-mono text-[11px] text-ember tabular-nums">
+            <span className="font-mono text-xs text-ember tabular-nums">
               {`0${area.index}`}
             </span>
-            <h3 className="mt-3 font-display text-lg laptop:text-xl font-semibold text-bone leading-snug tracking-[-0.02em]">
+            <h3 className="mt-3 font-display text-lg laptop:text-xl font-semibold text-bone leading-snug tracking-title">
               {area.title}
             </h3>
             <p className="mt-3 text-sm text-bone/55 leading-relaxed text-pretty">{area.text}</p>
@@ -256,7 +256,7 @@ function LatestWriting({ article, language, isEnglish }) {
     <section className="container pb-24 tablet:pb-32">
       <div data-reveal>
         <div className="flex items-center gap-4 mb-10">
-          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-bone/55 whitespace-nowrap">
+          <p className="text-xs font-semibold uppercase tracking-label text-bone/55 whitespace-nowrap">
             {t('home.writing.eyebrow', language)}
           </p>
           <div className="flex-1 h-px bg-bone/10" />
@@ -269,7 +269,7 @@ function LatestWriting({ article, language, isEnglish }) {
           <div className="flex laptop:flex-col items-baseline laptop:items-start gap-3 laptop:gap-2">
             <time
               dateTime={article.date}
-              className="text-xs font-semibold uppercase tracking-[0.14em] text-ember tabular-nums"
+              className="text-xs font-semibold uppercase tracking-label text-ember tabular-nums"
             >
               {formatArticleDate(article.date, isEnglish)}
             </time>
@@ -279,7 +279,7 @@ function LatestWriting({ article, language, isEnglish }) {
           </div>
 
           <div>
-            <h2 className="font-display text-2xl tablet:text-3xl laptop:text-4xl font-bold text-bone leading-[1.1] tracking-[-0.03em] group-hover:text-ember transition-colors duration-300 text-balance">
+            <h2 className="font-display text-2xl tablet:text-3xl laptop:text-4xl font-semibold text-bone leading-[1.1] tracking-display group-hover:text-ember transition-colors duration-300 text-balance">
               {article.title}
             </h2>
 
@@ -316,7 +316,7 @@ function ClosingCallToAction({ language }) {
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-ember/15 blur-3xl pointer-events-none" />
 
         <div className="relative max-w-2xl">
-          <h2 className="font-display text-3xl tablet:text-4xl laptop:text-5xl font-bold text-bone tracking-[-0.035em] leading-[1.05] text-balance">
+          <h2 className="font-display text-3xl tablet:text-4xl laptop:text-5xl font-semibold text-bone tracking-display leading-[1.05] text-balance">
             {t('home.cta.title', language)}
           </h2>
 

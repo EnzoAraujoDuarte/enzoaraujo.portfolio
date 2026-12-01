@@ -48,10 +48,10 @@ export default function Blog({ articles }) {
         <div className="relative z-10 container pt-28 tablet:pt-36 pb-24 tablet:pb-32">
           <header data-reveal
             className="max-w-3xl">
-            <p className="font-display text-xs font-medium uppercase tracking-[0.28em] text-ember mb-6">
+            <p className="font-display text-xs font-medium uppercase tracking-label text-ember mb-6">
               {isEnglish ? 'Notes' : 'Notas'}
             </p>
-            <h1 className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-bold text-bone leading-[0.98] tracking-[-0.04em] text-balance">
+            <h1 className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone leading-[0.98] tracking-display text-balance">
               {t('blog.title', language)}
             </h1>
             <p className="mt-7 text-base tablet:text-lg text-bone/55 leading-relaxed text-pretty">
@@ -75,7 +75,7 @@ export default function Blog({ articles }) {
                     <div className="flex laptop:flex-col items-baseline laptop:items-start gap-3 laptop:gap-2">
                       <time
                         dateTime={article.date}
-                        className="text-xs font-semibold uppercase tracking-[0.14em] text-ember tabular-nums"
+                        className="text-xs font-semibold uppercase tracking-label text-ember tabular-nums"
                       >
                         {formatArticleDate(article.date, isEnglish)}
                       </time>
@@ -85,7 +85,7 @@ export default function Blog({ articles }) {
                     </div>
 
                     <div>
-                      <h2 className="font-display text-xl tablet:text-2xl laptop:text-3xl font-bold text-bone leading-tight tracking-[-0.03em] group-hover:text-ember transition-colors duration-300 text-balance">
+                      <h2 className="font-display text-xl tablet:text-2xl laptop:text-3xl font-semibold text-bone leading-tight tracking-display group-hover:text-ember transition-colors duration-300 text-balance">
                         {article.title}
                       </h2>
 
@@ -103,7 +103,7 @@ export default function Blog({ articles }) {
                           {article.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="px-2 py-0.5 rounded text-[11px] font-medium bg-graphite text-bone/70"
+                              className="px-2 py-0.5 rounded text-xs font-medium bg-graphite text-bone/70"
                             >
                               {tag}
                             </span>
