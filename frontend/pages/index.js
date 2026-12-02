@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 
 import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
-import PracticeSection from '../components/home/PracticeSection';
 import { HandNote } from '../components/ui/HandNote';
 import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
@@ -357,8 +356,6 @@ export default function Home() {
 
       <div ref={rootRef} className="relative bg-ink">
         <NowSection language={language} />
-
-        <PracticeSection isEnglish={isEnglish} />
 
         <ScrollRevealStatement
           eyebrow={t('home.statement.eyebrow', language)}

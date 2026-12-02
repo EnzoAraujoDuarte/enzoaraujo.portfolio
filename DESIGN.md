@@ -108,7 +108,7 @@ Warm neutrals on near-black, with one hot accent.
 
 Single container, `max-w-7xl`, with side padding 16px, 24px from 640px and 32px from 1024px. Breakpoints are `largemobile` 640, `tablet` 768, `laptop` 1024, `desktop` 1280, `wide` 1536, `ultrawide` 1920 and `4k` 2560. Sections share a heading pattern: mono index and label with a hairline, then the headline, then a lead paragraph. There is a mobile tab bar.
 
-Vertical rhythm has three roles in `globals.css`: `page-top` (clears the fixed header on inner pages), `section` (separates stacked sections) and `section-tail` (closes a page before the footer). The hero, the pinned Practice sequence, the scroll statement and the footer set their own padding on purpose, because they are immersive or pinned.
+Vertical rhythm has three roles in `globals.css`: `page-top` (clears the fixed header on inner pages), `section` (separates stacked sections) and `section-tail` (closes a page before the footer). The hero, the scroll statement and the footer set their own padding on purpose, because they are immersive or pinned.
 
 ## Elevation & Depth
 
