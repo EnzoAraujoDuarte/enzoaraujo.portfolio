@@ -76,7 +76,7 @@ export default function Contact() {
         <PageBackdrop />
 
         {/* Content */}
-        <div className="relative z-10 container page-top laptop:!pt-28 laptop:!pb-10">
+        <div className="relative z-10 container page-top !pt-20 tablet:!pt-36 laptop:!pt-28 laptop:!pb-10">
           {/* Header Section */}
           <div data-reveal-group className="relative mb-5 tablet:mb-16 laptop:mb-10">
             <p className="hand mb-3 ml-auto max-w-[16rem] -rotate-2 text-right !text-xl text-bone tablet:!text-2xl laptop:absolute laptop:right-0 laptop:top-0 laptop:mb-0 laptop:-rotate-3">
