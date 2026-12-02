@@ -79,7 +79,7 @@ export default function Contact() {
         <div className="relative z-10 container page-top laptop:!pt-28 laptop:!pb-10">
           {/* Header Section */}
           <div data-reveal-group className="relative mb-5 tablet:mb-16 laptop:mb-10">
-            <p className="hand absolute right-0 top-0 hidden max-w-[16rem] -rotate-3 text-right text-bone laptop:block">
+            <p className="hand mb-3 ml-auto max-w-[16rem] -rotate-2 text-right !text-xl text-bone tablet:!text-2xl laptop:absolute laptop:right-0 laptop:top-0 laptop:mb-0 laptop:-rotate-3">
               {isEnglish ? 'Available for freelance and technical consulting' : 'Disponível para freelance e consultoria técnica'}
             </p>
             <h1
@@ -145,10 +145,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* On a desktop this note sits in the top right corner instead. */}
-                <p className="hand -rotate-2 text-bone laptop:hidden">
-                  {isEnglish ? 'Available for freelance and technical consulting' : 'Disponível para freelance e consultoria técnica'}
-                </p>
               </div>
             </div>
           </div>
