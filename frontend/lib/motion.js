@@ -72,10 +72,29 @@ if (typeof window !== 'undefined') {
     travel: { y: 0 },
   });
 
-  /** The quieter sibling of riseIn, for body copy and meta rows. */
-  register('fadeUp', {
-    base: { y: 22, opacity: 0, duration: DURATION.base, ease: EASE.out, stagger: STAGGER.base },
-    travel: { y: 0 },
+  /**
+   * The quieter sibling of riseIn, for body copy and meta rows.
+   *
+   * fromTo with explicit end values, never `from`: a `from` that is rebuilt while an earlier one is mid-flight
+   * (a locale change, a hot reload, a refresh) records the half-faded state as its destination and leaves the
+   * element dimmed for good.
+   */
+  gsap.registerEffect({
+    name: 'fadeUp',
+    defaults: { duration: DURATION.base, ease: EASE.out, stagger: STAGGER.base },
+    extendTimeline: true,
+    effect: (targets, config) =>
+      prefersReducedMotion()
+        ? gsap.fromTo(
+            targets,
+            { opacity: 0 },
+            { ...config, opacity: 1, duration: DURATION.fast, stagger: 0, clearProps: 'opacity' }
+          )
+        : gsap.fromTo(
+            targets,
+            { y: 22, opacity: 0 },
+            { ...config, y: 0, opacity: 1, clearProps: 'opacity,transform' }
+          ),
   });
 
   /** Wipes an image in instead of fading it. */
