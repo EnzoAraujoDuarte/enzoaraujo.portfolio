@@ -6,7 +6,6 @@ import dynamic from 'next/dynamic';
 import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
 import { HandNote } from '../components/ui/HandNote';
-import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
@@ -26,6 +25,7 @@ const EnzoIAChat = dynamic(
 
 function Hero({ language }) {
   const rootRef = useRef(null);
+  const [proofName, proofRole] = t('home.proof', language).split(' · ');
 
   useGSAP(
     () => {
@@ -117,7 +117,10 @@ function Hero({ language }) {
       <div data-hero-content className="relative z-20 container pt-24 pb-64 tablet:py-40">
         <p className="overflow-hidden mb-4 tablet:mb-8">
           <span data-hero-eyebrow className="meta block text-ember">
-            {t('home.proof', language)}
+            {/* Name over role on a phone, so the line never breaks in the middle of the role. */}
+            <span className="block tablet:inline">{proofName}</span>
+            <span aria-hidden="true" className="hidden tablet:inline"> · </span>
+            <span className="block tablet:inline">{proofRole}</span>
           </span>
         </p>
 
@@ -140,21 +143,16 @@ function Hero({ language }) {
           data-hero-copy
           className="mt-6 [@media(max-height:700px)]:mt-5 tablet:mt-12 flex flex-row items-center gap-3 tablet:gap-4"
         >
-          <MagneticButton>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-full cta text-ink text-sm tablet:text-base font-medium"
-            >
-              {t('home.cta.button', language)}
-              <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </MagneticButton>
+          <Link href="/contact" className="cta-hand group">
+            {t('home.cta.button', language)}
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </Link>
 
           <a
             href="https://www.linkedin.com/in/enzo-araujo-duarte/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-full cta-ghost text-bone text-sm tablet:text-base font-medium"
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 tablet:px-7 tablet:py-4 rounded-md cta-ghost text-bone text-sm tablet:text-base font-medium"
           >
             <FiLinkedin className="w-4 h-4" />
             {t('home.cta.linkedin', language)}
@@ -264,15 +262,10 @@ function ClosingCallToAction({ language }) {
           </p>
 
           <div className="mt-9 flex items-start gap-5">
-            <MagneticButton>
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 px-7 py-4 rounded-full cta text-ink text-sm tablet:text-base font-semibold"
-              >
-                {t('home.cta.button', language)}
-                <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </MagneticButton>
+            <Link href="/contact" className="cta-hand group">
+              {t('home.cta.button', language)}
+              <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
             <HandNote arrow="left" rotate={4} delay={0.8} className="-mt-3 ml-20 hidden tablet:block">
               {t('craft.cta', language)}
             </HandNote>
