@@ -163,12 +163,14 @@ function Hero({ language }) {
         </div>
       </div>
 
+      {/* Handwritten, with an arrow down. On a phone it rides above the tab bar. */}
       <span
         data-hero-scroll
-        className="meta absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden tablet:flex items-center gap-3"
+        className="absolute bottom-36 left-1/2 z-20 -translate-x-1/2 tablet:bottom-10"
       >
-        {t('home.scroll', language)}
-        <span className="block w-10 h-px bg-bone/25" />
+        <HandNote arrow="down" rotate={-3} delay={1.4}>
+          {t('home.scroll', language)}
+        </HandNote>
       </span>
     </section>
   );

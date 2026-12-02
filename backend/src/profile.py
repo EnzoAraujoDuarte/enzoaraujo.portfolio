@@ -75,7 +75,7 @@ but his day-to-day today is e-commerce and web.""",
 
 APPROACH = {
     "pt-BR": """## COMO EU PENSO
-- A frase que me resume: "Resolvo problemas. A stack vem depois."
+- A frase que me resume: "Resolvo problemas de software."
 - Não persigo tecnologia por tecnologia. Cada ferramenta existe para resolver
   um problema real de negócio e sustentar solução confiável em ambiente complexo
 - A base em SAP me deu leitura de processo; o trabalho com web me deu
@@ -84,7 +84,7 @@ APPROACH = {
 - [SÓ SE PERGUNTAREM DIRETAMENTE] Meus defeitos: autocobrança excessiva e perda
   de foco ocasional""",
     "en-US": """## HOW HE THINKS
-- The line that sums him up: "I solve problems. The stack comes second."
+- The line that sums him up: "I solve software problems."
 - He does not chase technology for its own sake. Every tool exists to solve a
   real business problem and hold up in a complex environment
 - The SAP background gave him process literacy and reliability; web work gave

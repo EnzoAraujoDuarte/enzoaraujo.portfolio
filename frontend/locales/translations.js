@@ -6,7 +6,7 @@ const translations = {
     'nav.contact': 'Contato',
 
     // Home page
-    'home.proof': 'Enzo Araujo Duarte · Desenvolvedor de software na 260 Sample Sale',
+    'home.proof': 'Enzo Araujo Duarte · Desenvolvedor de software',
     'craft.about': 'oi, sou eu!',
     'craft.career': 'minha trajetória, de baixo para cima',
     'craft.studying': 'ainda estudando!',
@@ -29,7 +29,7 @@ const translations = {
     'craft.cta': 'bora conversar?',
     'craft.footer': 'valeu pela visita!',
     'craft.notfound': 'ops!',
-    'home.title': 'Resolvo problemas. A stack vem *depois*.',
+    'home.title': 'Resolvo problemas de *software*.',
     'home.subtitle': 'Desenvolvedor de software focado em *e-commerce* e sistemas web. Uso a tecnologia como ferramenta para resolver problemas reais de negócio — não o contrário.',
     'home.cta.linkedin': 'LinkedIn',
     'home.meta.description': 'Software Developer na 260 Sample Sale. Desenvolvimento Shopify, sistemas internos e aplicações web com PHP, Laravel, React, Next.js, Liquid e GraphQL.',
@@ -55,7 +55,7 @@ const translations = {
     'home.cta.button': 'Falar comigo',
 
     // About page
-    'about.headline': 'Resolvo problemas. A stack vem depois.',
+    'about.headline': 'Resolvo problemas de software.',
     'about.currentRole': 'Software Developer · 260 Sample Sale',
 
 
@@ -109,7 +109,7 @@ const translations = {
     'nav.contact': 'Contact',
 
     // Home page
-    'home.proof': 'Enzo Araujo Duarte · Software developer at 260 Sample Sale',
+    'home.proof': 'Enzo Araujo Duarte · Software developer',
     'craft.about': "hi, it's me!",
     'craft.career': 'my path, from the bottom up',
     'craft.studying': 'still studying!',
@@ -132,7 +132,7 @@ const translations = {
     'craft.cta': "let's talk?",
     'craft.footer': 'thanks for stopping by!',
     'craft.notfound': 'oops!',
-    'home.title': 'I solve problems. The stack comes *second*.',
+    'home.title': 'I solve *software* problems.',
     'home.subtitle': 'Software developer focused on *e-commerce* and web systems. I use technology as a tool to solve real business problems — not the other way around.',
     'home.cta.linkedin': 'LinkedIn',
     'home.meta.description': 'Software Developer at 260 Sample Sale. Shopify development, internal systems and web applications with PHP, Laravel, React, Next.js, Liquid and GraphQL.',
@@ -158,7 +158,7 @@ const translations = {
     'home.cta.button': 'Get in touch',
 
     // About page
-    'about.headline': 'I solve problems. The stack comes second.',
+    'about.headline': 'I solve software problems.',
     'about.currentRole': 'Software Developer · 260 Sample Sale',
 
 
