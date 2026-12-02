@@ -13,7 +13,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
 import { getCareer, getEducation } from '../components/about/data';
-import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
+import { FiCheck } from 'react-icons/fi';
 
 function AboutHero({ language, isEnglish }) {
   return (
@@ -32,12 +32,9 @@ function AboutHero({ language, isEnglish }) {
         </p>
 
         <div data-reveal className="mt-8">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
-          >
+          <Link href="/contact" className="cta-hand group">
             {t('home.cta.button', language)}
-            <FiArrowUpRight className="w-4 h-4" />
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
         </div>
       </div>
@@ -134,12 +131,9 @@ function ClosingCallToAction({ language }) {
         </h2>
 
         <div className="flex flex-shrink-0 items-center gap-5">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
-          >
+          <Link href="/contact" className="cta-hand group">
             {t('home.cta.button', language)}
-            <FiArrowUpRight className="w-4 h-4" />
+            <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
           </Link>
           <span aria-hidden="true" className="hand -rotate-3 text-ember">
             {t('craft.cta', language)}

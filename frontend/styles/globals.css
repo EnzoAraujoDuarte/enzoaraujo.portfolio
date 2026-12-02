@@ -290,6 +290,51 @@
       0 4px 10px -6px rgba(var(--ember), 0.6);
   }
 
+  /*
+   * The main button, in the site's hand: a flat ember tag cut by hand instead of a pill, set a little
+   * crooked, with the label in the marker font. Hover straightens it and wobbles the edge; it never
+   * follows the cursor.
+   */
+  .cta-hand {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.6rem 0.6rem;
+    font-family: var(--font-hand), cursive;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: 0.015em;
+    color: rgb(var(--ink));
+    transform: rotate(-1.5deg);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cta-hand::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(var(--ember));
+    clip-path: polygon(1% 7%, 14% 0, 40% 4%, 68% 0, 99% 5%, 100% 42%, 98% 95%, 72% 100%, 42% 96%, 9% 100%, 0 91%, 2% 48%);
+    transition: clip-path 0.3s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s;
+  }
+
+  .cta-hand:hover {
+    transform: rotate(0.5deg);
+  }
+
+  .cta-hand:hover::before {
+    filter: brightness(1.1);
+    clip-path: polygon(0 3%, 12% 5%, 38% 0, 70% 4%, 100% 0, 98% 44%, 100% 92%, 70% 97%, 40% 100%, 10% 95%, 2% 100%, 1% 50%);
+  }
+
+  .cta-hand:active {
+    transform: rotate(0.5deg) translateY(1px);
+  }
+
   .cta-ghost {
     background: linear-gradient(180deg, rgba(var(--bone), 0.08), rgba(var(--bone), 0.02));
     box-shadow:
@@ -313,8 +358,14 @@
   @media (prefers-reduced-motion: reduce) {
     .surface-interactive:hover,
     .cta:hover,
+    .cta-hand,
+    .cta-hand:hover,
+    .cta-hand:active,
     .cta-ghost:hover {
       transform: none;
+    }
+    .cta-hand::before {
+      transition: none;
     }
   }
 }
