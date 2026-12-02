@@ -1,6 +1,6 @@
 ---
 name: enzoaraujo.portfolio
-description: Dark ink-and-ember portfolio with one italic serif accent word per headline and a comic mascot.
+description: Dark ink-and-ember portfolio with one italic serif accent word per headline and handwritten margin notes.
 colors:
   ink: "#0B0B0C"
   graphite: "#16161A"
@@ -50,9 +50,9 @@ This file records what the code does today (2026-12-01), before the redesign in 
 
 ## Overview
 
-**Creative North Star (proposed): "The Workbench"** — a dark shop where serious craft happens and a small comic character keeps fixing things in the corner. The page is quiet and exact; the mascot is the only loud thing.
+**Creative North Star (proposed): "The Workbench"** — a dark shop where serious craft happens and someone has scribbled notes in the margins. The page is quiet and exact; the handwriting is the only loud thing.
 
-The surface is near-black with warm off-white text and a single orange-red ember accent. Headlines are a display grotesk with one word set in italic serif. A film grain overlay, a custom cursor, a route curtain and magnetic buttons are layered on top. The site has two motion voices, kept apart in `lib/motion.js`: `EASE` and `DURATION` for the interface (precise, decelerating, nothing overshoots; 100 to 300 ms for feedback, 400 ms for each half of the route wipe), and `PLAY` for characters only (the mascot may overshoot, wobble and snap). A non-character never bounces.
+The surface is near-black with warm off-white text and a single orange-red ember accent. Headlines are a display grotesk with one word set in italic serif. A film grain overlay, a custom cursor, a route curtain and magnetic buttons are layered on top. The site has one motion voice, in `lib/motion.js`: `EASE` and `DURATION` for the interface (precise, decelerating, nothing overshoots; 100 to 300 ms for feedback, 400 ms for each half of the route wipe).
 
 **Key Characteristics:**
 - One accent colour, used sparingly.
@@ -100,13 +100,13 @@ Warm neutrals on near-black, with one hot accent.
 **Hand-made layer.** The site is polished, so a few things are deliberately drawn by hand: a wobbly ember marker line under one word and short notes in a handwriting face (Caveat, `font-hand`) with a hand-drawn arrow, like margin notes from whoever built it. Components are `MarkerUnderline` and `HandNote` in `components/ui/HandNote.js`. The lines draw themselves on once, and are static with reduced motion.
 
 ### Named Rules
-**The Margin Note Rule.** The hand-made layer is the site's most loved signature (Enzo, 2026-12-01), so it appears on every page, at the moments where a person would scribble: a greeting by the portrait, a pointer to the mascot, a nudge beside the call to action, a thank-you at the end of an article. A few per page at most, one per screen, never on body text or inside forms, never a fact the page does not state elsewhere. Notes are short, a little funny, and in the language of the page. Strokes draw when they scroll into view.
+**The Margin Note Rule.** The hand-made layer is the site's most loved signature (Enzo, 2026-12-01), so it appears on every page, at the moments where a person would scribble: a greeting by the portrait, a nudge beside the call to action, a thank-you at the end of an article. A few per page at most, one per screen, never on body text or inside forms, never a fact the page does not state elsewhere. Notes are short, a little funny, and in the language of the page. Strokes draw when they scroll into view.
 
 **The One Serif Word Rule.** At most one accent word per headline, always through `withAccent`.
 
 ## Layout
 
-Single container, `max-w-7xl`, with side padding 16px, 24px from 640px and 32px from 1024px. Breakpoints are `largemobile` 640, `tablet` 768, `laptop` 1024, `desktop` 1280, `wide` 1536, `ultrawide` 1920 and `4k` 2560. Sections share a heading pattern: mono index and label with a hairline, then the headline, then a lead paragraph. There is a mobile tab bar. The mascot sits bottom-left on phones and bottom-right from 768px up, over the hero background.
+Single container, `max-w-7xl`, with side padding 16px, 24px from 640px and 32px from 1024px. Breakpoints are `largemobile` 640, `tablet` 768, `laptop` 1024, `desktop` 1280, `wide` 1536, `ultrawide` 1920 and `4k` 2560. Sections share a heading pattern: mono index and label with a hairline, then the headline, then a lead paragraph. There is a mobile tab bar.
 
 Vertical rhythm has three roles in `globals.css`: `page-top` (clears the fixed header on inner pages), `section` (separates stacked sections) and `section-tail` (closes a page before the footer). The hero, the pinned Practice sequence, the scroll statement and the footer set their own padding on purpose, because they are immersive or pinned.
 
@@ -116,13 +116,12 @@ Mostly flat: depth comes from tonal layers (ink, graphite, graphite lifted) and 
 
 ## Shapes
 
-Buttons are pills (`rounded-full`), cards, panels, images and code blocks are 16px (`rounded-2xl`; the closing call to action is `rounded-3xl`), inline code is 6px. The chat and the mascot bubble still use `rounded-lg` and `rounded-xl`; they are rebuilt in later steps. Hairline borders and 1px progress lines.
+Buttons are pills (`rounded-full`), cards, panels, images and code blocks are 16px (`rounded-2xl`; the closing call to action is `rounded-3xl`), inline code is 6px. The chat still uses `rounded-lg` and `rounded-xl`; it is rebuilt in a later step. Hairline borders and 1px progress lines.
 
 ## Components
 
 - **Button primary:** ember pill, ink text, 300 ms transition, scales to 1.02 on hover and 0.98 on press, wrapped in `MagneticButton` on the hero and closing call to action.
 - **Section heading:** mono index, hairline, display headline, optional lead.
-- **Mascot (`Fixer`):** layered 896x1200 poses, a level caption and a 1px ember progress line; talks in short lines, reacts to pokes and to the background breaking.
 - **Chat (`EnzoIAChat`):** floating assistant on the home page.
 - **Article prose (`prose-article`):** bone-on-ink reading style with ember links.
 
@@ -140,7 +139,6 @@ Wherever something is rounded it must read as a made object, not a default box (
 ### Do
 - Keep every visible string in both languages.
 - Honour `prefers-reduced-motion` with a parallel design, not just an off switch.
-- Give each mascot form its own motion and gestures.
 
 ### Don't
 - Don't add a second accent colour.

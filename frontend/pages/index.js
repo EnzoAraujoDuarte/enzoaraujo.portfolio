@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 
 import Layout from '../components/layout/Layout';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
-import Fixer from '../components/home/Fixer';
 import PracticeSection from '../components/home/PracticeSection';
 import { HandNote } from '../components/ui/HandNote';
 import MagneticButton from '../components/ui/MagneticButton';
@@ -165,8 +164,6 @@ function Hero({ language }) {
           </a>
         </div>
       </div>
-
-      <Fixer />
 
       <span
         data-hero-scroll

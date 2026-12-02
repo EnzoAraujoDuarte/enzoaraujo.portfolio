@@ -1,6 +1,6 @@
 /**
  * Draws the 1200x630 picture that shows when a page or an article is shared: the title in the site's own
- * typefaces, the accent word in italic serif, and the mascot. Writes public/share/<page>.<locale>.png.
+ * typefaces and the accent word in italic serif. Writes public/share/<page>.<locale>.png.
  *
  *   npm run share-images
  *
@@ -32,9 +32,6 @@ const fonts = [
   { name: 'Serif', data: font('InstrumentSerif-Italic.woff'), weight: 400, style: 'italic' },
 ];
 
-const mascot = (key) =>
-  `data:image/png;base64,${fs.readFileSync(path.join(ROOT, 'assets', 'share', `${key}.png`)).toString('base64')}`;
-
 const h = (type, style, ...children) => ({ type, props: { style, children: children.flat() } });
 
 /** The words of a title, with the marked one (`*word*`) or else the last one in italic serif. */
@@ -45,7 +42,7 @@ function words(title) {
   return plain.map((word) => ({ word, accent: word.replace(/[.?!]+$/, '') === accent }));
 }
 
-function card({ title, sub, pose }) {
+function card({ title, sub }) {
   const size = title.length > 90 ? 46 : title.length > 60 ? 58 : 84;
   const subtitle = sub.length > 120 ? `${sub.slice(0, 120).replace(/\s+\S*$/, '')}…` : sub;
   return h(
@@ -61,7 +58,7 @@ function card({ title, sub, pose }) {
     },
     h(
       'div',
-      { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '72px', width: '720px', height: '100%' },
+      { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '72px', width: '100%', height: '100%' },
       h('div', { display: 'flex', fontFamily: 'Satoshi', fontSize: 28, color: '#8B8880' }, 'enzoaraujo.site'),
       h(
         'div',
@@ -76,9 +73,8 @@ function card({ title, sub, pose }) {
           )
         )
       ),
-      h('div', { display: 'flex', fontFamily: 'Satoshi', fontSize: 28, lineHeight: 1.35, color: 'rgba(237,234,227,0.7)', maxWidth: 600 }, subtitle)
-    ),
-    { type: 'img', props: { src: mascot(pose), style: { position: 'absolute', right: 56, bottom: 0, height: 520 } } }
+      h('div', { display: 'flex', fontFamily: 'Satoshi', fontSize: 28, lineHeight: 1.35, color: 'rgba(237,234,227,0.7)', maxWidth: 900 }, subtitle)
+    )
   );
 }
 
@@ -91,10 +87,10 @@ fs.mkdirSync(OUT, { recursive: true });
 
 for (const locale of LOCALES) {
   const proof = t('home.proof', locale);
-  await draw('home', locale, { title: t('home.title', locale), sub: proof, pose: 'home' });
-  await draw('about', locale, { title: t('about.headline', locale), sub: proof, pose: 'about' });
-  await draw('blog', locale, { title: t('blog.title', locale), sub: proof, pose: 'blog' });
-  await draw('contact', locale, { title: t('home.cta.title', locale), sub: t('home.cta.text', locale), pose: 'contact' });
+  await draw('home', locale, { title: t('home.title', locale), sub: proof });
+  await draw('about', locale, { title: t('about.headline', locale), sub: proof });
+  await draw('blog', locale, { title: t('blog.title', locale), sub: proof });
+  await draw('contact', locale, { title: t('home.cta.title', locale), sub: t('home.cta.text', locale) });
 }
 
 // One card per article and language it exists in.
@@ -102,7 +98,7 @@ const articlesDir = path.join(ROOT, 'content', 'articles');
 for (const file of fs.readdirSync(articlesDir).filter((name) => name.endsWith('.md'))) {
   const [, slug, locale] = file.match(/^(.+)\.([a-zA-Z-]+)\.md$/);
   const { data } = matter(fs.readFileSync(path.join(articlesDir, file), 'utf8'));
-  await draw(`article-${slug}`, locale, { title: data.title, sub: data.description ?? '', pose: 'article' });
+  await draw(`article-${slug}`, locale, { title: data.title, sub: data.description ?? '' });
 }
 
 console.log(`Wrote ${fs.readdirSync(OUT).length} pictures to public/share`);

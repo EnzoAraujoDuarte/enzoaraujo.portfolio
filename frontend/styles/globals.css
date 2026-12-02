@@ -111,25 +111,6 @@
   }
 }
 
-@keyframes fixer-rise {
-  0% { transform: translateY(0) scale(0.6); opacity: 0; }
-  15% { opacity: 0.9; }
-  100% { transform: translateY(-190px) scale(1.2); opacity: 0; }
-}
-
-@keyframes fixer-blink {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
-}
-
-.fixer-rise {
-  animation: fixer-rise 5.5s ease-out infinite;
-}
-
-.fixer-blink {
-  animation: fixer-blink 1.8s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

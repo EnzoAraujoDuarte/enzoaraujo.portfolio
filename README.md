@@ -8,7 +8,6 @@ Source of [enzoaraujo.site](https://enzoaraujo.site): a bilingual (pt-BR and en-
 | --- | --- | --- |
 | [`frontend/`](frontend/) | Next.js 14 site (pages router), Tailwind CSS, GSAP and Lenis for motion, three.js for the background effects | Vercel |
 | [`backend/`](backend/) | FastAPI service that runs the EnzoIA agent (LangGraph and Groq) | Fly.io |
-| [`tools/fixer-assets/`](tools/fixer-assets/) | Python script that turns a generated picture of the mascot into a pose image for the hero | local only |
 | `refs/` | Reference images used to generate artwork. Git ignores it and it is not shipped | local only |
 
 ## How the pieces talk
@@ -60,4 +59,4 @@ Put local values in `frontend/.env.local` and `backend/.env`. Git ignores both.
 
 ## Share pictures
 
-Each page and article has its own 1200x630 picture for when a link is shared, in both languages: `frontend/public/share/<page>.<locale>.png`. They are drawn by a script from the site's own titles, fonts and mascot, and committed, so a deploy draws nothing. After changing a title or adding an article, run `cd frontend && npm run share-images` and commit the result.
+Each page and article has its own 1200x630 picture for when a link is shared, in both languages: `frontend/public/share/<page>.<locale>.png`. They are drawn by a script from the site's own titles and fonts, and committed, so a deploy draws nothing. After changing a title or adding an article, run `cd frontend && npm run share-images` and commit the result.
