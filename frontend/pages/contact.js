@@ -85,11 +85,11 @@ export default function Contact() {
             </HandNote>
             <h1
               data-reveal
-              className="font-display text-3xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance"
+              className="font-display text-3xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance laptop:text-center"
             >
               {t('contact.title', language)}
             </h1>
-            <p data-reveal className="mt-3 tablet:mt-6 max-w-2xl text-sm tablet:text-lg text-bone/55 text-pretty">
+            <p data-reveal className="mt-3 tablet:mt-6 max-w-2xl laptop:mx-auto laptop:text-center text-sm tablet:text-lg text-bone/55 text-pretty">
               {t('contact.subtitle', language)}
             </p>
           </div>

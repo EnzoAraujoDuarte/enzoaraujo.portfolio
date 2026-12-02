@@ -112,9 +112,9 @@ function Hero({ language }) {
           solid ink and lets the field breathe on the right — which is also
           what makes the composition asymmetric rather than centred. */}
       <div className="absolute inset-0 z-[1] bg-gradient-to-b from-ink/70 via-transparent to-ink pointer-events-none" />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-ink via-ink/70 to-ink/35 tablet:to-transparent pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-ink via-ink/70 to-ink/35 tablet:to-transparent laptop:from-ink/55 laptop:via-ink/35 laptop:to-ink/55 pointer-events-none" />
 
-      <div data-hero-content className="relative z-20 container pt-24 pb-64 tablet:py-40">
+      <div data-hero-content className="relative z-20 container pt-24 pb-64 tablet:py-40 laptop:text-center">
         <p className="overflow-hidden mb-4 tablet:mb-8">
           <span data-hero-eyebrow className="meta block text-ember">
             {/* Name over role on a phone, so the line never breaks in the middle of the role. */}
@@ -134,14 +134,14 @@ function Hero({ language }) {
 
         <p
           data-hero-copy
-          className="mt-5 [@media(max-height:700px)]:mt-4 tablet:mt-10 max-w-xl laptop:max-w-2xl text-base [@media(max-height:700px)]:text-sm tablet:[@media(max-height:700px)]:text-lg tablet:text-lg laptop:text-xl text-bone/70 leading-relaxed text-pretty"
+          className="mt-5 [@media(max-height:700px)]:mt-4 tablet:mt-10 max-w-xl laptop:max-w-2xl laptop:mx-auto text-base [@media(max-height:700px)]:text-sm tablet:[@media(max-height:700px)]:text-lg tablet:text-lg laptop:text-xl text-bone/70 leading-relaxed text-pretty"
         >
           {withAccent(t('home.subtitle', language), { underline: true })}
         </p>
 
         <div
           data-hero-copy
-          className="mt-6 [@media(max-height:700px)]:mt-5 tablet:mt-12 flex flex-row items-center gap-3 tablet:gap-4"
+          className="mt-6 [@media(max-height:700px)]:mt-5 tablet:mt-12 flex flex-row items-center laptop:justify-center gap-3 tablet:gap-4"
         >
           <Link href="/contact" className="cta-hand group">
             {t('home.cta.button', language)}
