@@ -25,12 +25,6 @@ function AboutHero({ language, isEnglish }) {
           {t('about.headline', language)}
         </h1>
 
-        <p data-reveal className="mt-8 text-sm text-bone/80">
-          <span className="font-medium text-bone">{t('about.currentRole', language)}</span>
-          <span aria-hidden="true" className="mx-2.5 text-ember">/</span>
-          <span className="text-ash">{isEnglish ? 'New York, remote' : 'Nova York, remoto'}</span>
-        </p>
-
         <div data-reveal className="mt-8">
           <Link href="/contact" className="cta-hand group">
             {t('home.cta.button', language)}
@@ -66,7 +60,7 @@ function AboutHero({ language, isEnglish }) {
         <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-ember/70 pt-3">
           <figcaption className="meta">Enzo Araujo Duarte</figcaption>
           <span className="font-mono text-xs text-ash">
-            {isEnglish ? 'New York · Remote' : 'Nova York · Remoto'}
+            {isEnglish ? 'Living in Brazil' : 'Moro no Brasil'}
           </span>
         </div>
       </figure>
