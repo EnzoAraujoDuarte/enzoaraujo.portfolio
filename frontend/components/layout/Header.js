@@ -41,7 +41,7 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled
-          ? 'bg-ink/50 backdrop-blur-md border-b border-bone/[0.06]'
+          ? 'bg-ink/95 tablet:bg-ink/50 tablet:backdrop-blur-md border-b border-bone/[0.06]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
