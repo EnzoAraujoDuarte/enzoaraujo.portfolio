@@ -95,7 +95,7 @@ export default function ContactForm() {
   };
 
   const inputClasses = (fieldName) => `
-    field w-full pl-12 pr-4 py-3.5
+    field w-full pl-12 pr-4 py-2.5 tablet:py-3.5
     text-bone placeholder:text-ash
     focus:outline-none
     ${errors[fieldName]
@@ -149,10 +149,10 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-3 tablet:space-y-5">
       {/* Name Field */}
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="name" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.name', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -186,7 +186,7 @@ export default function ContactForm() {
 
       {/* Email Field */}
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="email" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.email', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -220,7 +220,7 @@ export default function ContactForm() {
 
       {/* Subject Field */}
       <div>
-        <label htmlFor="subject" className="block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="subject" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.subject', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -254,11 +254,11 @@ export default function ContactForm() {
 
       {/* FiMessageSquare Field */}
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="message" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.message', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
-          <FiMessageSquare className={`absolute left-4 top-4 transition-colors duration-300 ${
+          <FiMessageSquare className={`absolute left-4 top-3 tablet:top-4 transition-colors duration-300 ${
             errors.message
               ? 'text-ember'
               : focusedField === 'message'
@@ -272,9 +272,9 @@ export default function ContactForm() {
             onChange={handleChange}
             onFocus={() => setFocusedField('message')}
             onBlur={() => setFocusedField(null)}
-            rows={5}
+            rows={3}
             className={`
-              field w-full pl-12 pr-4 py-3.5
+              field w-full pl-12 pr-4 py-2.5 tablet:py-3.5 tablet:min-h-[9rem]
               text-bone placeholder:text-ash
               focus:outline-none resize-none
               ${errors.message
@@ -327,23 +327,15 @@ export default function ContactForm() {
       </AnimatePresence>
 
       {/* Submit Button */}
-      <motion.button
+      <button
         type="submit"
         disabled={isSubmitting}
-        whileHover={{ scale: isSubmitting ? 1 : 1.01 }}
-        whileTap={{ scale: isSubmitting ? 1 : 0.99 }}
-        className={`
-          w-full py-4 px-6 rounded-full font-semibold text-ink
-          flex items-center justify-center gap-2.5
-          ${isSubmitting
-            ? 'cta opacity-70 cursor-not-allowed'
-            : 'cta'
-          }
-        `}
+        aria-busy={isSubmitting}
+        className={`cta-hand w-full justify-center ${isSubmitting ? 'cursor-not-allowed opacity-70' : ''}`}
       >
         {isSubmitting ? (
           <>
-            <div className="w-5 h-5 border-2 border-ink/30 border-t-ink rounded-full animate-spin" />
+            <div className="h-5 w-5 animate-spin rounded-full border-2 border-ink/30 border-t-ink" />
             <span>{t('contact.form.sending', language)}</span>
           </>
         ) : (
@@ -352,7 +344,7 @@ export default function ContactForm() {
             <span>{t('contact.form.send', language)}</span>
           </>
         )}
-      </motion.button>
+      </button>
     </form>
   );
 }
