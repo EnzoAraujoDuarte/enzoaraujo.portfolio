@@ -1,16 +1,10 @@
 import { gsap } from './gsap';
 
 /**
- * Two voices, kept apart on purpose.
- *
  * The site is precise, decisive and settling: everything travels from noise
  * toward order, so every curve decelerates into place and nothing overshoots.
  * That is `EASE` and `DURATION`, used by the interface, the reveals, the curtain
  * and the buttons.
- *
- * The mascot is the joke, and it is allowed to be loud: it overshoots, wobbles
- * and snaps. That is `PLAY`, and only characters use it. If something that is
- * not a character needs a bounce, it does not.
  */
 export const EASE = {
   /** Default entrance. */
@@ -29,16 +23,6 @@ export const DURATION = {
   slow: 1.0,
   /** Each half of the route wipe, cover and reveal. Exits are faster than arrivals. */
   curtain: 0.4,
-};
-
-/** The character voice. Only the mascot and its scenes use these. */
-export const PLAY = {
-  /** Lands, overshoots, settles. */
-  settle: 'elastic.out(1, 0.5)',
-  /** A pop that overshoots once. */
-  pop: 'back.out(2)',
-  /** Frame-by-frame jitter for the electrician. */
-  stepped: 'steps(5)',
 };
 
 /** Choreography: how long a sibling waits before it follows the one before it. */

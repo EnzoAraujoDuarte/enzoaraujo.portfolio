@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -237,16 +236,11 @@ export default function EnzoIAChat() {
           >
             <div className="flex items-center justify-between border-b border-bone/[0.08] p-4">
               <div className="flex items-center gap-3">
-                <span className="surface surface-bubble relative block h-11 w-11 overflow-hidden [--surface-radius:0.9rem]">
-                  <Image
-                    src="/fixer/l1-thumbs.webp"
-                    alt=""
-                    width={896}
-                    height={1200}
-                    unoptimized
-                    className="absolute left-1/2 top-[-72%] h-auto w-[300%] max-w-none -translate-x-1/2"
-                    style={{ transformOrigin: '50% 0%' }}
-                  />
+                <span
+                  aria-hidden="true"
+                  className="surface surface-bubble flex h-11 w-11 items-center justify-center font-display text-lg font-semibold text-ember [--surface-radius:0.9rem]"
+                >
+                  E
                 </span>
                 <div>
                   <h3 className="font-display text-lg font-semibold leading-tight text-bone">{t('chat.title', language)}</h3>

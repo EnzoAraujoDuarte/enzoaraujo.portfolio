@@ -1,11 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../../hooks/useLanguage';
 import { t } from '../../locales/translations';
-import { FIXER_STORAGE_KEY, levelForXp } from '../../lib/fixer';
 import { HandNote } from '../ui/HandNote';
 import { FiAlertCircle, FiCheck, FiFileText, FiMail, FiMessageSquare, FiSend, FiUser } from 'react-icons/fi';
 
@@ -24,16 +22,6 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
   const [focusedField, setFocusedField] = useState(null);
-
-  // The mascot at the form he has grown into, so the confirmation is his.
-  const savedLevel = () => {
-    try {
-      const xp = parseInt(window.localStorage.getItem(FIXER_STORAGE_KEY), 10);
-      return levelForXp(Number.isFinite(xp) ? xp : 0);
-    } catch {
-      return 1;
-    }
-  };
 
   const validate = () => {
     const newErrors = {};
@@ -131,19 +119,11 @@ export default function ContactForm() {
   if (submitStatus === 'success') {
     return (
       <div role="status" className="flex flex-col items-center py-6 text-center">
-        <div className="relative aspect-[3/4] w-40">
-          <HandNote arrow="right" rotate={-6} delay={0.6} className="absolute right-[calc(100%+2.5rem)] top-8">
+        <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-ember/60 text-ember">
+          <HandNote arrow="right" rotate={-6} delay={0.6} className="absolute right-[calc(100%+2.5rem)] top-3">
             {t('craft.received', language)}
           </HandNote>
-          <Image
-            src={`/fixer/l${savedLevel()}-rise.webp`}
-            alt=""
-            width={896}
-            height={1200}
-            unoptimized
-            draggable={false}
-            className="h-full w-full select-none"
-          />
+          <FiCheck className="h-7 w-7" aria-hidden="true" />
         </div>
         <h3 className="mt-4 font-display text-2xl font-semibold text-bone">{t('contact.form.sentTitle', language)}</h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-bone/70">{t('contact.form.success', language)}</p>

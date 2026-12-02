@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 import { useLanguage } from '../../hooks/useLanguage';
-import { FIXER_STORAGE_KEY, levelForXp } from '../../lib/fixer';
 import { getNavItems } from '../../lib/navigation';
 import { t } from '../../locales/translations';
 import { HandNote } from '../ui/HandNote';
@@ -15,56 +12,6 @@ const SOCIAL_LINKS = [
   { label: 'Email', href: 'mailto:araujoduarteenzo@gmail.com', Icon: FiMail },
 ];
 
-/** The mascot looks over the top edge of the footer, as if he had been waiting down there. */
-function FooterMascot() {
-  const ref = useRef(null);
-  const [level, setLevel] = useState(1);
-  const [up, setUp] = useState(false);
-
-  useEffect(() => {
-    try {
-      const xp = parseInt(window.localStorage.getItem(FIXER_STORAGE_KEY), 10);
-      setLevel(levelForXp(Number.isFinite(xp) ? xp : 0));
-    } catch {
-      // Storage can be blocked: he is the apprentice then.
-    }
-  }, []);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') {
-      setUp(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setUp(true);
-        observer.disconnect();
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute bottom-full right-6 h-24 w-28 overflow-hidden tablet:right-12 tablet:h-28 tablet:w-32 laptop:right-24">
-      <Image
-        src={`/fixer/l${level}-rise.webp`}
-        alt=""
-        width={896}
-        height={1200}
-        unoptimized
-        draggable={false}
-        className={`absolute left-0 top-0 h-auto w-full select-none transition-transform duration-[900ms] ease-out-expo motion-reduce:transition-none ${
-          up ? 'translate-y-0' : 'translate-y-full'
-        }`}
-      />
-    </div>
-  );
-}
-
 export default function Footer() {
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
@@ -73,7 +20,6 @@ export default function Footer() {
 
   return (
     <footer className="relative border-t border-bone/[0.07] bg-ink">
-      <FooterMascot />
       <div className="container pt-20 tablet:pt-28 pb-10">
         <div data-reveal
           className="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_auto] gap-12 laptop:gap-20">
