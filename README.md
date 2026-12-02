@@ -1,6 +1,6 @@
 # enzoaraujo.portfolio
 
-Source of [enzoaraujo.site](https://enzoaraujo.site): a bilingual (pt-BR and en-US) portfolio with a blog and EnzoIA, a chat that answers questions about my career in the first person.
+Source of [enzoaraujo.site](https://enzoaraujo.site): a bilingual (pt-BR and en-US) portfolio with EnzoIA, a chat that answers questions about my career in the first person.
 
 ## Layout
 
@@ -59,4 +59,4 @@ Put local values in `frontend/.env.local` and `backend/.env`. Git ignores both.
 
 ## Share pictures
 
-Each page and article has its own 1200x630 picture for when a link is shared, in both languages: `frontend/public/share/<page>.<locale>.png`. They are drawn by a script from the site's own titles and fonts, and committed, so a deploy draws nothing. After changing a title or adding an article, run `cd frontend && npm run share-images` and commit the result.
+Each page has its own 1200x630 picture for when a link is shared, in both languages: `frontend/public/share/<page>.<locale>.png`. They are drawn by a script from the site's own titles and fonts, and committed, so a deploy draws nothing. After changing a title run `cd frontend && npm run share-images` and commit the result.

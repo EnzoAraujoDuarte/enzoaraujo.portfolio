@@ -1,10 +1,10 @@
 /**
- * Draws the 1200x630 picture that shows when a page or an article is shared: the title in the site's own
+ * Draws the 1200x630 picture that shows when a page is shared: the title in the site's own
  * typefaces and the accent word in italic serif. Writes public/share/<page>.<locale>.png.
  *
  *   npm run share-images
  *
- * Run it again after changing a title or adding an article. The pictures are committed, so a deploy does not
+ * Run it again after changing a title. The pictures are committed, so a deploy does not
  * need to draw anything.
  */
 import fs from 'node:fs';
@@ -12,7 +12,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import matter from 'gray-matter';
 import { ImageResponse } from 'next/dist/compiled/@vercel/og/index.node.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -89,16 +88,7 @@ for (const locale of LOCALES) {
   const proof = t('home.proof', locale);
   await draw('home', locale, { title: t('home.title', locale), sub: proof });
   await draw('about', locale, { title: t('about.headline', locale), sub: proof });
-  await draw('blog', locale, { title: t('blog.title', locale), sub: proof });
   await draw('contact', locale, { title: t('home.cta.title', locale), sub: t('home.cta.text', locale) });
-}
-
-// One card per article and language it exists in.
-const articlesDir = path.join(ROOT, 'content', 'articles');
-for (const file of fs.readdirSync(articlesDir).filter((name) => name.endsWith('.md'))) {
-  const [, slug, locale] = file.match(/^(.+)\.([a-zA-Z-]+)\.md$/);
-  const { data } = matter(fs.readFileSync(path.join(articlesDir, file), 'utf8'));
-  await draw(`article-${slug}`, locale, { title: data.title, sub: data.description ?? '' });
 }
 
 console.log(`Wrote ${fs.readdirSync(OUT).length} pictures to public/share`);

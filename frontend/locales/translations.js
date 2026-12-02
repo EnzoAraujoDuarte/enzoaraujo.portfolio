@@ -3,16 +3,12 @@ const translations = {
     // Header navigation
     'nav.home': 'Início',
     'nav.about': 'Sobre',
-    'nav.blog': 'Blog',
     'nav.contact': 'Contato',
 
     // Home page
     'home.proof': 'Enzo Araujo Duarte · Desenvolvedor de software na 260 Sample Sale',
     'craft.about': 'oi, sou eu!',
     'craft.contact': 'pode escrever, sem cerimônia',
-    'blog.copy': 'Copiar',
-    'blog.copied': 'Copiado',
-    'blog.contents': 'Neste artigo',
     'chat.launcher': 'pergunte à minha IA',
     'chat.title': 'EnzoIA',
     'chat.subtitle': 'A minha versão em IA. Responde em primeira pessoa.',
@@ -27,11 +23,9 @@ const translations = {
     'chat.startFailed': 'Não consegui iniciar a conversa. Tenta de novo?',
     'chat.noAnswer': 'Desculpe, não consegui gerar uma resposta.',
     'chat.handoff': 'Prefere falar com o Enzo de verdade? Falar comigo',
-    'craft.latest': 'novo!',
     'craft.cta': 'bora conversar?',
     'craft.footer': 'valeu pela visita!',
     'craft.notfound': 'ops!',
-    'craft.thanks': 'valeu por ler!',
     'craft.projects': 'minha bancada',
     'craft.skills': 'o que uso no dia a dia',
     'home.title': 'Resolvo problemas. A stack vem *depois*.',
@@ -54,8 +48,6 @@ const translations = {
     'home.statement.eyebrow': 'O que me guia',
     'home.statement': 'Entender o *problema* a fundo, escolher a ferramenta certa e entregar algo prático, escalável e alinhado ao negócio.',
 
-    'home.writing.eyebrow': 'Escrita recente',
-    'home.writing.all': 'Ver tudo que escrevi',
 
     'home.cta.title': 'Tem um problema interessante?',
     'home.cta.text': 'Estou disponível para freelance e consultoria técnica. Me conta o que você precisa resolver.',
@@ -105,12 +97,6 @@ const translations = {
     'contact.form.messageRequired': 'Mensagem é obrigatória',
 
     // Blog
-    'blog.title': 'Escrita',
-    'blog.lead': 'Notas sobre as decisões técnicas que tomo, o que quebrou no caminho e o que eu faria diferente.',
-    'blog.meta.description': 'Artigos de Enzo Araujo Duarte sobre desenvolvimento web, e-commerce, performance e as decisões por trás do código.',
-    'blog.empty': 'Ainda não publiquei nada por aqui. Em breve.',
-    'blog.readingTime': 'min de leitura',
-    'blog.backToList': 'Voltar para a escrita',
 
     // Footer
     'footer.title': 'Conta o problema. Eu cuido do código.',
@@ -121,23 +107,18 @@ const translations = {
     '404.title': 'Página não encontrada | Enzo Araujo Duarte',
     '404.heading': 'Esse link *quebrou*.',
     '404.description': 'Erro 404: a página não existe ou mudou de endereço.',
-    '404.home': 'Voltar ao início',
-    '404.blog': 'Ou leia o blog'
+    '404.home': 'Voltar ao início'
   },
   'en-US': {
     // Header navigation
     'nav.home': 'Home',
     'nav.about': 'About',
-    'nav.blog': 'Blog',
     'nav.contact': 'Contact',
 
     // Home page
     'home.proof': 'Enzo Araujo Duarte · Software developer at 260 Sample Sale',
     'craft.about': "hi, it's me!",
     'craft.contact': 'write me, no fuss',
-    'blog.copy': 'Copy',
-    'blog.copied': 'Copied',
-    'blog.contents': 'In this article',
     'chat.launcher': 'ask my AI',
     'chat.title': 'EnzoIA',
     'chat.subtitle': 'My AI version. It answers in the first person.',
@@ -152,11 +133,9 @@ const translations = {
     'chat.startFailed': 'I could not start the conversation. Try again?',
     'chat.noAnswer': 'Sorry, I could not generate an answer.',
     'chat.handoff': 'Prefer to talk to the real Enzo? Get in touch',
-    'craft.latest': 'new!',
     'craft.cta': "let's talk?",
     'craft.footer': 'thanks for stopping by!',
     'craft.notfound': 'oops!',
-    'craft.thanks': 'thanks for reading!',
     'craft.projects': 'my workbench',
     'craft.skills': 'what I use every day',
     'home.title': 'I solve problems. The stack comes *second*.',
@@ -179,8 +158,6 @@ const translations = {
     'home.statement.eyebrow': 'What drives me',
     'home.statement': 'Understand the *problem* deeply, choose the right tool and deliver something practical, scalable and aligned with the business.',
 
-    'home.writing.eyebrow': 'Latest writing',
-    'home.writing.all': 'See everything I have written',
 
     'home.cta.title': 'Got an interesting problem?',
     'home.cta.text': 'I am available for freelance and technical consulting. Tell me what you need to solve.',
@@ -230,12 +207,6 @@ const translations = {
     'contact.form.messageRequired': 'Message is required',
 
     // Blog
-    'blog.title': 'Writing',
-    'blog.lead': 'Notes on the technical decisions I make, what broke along the way and what I would do differently.',
-    'blog.meta.description': 'Articles by Enzo Araujo Duarte on web development, e-commerce, performance and the decisions behind the code.',
-    'blog.empty': 'Nothing published here yet. Soon.',
-    'blog.readingTime': 'min read',
-    'blog.backToList': 'Back to writing',
 
     // Footer
     'footer.title': 'Tell me the problem. I will handle the code.',
@@ -246,8 +217,7 @@ const translations = {
     '404.title': 'Page not found | Enzo Araujo Duarte',
     '404.heading': 'This link is *broken*.',
     '404.description': 'Error 404: the page does not exist or moved.',
-    '404.home': 'Back to home',
-    '404.blog': 'Or read the blog'
+    '404.home': 'Back to home'
   }
 };
 

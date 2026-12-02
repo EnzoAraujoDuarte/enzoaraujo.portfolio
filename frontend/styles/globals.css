@@ -65,13 +65,10 @@
     textarea,
     select,
     [contenteditable],
-    .prose-article,
     [role='dialog'] {
       cursor: auto;
     }
 
-    .prose-article a,
-    .prose-article button,
     [role='dialog'] a,
     [role='dialog'] button {
       cursor: pointer;
@@ -325,122 +322,5 @@
 
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
-  }
-}
-
-/* Rendered markdown coming from the article pipeline */
-@layer components {
-  .prose-article {
-    @apply text-[1.0625rem] leading-[1.75] tracking-[0.005em] max-w-[38rem] text-bone/85;
-  }
-
-  .prose-article > * + * {
-    @apply mt-6;
-  }
-
-  .prose-article h2 {
-    @apply font-display text-2xl tablet:text-3xl font-semibold text-bone tracking-title mt-14 mb-5 scroll-mt-28;
-  }
-
-  .prose-article h3 {
-    @apply font-display text-xl font-semibold text-bone tracking-title mt-10 mb-4 scroll-mt-28;
-  }
-
-  .prose-article a {
-    @apply text-ember underline underline-offset-4 decoration-ember/40 hover:decoration-ember transition-colors;
-  }
-
-  .prose-article strong {
-    @apply text-bone font-medium;
-  }
-
-  .prose-article ul,
-  .prose-article ol {
-    @apply space-y-2 pl-1;
-  }
-
-  .prose-article li {
-    @apply relative pl-5;
-  }
-
-  .prose-article ul > li::before {
-    @apply absolute left-0 top-[0.7em] w-1 h-1 rounded-full bg-ember/60 content-[''];
-  }
-
-  .prose-article ol {
-    @apply list-decimal list-inside;
-  }
-
-  .prose-article ol > li {
-    @apply pl-0;
-  }
-
-  .prose-article blockquote {
-    @apply border-l-2 border-ember pl-6 my-8 text-lg text-bone/90 italic;
-  }
-
-  .prose-article code {
-    @apply font-mono text-[0.875em] px-1.5 py-0.5 rounded-md bg-dark-lighter text-ember;
-  }
-
-  .prose-article pre {
-    @apply p-5 overflow-x-auto text-sm leading-relaxed;
-  }
-
-  /* A code block is a small surface: a bar with the language and a copy button over the code. */
-  .prose-article .code-block {
-    @apply surface my-8 overflow-hidden [--surface-radius:1rem];
-  }
-
-  .prose-article .code-bar {
-    @apply flex items-center justify-between border-b border-bone/[0.07] px-5 py-2.5 font-mono text-xs uppercase tracking-label text-ash;
-  }
-
-  .prose-article .code-bar button {
-    @apply rounded-full px-3 py-1 text-xs uppercase tracking-label text-bone/70 transition-colors duration-200 hover:text-ember focus-visible:outline focus-visible:outline-2 focus-visible:outline-ember;
-  }
-
-  .prose-article h2,
-  .prose-article h3 {
-    @apply relative;
-  }
-
-  .prose-article .heading-anchor {
-    @apply absolute -left-6 top-0 text-ember no-underline opacity-0 transition-opacity duration-200;
-  }
-
-  .prose-article h2:hover .heading-anchor,
-  .prose-article h3:hover .heading-anchor {
-    @apply opacity-100;
-  }
-
-  .prose-article pre code {
-    @apply p-0 bg-transparent text-bone/80 font-mono;
-  }
-
-  /* Code colours stay inside the palette: ember only for strings, everything else is bone and ash. */
-  .prose-article .tok-c { @apply italic text-ash; }
-  .prose-article .tok-s { @apply text-ember-bright/85; }
-  .prose-article .tok-n { @apply text-bone; }
-  .prose-article .tok-k { @apply font-semibold text-bone; }
-
-  .prose-article table {
-    @apply w-full my-8 text-sm border-collapse;
-  }
-
-  .prose-article th {
-    @apply text-left font-display font-semibold text-bone py-3 px-4 border-b border-bone/10;
-  }
-
-  .prose-article td {
-    @apply py-3 px-4 border-b border-bone/[0.05] text-bone/60;
-  }
-
-  .prose-article hr {
-    @apply my-12 border-bone/10;
-  }
-
-  .prose-article img {
-    @apply rounded-2xl border border-bone/[0.06] my-8;
   }
 }

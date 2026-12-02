@@ -66,7 +66,7 @@ The surface is near-black with warm off-white text and a single orange-red ember
 Warm neutrals on near-black, with one hot accent.
 
 ### Primary
-- **Ember** (#FF4D1C): buttons, links in articles, quote rules, inline code, the progress line. Hover goes brighter, not darker: **Ember Bright** (#FF6A3D) keeps ink text at 6.9:1 (the old darker hover was 3.8:1). Errors use ember itself, since it already means "something here needs you".
+- **Ember** (#FF4D1C): buttons, quote rules, inline code, the progress line. Hover goes brighter, not darker: **Ember Bright** (#FF6A3D) keeps ink text at 6.9:1 (the old darker hover was 3.8:1). Errors use ember itself, since it already means "something here needs you".
 - **Signal Ok** (#7BC8A4): the only other status colour, for "done", "ongoing" and success. 10:1 on ink.
 
 ### Neutral
@@ -93,14 +93,14 @@ Warm neutrals on near-black, with one hot accent.
 ### Hierarchy
 - **Display** (600, `clamp(2.5rem, 7vw, 5.5rem)`, 1.05, tracking -0.03em): hero and 404 headlines.
 - **Headline** (700, 1.875rem to 3rem, 1.05, tracking -0.03em): section headings.
-- **Title** (600, 1.25rem to 1.5rem, tracking -0.02em): article subheadings.
-- **Body** (400, 1.0625rem, 1.75): article text, at 70% bone.
+- **Title** (600, 1.25rem to 1.5rem, tracking -0.02em): card and list headings.
+- **Body** (400, 1.0625rem, 1.75): running text, at 70% bone.
 - **Label** (mono, 10px, 0.22em, uppercase): section index and meta rows.
 
 **Hand-made layer.** The site is polished, so a few things are deliberately drawn by hand: a wobbly ember marker line under one word and short notes in a handwriting face (Caveat, `font-hand`) with a hand-drawn arrow, like margin notes from whoever built it. Components are `MarkerUnderline` and `HandNote` in `components/ui/HandNote.js`. The lines draw themselves on once, and are static with reduced motion.
 
 ### Named Rules
-**The Margin Note Rule.** The hand-made layer is the site's most loved signature (Enzo, 2026-12-01), so it appears on every page, at the moments where a person would scribble: a greeting by the portrait, a nudge beside the call to action, a thank-you at the end of an article. A few per page at most, one per screen, never on body text or inside forms, never a fact the page does not state elsewhere. Notes are short, a little funny, and in the language of the page. Strokes draw when they scroll into view.
+**The Margin Note Rule.** The hand-made layer is the site's most loved signature (Enzo, 2026-12-01), so it appears on every page, at the moments where a person would scribble: a greeting by the portrait, a nudge beside the call to action, a thank-you in the footer. A few per page at most, one per screen, never on body text or inside forms, never a fact the page does not state elsewhere. Notes are short, a little funny, and in the language of the page. Strokes draw when they scroll into view.
 
 **The One Serif Word Rule.** At most one accent word per headline, always through `withAccent`.
 
@@ -123,7 +123,6 @@ Buttons are pills (`rounded-full`), cards, panels, images and code blocks are 16
 - **Button primary:** ember pill, ink text, 300 ms transition, scales to 1.02 on hover and 0.98 on press, wrapped in `MagneticButton` on the hero and closing call to action.
 - **Section heading:** mono index, hairline, display headline, optional lead.
 - **Chat (`EnzoIAChat`):** floating assistant on the home page.
-- **Article prose (`prose-article`):** bone-on-ink reading style with ember links.
 
 ## Premium surfaces
 

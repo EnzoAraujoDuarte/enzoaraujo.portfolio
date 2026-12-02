@@ -3,7 +3,6 @@ import { t } from '../locales/translations';
 const ROUTES = [
   { key: 'nav.home', href: '/' },
   { key: 'nav.about', href: '/about' },
-  { key: 'nav.blog', href: '/blog' },
   { key: 'nav.contact', href: '/contact' },
 ];
 

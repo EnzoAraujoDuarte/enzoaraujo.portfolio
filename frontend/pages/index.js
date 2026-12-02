@@ -11,8 +11,6 @@ import MagneticButton from '../components/ui/MagneticButton';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
-import { getArticleSummaries } from '../lib/articles';
-import { formatArticleDate } from '../utils/dateUtils';
 import * as M from '../lib/motion';
 import { gsap, useGSAP, SplitText } from '../lib/gsap';
 import { withAccent, stripAccent } from '../lib/accent';
@@ -248,66 +246,6 @@ function NowSection({ language }) {
   );
 }
 
-function LatestWriting({ article, language, isEnglish }) {
-  return (
-    <section className="container section-tail">
-      <div data-reveal>
-        <div className="flex items-center gap-4 mb-10">
-          <p className="text-xs font-semibold uppercase tracking-label text-bone/55 whitespace-nowrap">
-            {t('home.writing.eyebrow', language)}
-          </p>
-          <div className="flex-1 h-px bg-bone/10" />
-        </div>
-
-        <Link
-          href={`/blog/${article.slug}`}
-          className="group grid grid-cols-1 laptop:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-4 laptop:gap-10"
-        >
-          <div className="flex laptop:flex-col items-baseline laptop:items-start gap-3 laptop:gap-2">
-            <time
-              dateTime={article.date}
-              className="text-xs font-semibold uppercase tracking-label text-ember tabular-nums"
-            >
-              {formatArticleDate(article.date, isEnglish)}
-            </time>
-            <span className="text-xs text-ash">
-              {article.readingMinutes} {t('blog.readingTime', language)}
-            </span>
-            <HandNote arrow="right" rotate={-5} delay={0.8} className="hidden laptop:block laptop:mt-4">
-              {t('craft.latest', language)}
-            </HandNote>
-          </div>
-
-          <div>
-            <h2 className="font-display text-2xl tablet:text-3xl laptop:text-4xl font-semibold text-bone leading-[1.1] tracking-display group-hover:text-ember transition-colors duration-300 text-balance">
-              {article.title}
-            </h2>
-
-            <p className="mt-4 max-w-2xl text-sm tablet:text-base text-bone/55 leading-relaxed text-pretty">
-              {article.description}
-            </p>
-
-            <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-ember">
-              {isEnglish ? 'Read' : 'Ler'}
-              <FiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </span>
-          </div>
-        </Link>
-
-        <div className="mt-10 pt-8 border-t border-bone/[0.07]">
-          <Link
-            href="/blog"
-            className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-bone/55 hover:text-ember transition-colors duration-200"
-          >
-            {t('home.writing.all', language)}
-            <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ClosingCallToAction({ language }) {
   return (
     <section className="container section-tail">
@@ -344,7 +282,7 @@ function ClosingCallToAction({ language }) {
   );
 }
 
-export default function Home({ latestArticle }) {
+export default function Home() {
   const rootRef = useRef(null);
   const { language } = useLanguage();
   const isEnglish = language === 'en-US';
@@ -424,18 +362,10 @@ export default function Home({ latestArticle }) {
           eyebrow={t('home.statement.eyebrow', language)}
           text={t('home.statement', language)}
         />
-        {latestArticle && (
-          <LatestWriting article={latestArticle} language={language} isEnglish={isEnglish} />
-        )}
         <ClosingCallToAction language={language} />
       </div>
 
       <EnzoIAChat />
     </Layout>
   );
-}
-
-export function getStaticProps({ locale }) {
-  const [latestArticle = null] = getArticleSummaries(locale);
-  return { props: { latestArticle } };
 }

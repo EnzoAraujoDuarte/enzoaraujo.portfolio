@@ -1,4 +1,3 @@
-import { getArticleLocales, getArticleSummaries } from '../lib/articles';
 import { localeUrl } from '../lib/seo';
 
 /**
@@ -33,17 +32,7 @@ export function getServerSideProps({ res, locales, defaultLocale }) {
   const pages = [
     ...urlEntries('/', locales, defaultLocale, today, '1.0'),
     ...urlEntries('/about', locales, defaultLocale, today, '0.9'),
-    ...urlEntries('/blog', locales, defaultLocale, today, '0.8'),
     ...urlEntries('/contact', locales, defaultLocale, today, '0.6'),
-    ...getArticleSummaries(defaultLocale).flatMap((article) =>
-      urlEntries(
-        `/blog/${article.slug}`,
-        getArticleLocales(article.slug, locales),
-        defaultLocale,
-        article.date,
-        '0.7'
-      )
-    ),
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
