@@ -19,7 +19,7 @@ export function useLocalizedUrl(path) {
 
 /**
  * The picture that shows when a page is shared, in the language being served. They are drawn by
- * `npm run share-images` into public/share, one per page and one per article.
+ * `npm run share-images` into public/share, one per page.
  */
 export function useShareImage(name) {
   const { locale } = useRouter();

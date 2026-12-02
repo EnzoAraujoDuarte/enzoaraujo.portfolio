@@ -4,7 +4,7 @@ import { EASE, prefersReducedMotion } from '../../lib/motion';
 
 const INTERACTIVE = 'a, button, [data-cursor="target"]';
 // Where people read or type the system cursor is the better tool: the custom one steps aside.
-const NATIVE_ZONE = 'input, textarea, select, [contenteditable], .prose-article, [role="dialog"]';
+const NATIVE_ZONE = 'input, textarea, select, [contenteditable], [role="dialog"]';
 
 /**
  * Bone dot that trails the pointer, opening into an ember ring over anything

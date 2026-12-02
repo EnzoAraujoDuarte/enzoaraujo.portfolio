@@ -2,7 +2,7 @@
 
 ## What this is
 
-My personal portfolio ([enzoaraujo.site](https://enzoaraujo.site)): a bilingual site with a blog, plus EnzoIA, a chat that answers questions about my career. A monorepo with the site in `frontend/` and the chat service in `backend/`. [README.md](README.md) has the layout, the environment variables, and the deploy.
+My personal portfolio ([enzoaraujo.site](https://enzoaraujo.site)): a bilingual site, plus EnzoIA, a chat that answers questions about my career. A monorepo with the site in `frontend/` and the chat service in `backend/`. [README.md](README.md) has the layout, the environment variables, and the deploy.
 
 ## Stack
 
@@ -19,7 +19,7 @@ My personal portfolio ([enzoaraujo.site](https://enzoaraujo.site)): a bilingual 
 
 ## Conventions
 
-- **Two languages, always.** Every visible string goes in `frontend/locales/translations.js` in both `pt-BR` and `en-US`, and every blog article needs both `<slug>.pt-BR.md` and `<slug>.en-US.md`. The locale comes from Next's i18n routing, never from client state.
+- **Two languages, always.** Every visible string goes in `frontend/locales/translations.js` in both `pt-BR` and `en-US`. The locale comes from Next's i18n routing, never from client state.
 - **Career facts live in more than one place.** EnzoIA answers only from `backend/src/profile.py`, while the site shows the same facts from `frontend/components/about/data.js` and the locales. Change one, check the others.
 - **The backend keeps state in memory on purpose.** One machine that sleeps between conversations, so a restart resets threads and rate-limit counters. Don't add a database for it without a reason that exists today.
 - **Never put secrets in the repo.** Keys go in `frontend/.env.local` and `backend/.env`, which git ignores.

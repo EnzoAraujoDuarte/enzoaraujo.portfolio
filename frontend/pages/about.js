@@ -249,12 +249,6 @@ function ClosingCallToAction({ language, isEnglish }) {
             <FiArrowUpRight className="w-4 h-4" />
           </Link>
 
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta-ghost text-bone/80 hover:text-ember"
-          >
-            {isEnglish ? 'Read the blog' : 'Ler o blog'}
-          </Link>
         </div>
       </div>
     </section>

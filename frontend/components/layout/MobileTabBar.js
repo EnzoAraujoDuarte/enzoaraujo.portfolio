@@ -3,12 +3,11 @@ import { useRouter } from 'next/router';
 
 import { useLanguage } from '../../hooks/useLanguage';
 import { getNavItems, isActiveRoute } from '../../lib/navigation';
-import { FiBookOpen, FiHome, FiMail, FiUser } from 'react-icons/fi';
+import { FiHome, FiMail, FiUser } from 'react-icons/fi';
 
 const ICONS = {
   '/': FiHome,
   '/about': FiUser,
-  '/blog': FiBookOpen,
   '/contact': FiMail,
 };
 
@@ -32,14 +31,14 @@ export default function MobileTabBar() {
       {activeIndex >= 0 && (
         <span
           aria-hidden="true"
-          className="absolute left-0 top-0 h-0.5 w-1/4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+          className="absolute left-0 top-0 h-0.5 w-1/3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
           style={{ transform: `translateX(${activeIndex * 100}%)` }}
         >
           <span className="mx-auto block h-full w-8 rounded-full bg-ember" />
         </span>
       )}
 
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-3">
         {items.map((item) => {
           const active = isActiveRoute(pathname, item.href);
           const Icon = ICONS[item.href];

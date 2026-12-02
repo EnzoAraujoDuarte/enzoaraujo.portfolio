@@ -12,7 +12,7 @@ Everyone who lands on the site, from recruiters and engineering leads to people 
 
 ## Product Purpose
 
-The personal portfolio of Enzo Araujo Duarte, a bilingual site with a blog and EnzoIA, a chat that answers about his career in the first person. It exists to be impressive on its own and to send attention to his LinkedIn, so people send proposals or ask for services. Success is the visitor wondering "who made this?" and then reaching out; the contact form, email and LinkedIn are the actions that count.
+The personal portfolio of Enzo Araujo Duarte, a bilingual site with EnzoIA, a chat that answers about his career in the first person. It exists to be impressive on its own and to send attention to his LinkedIn, so people send proposals or ask for services. Success is the visitor wondering "who made this?" and then reaching out; the contact form, email and LinkedIn are the actions that count.
 
 ## Positioning
 
@@ -28,7 +28,7 @@ A specialist and problem-solving developer with experience across several areas 
 
 ## Capabilities and Constraints
 
-- Pages: home, about, blog (index and article), contact, 404, and the EnzoIA chat on the home page.
+- Pages: home, about, contact, 404, and the EnzoIA chat on the home page.
 - There are no automated tests; `npm run lint` and `npm run build` must pass.
 - No share images (og:image) exist yet.
 - Undecided: whether the cursor, curtain and magnetic buttons stay; the baseline critique decides.
@@ -36,13 +36,13 @@ A specialist and problem-solving developer with experience across several areas 
 ## Brand Commitments
 
 - Name and tone: first person, direct, bilingual, with humour that never undermines the competence.
-- The site stays simple: few pages, one clear path to contact. The mascot was removed on 2026-12-02 to keep it that way.
+- The site stays simple: few pages, one clear path to contact. The mascot and the blog were removed on 2026-12-02 to keep it that way.
 - The signature typographic move is one italic serif accent word inside a display headline (`*word*` through `withAccent`).
 - Existing palette: ink, graphite, bone, ash and one ember accent.
 
 ## Evidence on Hand
 
-- Real career data, projects and two CV PDFs (`frontend/public/Images`, pt-BR and en-US), blog articles in both languages, and the EnzoIA chat.
+- Real career data, projects and two CV PDFs (`frontend/public/Images`, pt-BR and en-US), and the EnzoIA chat.
 - Absent, never to be invented: client testimonials, metrics, awards and client logos beyond what `about/data.js` already states.
 
 ## Product Principles
@@ -51,7 +51,7 @@ A specialist and problem-solving developer with experience across several areas 
 2. The competence is Enzo's. Humour (the handwritten notes) sits next to serious work, never in place of it.
 3. Every page has its own job and its own look; no generic portfolio pattern anywhere.
 4. Motion is fluid and meaningful, interruptible, and quiet when the visitor asks for less.
-5. Both languages are first-class; a string or article missing in one is a bug.
+5. Both languages are first-class; a string missing in one is a bug.
 
 ## Accessibility & Inclusion
 

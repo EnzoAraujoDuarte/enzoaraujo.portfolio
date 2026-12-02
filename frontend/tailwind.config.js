@@ -32,13 +32,6 @@ module.exports = {
         signal: {
           ok: '#7BC8A4',
         },
-
-        // `dark-lighter` is still the surface behind inline code in articles.
-        dark: {
-          DEFAULT: '#0B0B0C',
-          secondary: '#16161A',
-          lighter: '#22222A',
-        },
       },
       fontFamily: {
         sans: ['var(--font-body)', 'system-ui', 'sans-serif'],

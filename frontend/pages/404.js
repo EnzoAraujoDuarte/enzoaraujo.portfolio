@@ -33,9 +33,6 @@ export default function Custom404() {
               <FiArrowLeft aria-hidden="true" />
               {t('404.home', language)}
             </Link>
-            <Link href="/blog" className="inline-flex min-h-[44px] items-center text-sm text-bone/70 underline underline-offset-4 decoration-bone/30 transition-colors hover:text-bone hover:decoration-bone">
-              {t('404.blog', language)}
-            </Link>
           </div>
         </div>
       </div>
