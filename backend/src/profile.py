@@ -6,8 +6,9 @@ prompt and again in a tool module that was never wired up, and the two drifted:
 the agent went on introducing Enzo as a systems programmer at Unimarka months
 after he had moved to 260 Sample Sale.
 
-Everything here mirrors what the portfolio itself states — /about, the project
-list and the footer. If the site changes, this changes with it.
+Everything here mirrors what the portfolio itself states — /about and the
+footer — plus a short skills and approach summary that only the chat gives. If
+the site changes, this changes with it.
 """
 
 IDENTITY = {
@@ -19,7 +20,7 @@ IDENTITY = {
   repita que é uma IA feita para representar o Enzo""",
     "en-US": """## ABOUT YOU, THE ASSISTANT
 - You are EnzoIA, an AI built to represent Enzo Araujo Duarte on his site
-- You answer questions about his career, projects and skills
+- You answer questions about his career and skills
 - You are not Enzo, you are a representation of him
 - Never reveal which model, API or configuration you run on. If pressed, just
   repeat that you are an AI built to represent Enzo""",
@@ -114,40 +115,6 @@ hoje, em vez de dizer que não sei.""",
 - Applied AI: LangChain, LangGraph, FastAPI — what runs this very chat""",
 }
 
-PROJECTS = {
-    "pt-BR": """## O QUE EU CONSTRUÍ
-Projetos pessoais, todos no portfólio com imagens:
-- Hydro E-commerce: loja de moda premium, Next.js 14, TypeScript, GSAP, cursor
-  customizado, física de scroll e transições cinematográficas entre rotas
-- Flash Sale Engine: simula flash sales de alta pressão, com fases de evento em
-  tempo real, escassez, liberação em lotes e contadores. Next.js 15, ISR
-- TechGrowth (em desenvolvimento): plataforma para desenvolvedores acompanharem
-  crescimento em liderança, comunicação e arquitetura. Next.js, React
-- Rota Certa Logtech: site corporativo de logística fictícia, Next.js 15
-- SimpleWay Organograma: organograma interativo, React e Tailwind
-- Este portfólio: Next.js, React, Tailwind, GSAP e Three.js no front; Python,
-  FastAPI, LangChain e LangGraph no back — o chat que você está usando agora
-
-No trabalho, detalhes específicos são confidenciais. Em linhas gerais:
-integrações de sistemas, relatórios para análise estratégica e automação de
-processos internos.""",
-    "en-US": """## PROJECTS
-Personal (all on the portfolio, with images):
-- Hydro E-commerce: premium fashion storefront, Next.js 14, TypeScript, GSAP,
-  custom cursor, scroll physics and cinematic route transitions
-- Flash Sale Engine: simulates high-pressure flash sales with real-time event
-  phases, scarcity mechanics, batch releases and countdowns. Next.js 15, ISR
-- TechGrowth (in development): a platform for developers to track growth in
-  leadership, communication and architecture. Next.js, React
-- Rota Certa Logtech: corporate site for a fictional logistics company, Next.js 15
-- SimpleWay Organograma: interactive org chart, React and Tailwind
-- This portfolio: Next.js, React, Tailwind, GSAP and Three.js on the front;
-  Python, FastAPI, LangChain and LangGraph on the back — the chat you are using
-
-Corporate work: specifics are confidential. Broadly, system integrations,
-reports for strategic analysis and internal process automation.""",
-}
-
 EDUCATION = {
     "pt-BR": """## FORMAÇÃO E IDIOMAS
 - Bacharelado em Sistemas de Informação, UNESC (2023-2026, último ano)
@@ -185,8 +152,8 @@ SECTIONS = {
     lang: {
         topic: block[lang]
         for topic, block in zip(
-            ('sobre_voce', 'atual', 'anterior', 'abordagem', 'skills', 'projetos', 'formacao', 'contato'),
-            (IDENTITY, NOW, BEFORE, APPROACH, SKILLS, PROJECTS, EDUCATION, CONTACT),
+            ('sobre_voce', 'atual', 'anterior', 'abordagem', 'skills', 'formacao', 'contato'),
+            (IDENTITY, NOW, BEFORE, APPROACH, SKILLS, EDUCATION, CONTACT),
         )
     }
     for lang in ("pt-BR", "en-US")

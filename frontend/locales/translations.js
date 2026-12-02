@@ -8,6 +8,9 @@ const translations = {
     // Home page
     'home.proof': 'Enzo Araujo Duarte · Desenvolvedor de software na 260 Sample Sale',
     'craft.about': 'oi, sou eu!',
+    'craft.career': 'minha trajetória, de baixo para cima',
+    'craft.studying': 'ainda estudando!',
+    'craft.started': 'por onde tudo começou',
     'craft.contact': 'pode escrever, sem cerimônia',
     'chat.launcher': 'pergunte à minha IA',
     'chat.title': 'EnzoIA',
@@ -26,8 +29,6 @@ const translations = {
     'craft.cta': 'bora conversar?',
     'craft.footer': 'valeu pela visita!',
     'craft.notfound': 'ops!',
-    'craft.projects': 'minha bancada',
-    'craft.skills': 'o que uso no dia a dia',
     'home.title': 'Resolvo problemas. A stack vem *depois*.',
     'home.subtitle': 'Desenvolvedor de software focado em *e-commerce* e sistemas web. Uso a tecnologia como ferramenta para resolver problemas reais de negócio — não o contrário.',
     'home.cta.linkedin': 'LinkedIn',
@@ -55,18 +56,10 @@ const translations = {
 
     // About page
     'about.headline': 'Resolvo problemas. A stack vem depois.',
-    'about.lead': 'Sou Software Developer na 260 Sample Sale, onde construo e mantenho soluções para lojas Shopify e sistemas internos — com foco em performance, experiência do usuário e regras de negócio que precisam funcionar em escala.',
     'about.currentRole': 'Software Developer · 260 Sample Sale',
 
-    'about.approach.title': 'Como eu trabalho',
-    'about.approach.quote': 'Não persigo tecnologia por tecnologia. Cada ferramenta existe para resolver um problema real de negócio, entregar valor rápido e sustentar soluções confiáveis em ambientes complexos.',
-    'about.approach.content': 'Minha experiência passa por sistemas corporativos e desenvolvimento web moderno. Não por colecionar stacks, mas porque cada problema exigiu uma abordagem, uma arquitetura e um conjunto de ferramentas diferente.\n\nA base em SAP ERP e ABAP me deu leitura de processo de negócio, consistência de dados e confiabilidade em escala. O trabalho com e-commerce e web me deu o outro lado: interface, performance percebida e o detalhe que o usuário sente.\n\nAo longo da carreira, entrei em desafios que exigiram adaptação rápida e senso de dono. O que define meu trabalho não é a stack, e sim entender o problema a fundo, escolher a ferramenta certa e entregar algo prático, escalável e alinhado ao negócio.',
 
     'about.career.title': 'Trajetória',
-    'about.projects.title': 'Coisas que eu construí',
-    'about.projects.lead': 'Projetos pessoais e experimentos onde testo ideias sem cliente, sem prazo e sem desculpa.',
-    'about.skills.title': 'O que eu uso',
-    'about.skills.lead': 'As ferramentas do meu dia a dia, agrupadas pelo tipo de problema que resolvem.',
     'about.education.title': 'Formação',
     'about.cta.title': 'Quer ver isso na prática?',
 
@@ -118,6 +111,9 @@ const translations = {
     // Home page
     'home.proof': 'Enzo Araujo Duarte · Software developer at 260 Sample Sale',
     'craft.about': "hi, it's me!",
+    'craft.career': 'my path, from the bottom up',
+    'craft.studying': 'still studying!',
+    'craft.started': 'where it all started',
     'craft.contact': 'write me, no fuss',
     'chat.launcher': 'ask my AI',
     'chat.title': 'EnzoIA',
@@ -136,8 +132,6 @@ const translations = {
     'craft.cta': "let's talk?",
     'craft.footer': 'thanks for stopping by!',
     'craft.notfound': 'oops!',
-    'craft.projects': 'my workbench',
-    'craft.skills': 'what I use every day',
     'home.title': 'I solve problems. The stack comes *second*.',
     'home.subtitle': 'Software developer focused on *e-commerce* and web systems. I use technology as a tool to solve real business problems — not the other way around.',
     'home.cta.linkedin': 'LinkedIn',
@@ -165,18 +159,10 @@ const translations = {
 
     // About page
     'about.headline': 'I solve problems. The stack comes second.',
-    'about.lead': "I'm a Software Developer at 260 Sample Sale, building and maintaining solutions for Shopify storefronts and internal systems — focused on performance, user experience and business logic that has to hold up at scale.",
     'about.currentRole': 'Software Developer · 260 Sample Sale',
 
-    'about.approach.title': 'How I work',
-    'about.approach.quote': "I don't chase technology for its own sake. Each tool exists to solve a real business problem, deliver value fast and sustain reliable solutions in complex environments.",
-    'about.approach.content': 'My experience spans enterprise systems and modern web development. Not because I collected stacks, but because each problem demanded a different approach, architecture and set of tools.\n\nThe SAP ERP and ABAP foundation gave me a reading of business process, data consistency and reliability at scale. E-commerce and web work gave me the other side: interface, perceived performance and the detail a user actually feels.\n\nThroughout my career I have stepped into challenges that required quick adaptation and ownership. What defines my work is not the stack, but understanding the problem deeply, choosing the right tool and delivering something practical, scalable and aligned with the business.',
 
     'about.career.title': 'Career',
-    'about.projects.title': 'Things I have built',
-    'about.projects.lead': 'Side projects and experiments where I test ideas with no client, no deadline and no excuses.',
-    'about.skills.title': 'What I work with',
-    'about.skills.lead': 'The tools I use day to day, grouped by the kind of problem they solve.',
     'about.education.title': 'Education',
     'about.cta.title': 'Want to see it in practice?',
 

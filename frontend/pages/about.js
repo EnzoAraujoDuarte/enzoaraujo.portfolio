@@ -4,26 +4,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import Layout from '../components/layout/Layout';
-import { useReveal } from '../hooks/useReveal';
-import { usePointerMask } from '../hooks/usePointerMask';
 import PageBackdrop from '../components/layout/PageBackdrop';
 import SectionHeading from '../components/about/SectionHeading';
-import { HandNote } from '../components/ui/HandNote';
 import CareerTimeline from '../components/about/CareerTimeline';
-import SkillDomainCard from '../components/about/SkillDomainCard';
-import ProjectCard from '../components/about/ProjectCard';
+import { HandNote } from '../components/ui/HandNote';
+import { useReveal } from '../hooks/useReveal';
 import { useLanguage } from '../hooks/useLanguage';
 import { useLocaleMeta, useShareImage } from '../lib/seo';
 import { t } from '../locales/translations';
-import { getCareer, getSkillDomains, getEducation, getLanguages } from '../components/about/data';
-import { getProjects } from '../components/about/projects';
+import { getCareer, getEducation } from '../components/about/data';
 import { FiArrowUpRight, FiCheck } from 'react-icons/fi';
 
 function AboutHero({ language, isEnglish }) {
-  const plateRef = useRef(null);
-
-  usePointerMask(plateRef);
-
   return (
     <section
       data-reveal-group
@@ -32,10 +24,6 @@ function AboutHero({ language, isEnglish }) {
         <h1 data-reveal className="font-display text-4xl tablet:text-5xl laptop:text-6xl desktop:text-7xl font-semibold text-bone leading-[0.98] tracking-display text-balance">
           {t('about.headline', language)}
         </h1>
-
-        <p data-reveal className="mt-7 max-w-xl text-base tablet:text-lg text-bone/55 leading-relaxed text-pretty">
-          {t('about.lead', language)}
-        </p>
 
         <p data-reveal className="mt-8 text-sm text-bone/80">
           <span className="font-medium text-bone">{t('about.currentRole', language)}</span>
@@ -54,19 +42,14 @@ function AboutHero({ language, isEnglish }) {
         </div>
       </div>
 
-      {/* Editorial plate, not an avatar. No rounded cutout floating on the
-          page: a 4:5 frame that bleeds into the ink through a gradient mask,
-          with an ember rule sitting on the headline's baseline. The one
-          interaction is a light the cursor carries across it — the page is
-          ink, the person is underneath. */}
-      <figure
-        data-reveal
-        ref={plateRef}
-        className="group relative mx-auto w-full max-w-[19rem] flex-shrink-0 tablet:mx-0 tablet:max-w-[17rem] laptop:max-w-[21rem]"
-      >
-        <HandNote arrow={null} rotate={-7} className="absolute left-3 top-3 z-10 hidden tablet:block">
-          {t('craft.about', language)}
-        </HandNote>
+      <figure data-reveal className="mx-auto w-full max-w-[19rem] flex-shrink-0 tablet:mx-0 tablet:max-w-[17rem] laptop:max-w-[21rem]">
+        {/* The note is part of the flow, so it sits above the photo on a phone too. */}
+        <div className="mb-8 pl-2">
+          <HandNote arrow="down" rotate={-6} delay={0.6}>
+            {t('craft.about', language)}
+          </HandNote>
+        </div>
+
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image
             src="/Images/enzo-profile.webp"
@@ -77,42 +60,6 @@ function AboutHero({ language, isEnglish }) {
             priority
             quality={88}
           />
-
-          {/* The same frame in black and white, revealed only where the cursor
-              is. Nothing regenerates per frame: the mask gradient is fixed and
-              only its position moves. */}
-          <div
-            data-pointer-mask
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-out"
-            style={{
-              maskImage: 'radial-gradient(circle closest-side, #000 42%, transparent 100%)',
-              WebkitMaskImage: 'radial-gradient(circle closest-side, #000 42%, transparent 100%)',
-              maskSize: '20rem 20rem',
-              WebkitMaskSize: '20rem 20rem',
-              maskRepeat: 'no-repeat',
-              WebkitMaskRepeat: 'no-repeat',
-              maskPosition: 'calc(var(--x) * 1px - 10rem) calc(var(--y) * 1px - 10rem)',
-              WebkitMaskPosition: 'calc(var(--x) * 1px - 10rem) calc(var(--y) * 1px - 10rem)',
-            }}
-          >
-            <Image
-              src="/Images/enzo-profile.webp"
-              alt=""
-              fill
-              sizes="(max-width: 768px) 304px, (max-width: 1024px) 272px, 336px"
-              className="object-cover object-[center_18%] grayscale contrast-[1.18] brightness-[0.95]"
-              quality={88}
-            />
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.16] mix-blend-overlay"
-            style={{ backgroundImage: 'url(/Images/art/grain-256.png)' }}
-          />
-
-          {/* Bleeds into the page instead of ending at an edge. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent"
@@ -130,109 +77,55 @@ function AboutHero({ language, isEnglish }) {
   );
 }
 
-function ApproachSection({ language, isEnglish }) {
-  const paragraphs = t('about.approach.content', language).split('\n\n');
-
-  return (
-    <section>
-      <SectionHeading
-        title={t('about.approach.title', language)}
-      />
-
-      <div className="grid grid-cols-1 laptop:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 laptop:gap-14">
-        <blockquote data-reveal
-          className="relative pl-6 border-l-2 border-ember">
-          <p className="font-display text-xl tablet:text-2xl laptop:text-3xl font-medium text-bone/90 leading-[1.35] tracking-title text-balance">
-            {t('about.approach.quote', language)}
-          </p>
-        </blockquote>
-
-        <div className="space-y-5">
-          {paragraphs.map((paragraph, index) => (
-            <p data-reveal
-              key={paragraph}
-              className="text-base text-bone/55 leading-relaxed text-pretty">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function EducationSection({ language, isEnglish }) {
   const education = useMemo(() => getEducation(isEnglish), [isEnglish]);
-  const languages = useMemo(() => getLanguages(isEnglish), [isEnglish]);
 
   return (
     <section>
-      <SectionHeading
-        title={t('about.education.title', language)}
-      />
+      <SectionHeading title={t('about.education.title', language)} />
 
-      <div className="grid grid-cols-1 laptop:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-12 laptop:gap-20">
-        <div>
-          {education.map((item, index) => (
-            <article data-reveal
-              key={item.institution}
-              className="flex items-start gap-5 py-7 border-t border-bone/10 last:border-b">
-              <div className="relative w-11 h-11 flex-shrink-0 mt-0.5 opacity-80">
-                <Image src={item.logo} alt={item.institution} fill className="object-contain" />
+      <div>
+        {education.map((item) => (
+          <article data-reveal
+            key={item.institution}
+            className="flex items-start gap-5 py-7 border-t border-bone/10 last:border-b">
+            <div className="relative w-11 h-11 flex-shrink-0 mt-0.5 opacity-80">
+              <Image src={item.logo} alt={item.institution} fill className="object-contain" />
+            </div>
+
+            <div className="min-w-0 flex-grow">
+              <div className="flex items-center gap-2.5 flex-wrap mb-2">
+                <p className="text-xs font-semibold uppercase tracking-label text-ember">
+                  {item.institution} — {item.period}
+                </p>
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-label ${
+                    item.isOngoing ? 'text-ember' : 'text-signal-ok'
+                  }`}
+                >
+                  {item.isOngoing ? null : <FiCheck size={9} />}
+                  {item.status}
+                </span>
               </div>
 
-              <div className="min-w-0 flex-grow">
-                <div className="flex items-center gap-2.5 flex-wrap mb-2">
-                  <p className="text-xs font-semibold uppercase tracking-label text-ember">
-                    {item.institution} — {item.period}
-                  </p>
-                  <span
-                    className={`inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-label ${
-                      item.isOngoing ? 'text-ember' : 'text-signal-ok'
-                    }`}
-                  >
-                    {item.isOngoing ? null : <FiCheck size={9} />}
-                    {item.status}
-                  </span>
-                </div>
+              <h3 className="font-display text-lg laptop:text-xl font-semibold text-bone leading-snug tracking-title">
+                {item.degree}
+              </h3>
 
-                <h3 className="font-display text-lg laptop:text-xl font-semibold text-bone leading-snug tracking-title">
-                  {item.degree}
-                </h3>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div data-reveal
-          className="laptop:self-start">
-          <p className="text-xs font-semibold uppercase tracking-label text-ash mb-2">
-            {isEnglish ? 'Languages' : 'Idiomas'}
-          </p>
-
-          <dl>
-            {languages.map((item) => (
-              <div
-                key={item.name}
-                className="flex items-baseline justify-between gap-4 py-5 border-t border-bone/10 last:border-b"
-              >
-                <dt className="font-display text-lg font-semibold text-bone">{item.name}</dt>
-                <dd className="text-xs font-semibold uppercase tracking-label text-ember">
-                  {item.level}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+              <span aria-hidden="true" className="hand mt-2 inline-block -rotate-2 text-ember">
+                {item.isOngoing ? t('craft.studying', language) : t('craft.started', language)}
+              </span>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
 }
 
-function ClosingCallToAction({ language, isEnglish }) {
+function ClosingCallToAction({ language }) {
   return (
-    <section data-reveal
-      className="pt-4">
+    <section data-reveal className="pt-4">
       <div className="h-px bg-bone/10 mb-10 tablet:mb-14" />
 
       <div className="flex flex-col tablet:flex-row tablet:items-end tablet:justify-between gap-8">
@@ -240,15 +133,17 @@ function ClosingCallToAction({ language, isEnglish }) {
           {t('about.cta.title', language)}
         </h2>
 
-        <div className="flex flex-wrap gap-3 flex-shrink-0">
+        <div className="flex flex-shrink-0 items-center gap-5">
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold cta text-ink"
           >
-            {isEnglish ? 'Get in touch' : 'Falar comigo'}
+            {t('home.cta.button', language)}
             <FiArrowUpRight className="w-4 h-4" />
           </Link>
-
+          <span aria-hidden="true" className="hand -rotate-3 text-ember">
+            {t('craft.cta', language)}
+          </span>
         </div>
       </div>
     </section>
@@ -262,9 +157,7 @@ export default function About() {
   const localeMeta = useLocaleMeta('/about');
   const shareImage = useShareImage('about');
 
-  const career =useMemo(() => getCareer(isEnglish), [isEnglish]);
-  const skillDomains = useMemo(() => getSkillDomains(isEnglish), [isEnglish]);
-  const projects = useMemo(() => getProjects(isEnglish), [isEnglish]);
+  const career = useMemo(() => getCareer(isEnglish), [isEnglish]);
 
   useReveal(rootRef, [isEnglish]);
 
@@ -300,53 +193,21 @@ export default function About() {
           <AboutHero language={language} isEnglish={isEnglish} />
 
           <div className="mt-20 tablet:mt-28 space-y-20 tablet:space-y-28">
-            <ApproachSection language={language} isEnglish={isEnglish} />
-
             <section>
-              <SectionHeading
-                title={t('about.career.title', language)}
-              />
-              <CareerTimeline career={career} isEnglish={isEnglish} />
-            </section>
-
-            <section>
-              <SectionHeading
-                title={t('about.projects.title', language)}
-                lead={t('about.projects.lead', language)}
-              />
-              <div className="relative grid grid-cols-1 tablet:grid-cols-2 laptop:grid-cols-3 gap-x-8 gap-y-14 laptop:gap-x-10">
-                <HandNote arrow={null} rotate={-4} delay={0.4} className="absolute -top-9 right-2 hidden laptop:block">
-                  {t('craft.projects', language)}
+              <SectionHeading title={t('about.career.title', language)} />
+              <div className="mb-8 pl-2">
+                <HandNote arrow="down" rotate={-3} delay={0.4}>
+                  {t('craft.career', language)}
                 </HandNote>
-                {projects.map((project, index) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    index={index}
-                    isEnglish={isEnglish}
-                  />
-                ))}
               </div>
-            </section>
-
-            <section>
-              <SectionHeading
-                title={t('about.skills.title', language)}
-                lead={t('about.skills.lead', language)}
-              />
-              <div className="relative grid grid-cols-1 tablet:grid-cols-2 gap-x-10 gap-y-10 laptop:gap-x-14">
-                <HandNote arrow={null} rotate={3} delay={0.4} className="absolute -top-9 right-2 hidden laptop:block">
-                  {t('craft.skills', language)}
-                </HandNote>
-                {skillDomains.map((domain, index) => (
-                  <SkillDomainCard key={domain.id} domain={domain} index={index} />
-                ))}
+              <div className="mt-8">
+                <CareerTimeline career={career} isEnglish={isEnglish} />
               </div>
             </section>
 
             <EducationSection language={language} isEnglish={isEnglish} />
 
-            <ClosingCallToAction language={language} isEnglish={isEnglish} />
+            <ClosingCallToAction language={language} />
           </div>
         </div>
       </div>
