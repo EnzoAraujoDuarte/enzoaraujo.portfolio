@@ -76,44 +76,6 @@ export function getCareer(isEnglish) {
   ];
 }
 
-export function getSkillDomains(isEnglish) {
-  return [
-    {
-      id: 'ecommerce',
-      name: isEnglish ? 'E-commerce & Shopify' : 'E-commerce e Shopify',
-      description: isEnglish
-        ? 'Storefront development and customization, theme architecture and platform configuration for high-traffic retail.'
-        : 'Desenvolvimento e customização de lojas, arquitetura de temas e configuração de plataforma para varejo de alto tráfego.',
-      tools: ['Liquid', 'Shopify Themes', 'Shopify APIs', 'GraphQL', 'Storefront'],
-    },
-    {
-      id: 'web',
-      name: isEnglish ? 'Web Development' : 'Desenvolvimento Web',
-      description: isEnglish
-        ? 'Responsive, accessible interfaces with an eye on performance and interaction detail.'
-        : 'Interfaces responsivas e acessíveis, com atenção a performance e ao detalhe da interação.',
-      tools: ['React', 'Next.js', 'JavaScript', 'Tailwind CSS', 'HTML/CSS', 'Framer Motion'],
-    },
-    {
-      id: 'backend',
-      name: isEnglish ? 'Backend & Data' : 'Backend e Dados',
-      description: isEnglish
-        ? 'Internal systems, business logic and the queries and automations that keep data consistent.'
-        : 'Sistemas internos, regras de negócio e as consultas e automações que mantêm os dados consistentes.',
-      tools: ['PHP', 'Laravel', 'SQL Server', 'Python', 'Pandas', 'Selenium'],
-    },
-    {
-      id: 'enterprise',
-      name: isEnglish ? 'Enterprise / SAP' : 'Sistemas Corporativos / SAP',
-      note: isEnglish ? 'Previous experience' : 'Experiência anterior',
-      description: isEnglish
-        ? 'Three years building custom ABAP solutions and SAP-to-e-commerce integrations. Not my day-to-day anymore, but it is where I learned business process, data consistency and reliability at scale.'
-        : 'Três anos construindo soluções ABAP customizadas e integrações entre SAP e e-commerce. Não é mais o meu dia a dia, mas foi onde aprendi processo de negócio, consistência de dados e confiabilidade em escala.',
-      tools: ['ABAP', 'ABAP OO', 'CDS Views', 'OData', 'SAP ERP', 'ALV'],
-    },
-  ];
-}
-
 export function getEducation(isEnglish) {
   return [
     {
@@ -134,12 +96,5 @@ export function getEducation(isEnglish) {
       status: isEnglish ? 'Completed' : 'Concluído',
       isOngoing: false,
     },
-  ];
-}
-
-export function getLanguages(isEnglish) {
-  return [
-    { name: isEnglish ? 'Portuguese' : 'Português', level: isEnglish ? 'Native' : 'Nativo' },
-    { name: isEnglish ? 'English' : 'Inglês', level: isEnglish ? 'Intermediate' : 'Intermediário' },
   ];
 }

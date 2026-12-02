@@ -14,13 +14,13 @@ const getSuggestedQuestions = (language) => {
   return isEnglish ? [
     "What are your main technical skills?",
     "Tell me about your professional experience",
-    "What projects have you developed?",
+    "What are you working on right now?",
     "How did you start programming?",
     "What are your career goals?"
   ] : [
     "Quais são suas principais habilidades técnicas?",
     "Conte-me sobre sua experiência profissional",
-    "Quais projetos você já desenvolveu?",
+    "No que você está trabalhando agora?",
     "Como você começou na programação?",
     "Quais são seus objetivos de carreira?"
   ];
