@@ -1,29 +1,12 @@
-import { useRef } from 'react';
-import { gsap, useGSAP } from '../../lib/gsap';
-import { prefersReducedMotion } from '../../lib/motion';
-
-/** Drifts slower than the page, so the backdrop reads as a layer behind it. */
+/**
+ * A faint plate behind the page. Static on purpose: scrubbing a transform on a full-screen fixed layer under
+ * the fixed header and tab bar made them flicker and vanish on phones, for no gain a reader would notice.
+ */
 export default function PageBackdrop() {
-  const ref = useRef(null);
-
-  useGSAP(
-    () => {
-      if (prefersReducedMotion()) return;
-      gsap.to(ref.current, {
-        yPercent: 12,
-        scale: 1.1,
-        ease: 'none',
-        scrollTrigger: { start: 0, end: 'max', scrub: true },
-      });
-    },
-    { scope: ref }
-  );
-
   return (
     <div
-      ref={ref}
       aria-hidden="true"
-      className="fixed inset-0 z-0 opacity-[0.13] bg-cover bg-center bg-no-repeat will-change-transform"
+      className="pointer-events-none fixed inset-0 z-0 opacity-[0.13] bg-cover bg-center bg-no-repeat"
       style={{ backgroundImage: 'url(/Images/art/hero-poster.webp)' }}
     />
   );

@@ -49,11 +49,11 @@ export default function CareerTimeline({ career, isEnglish }) {
           className="grid grid-cols-1 laptop:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] gap-6 laptop:gap-12">
           {/* Company column — sticky on desktop so it anchors the roles beside it */}
           <div className="laptop:sticky laptop:top-28 laptop:self-start">
-            {company.isCurrent && (
-              <span className="hand mb-2 inline-block -rotate-3 text-ember">
-                {isEnglish ? 'right now' : 'agora'}
-              </span>
-            )}
+            <span aria-hidden="true" className="hand mb-2 inline-block -rotate-3 text-ember">
+              {company.isCurrent
+                ? isEnglish ? 'right now' : 'agora'
+                : isEnglish ? 'where it all began' : 'onde tudo começou'}
+            </span>
 
             <h3 className="font-display text-xl tablet:text-2xl font-semibold text-bone leading-tight tracking-title">
               {company.company}

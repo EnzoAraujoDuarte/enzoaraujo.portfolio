@@ -14,14 +14,15 @@ import { prefersReducedMotion } from '../lib/motion';
 export function useSmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
+    // Phones and tablets keep their own scrolling: a script-driven scroll on top of it is what makes fixed
+    // bars jump and the page stutter there.
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
 
     const lenis = new Lenis({
       duration: 1.05,
       // Long tail that settles rather than stops — matches the motion personality.
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      // Touch keeps native momentum; hijacking it feels broken on mobile.
-      smoothTouch: false,
     });
 
     window.lenis = lenis;

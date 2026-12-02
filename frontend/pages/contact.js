@@ -79,17 +79,17 @@ export default function Contact() {
         {/* Content */}
         <div className="relative z-10 container page-top">
           {/* Header Section */}
-          <div data-reveal-group className="relative mb-12 tablet:mb-16">
+          <div data-reveal-group className="relative mb-5 tablet:mb-16">
             <HandNote arrow="down" rotate={3} delay={1.4} className="absolute left-[46%] top-full -mt-1 z-10 hidden laptop:block">
               {t('craft.contact', language)}
             </HandNote>
             <h1
               data-reveal
-              className="font-display text-4xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance"
+              className="font-display text-3xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance"
             >
               {t('contact.title', language)}
             </h1>
-            <p data-reveal className="mt-6 max-w-2xl text-base tablet:text-lg text-bone/55 text-pretty">
+            <p data-reveal className="mt-3 tablet:mt-6 max-w-2xl text-sm tablet:text-lg text-bone/55 text-pretty">
               {t('contact.subtitle', language)}
             </p>
           </div>
@@ -100,8 +100,8 @@ export default function Contact() {
               {/* Form Section - Takes 3 columns */}
               <div data-reveal
                 className="laptop:col-span-3">
-                <div className="surface p-6 tablet:p-8">
-                  <div className="mb-6">
+                <div className="surface p-4 tablet:p-8">
+                  <div className="mb-6 hidden tablet:block">
                     <h2 className="text-2xl font-bold text-bone mb-2">
                       {t('contact.form.title', language)}
                     </h2>

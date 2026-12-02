@@ -36,13 +36,13 @@ A specialist and problem-solving developer with experience across several areas 
 ## Brand Commitments
 
 - Name and tone: first person, direct, bilingual, with humour that never undermines the competence.
-- The site stays simple: few pages, one clear path to contact. The mascot and the blog were removed on 2026-12-02 to keep it that way.
+- The site stays simple: few pages, one clear path to contact. The mascot, the blog and the projects section were removed on 2026-12-02 to keep it that way; the about page holds only the photo, work experience and education.
 - The signature typographic move is one italic serif accent word inside a display headline (`*word*` through `withAccent`).
 - Existing palette: ink, graphite, bone, ash and one ember accent.
 
 ## Evidence on Hand
 
-- Real career data, projects and two CV PDFs (`frontend/public/Images`, pt-BR and en-US), and the EnzoIA chat.
+- Real career data, a profile photo and the EnzoIA chat.
 - Absent, never to be invented: client testimonials, metrics, awards and client logos beyond what `about/data.js` already states.
 
 ## Product Principles
