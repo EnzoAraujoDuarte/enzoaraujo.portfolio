@@ -26,7 +26,7 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label={language === 'en-US' ? 'Main' : 'Principal'}
-      className="tablet:hidden fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink/80 backdrop-blur-md pb-[env(safe-area-inset-bottom)]"
+      className="tablet:hidden fixed inset-x-0 bottom-0 z-40 border-t border-bone/10 bg-ink pb-[env(safe-area-inset-bottom)]"
     >
       {activeIndex >= 0 && (
         <span

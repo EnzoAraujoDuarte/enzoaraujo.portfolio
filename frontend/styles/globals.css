@@ -35,6 +35,9 @@
 
   body {
     @apply bg-ink text-bone;
+    /* A safety net: whatever ends up wider than the screen is cut, instead of widening the page and pushing the
+       fixed header and tab bar partly off a phone's screen. `clip` does not turn the body into a scroller. */
+    overflow-x: clip;
     /* Warm off-white on ink needs a touch less weight to read the same. */
     -webkit-font-smoothing: antialiased;
   }
