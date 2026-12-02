@@ -204,7 +204,7 @@ export default function EnzoIAChat() {
         onClick={handleButtonClick}
         aria-label={t('chat.launcher', language)}
         aria-expanded={isOpen}
-        className="cta group fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 left-4 tablet:left-auto tablet:right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full text-ink"
+        className="cta group fixed bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] tablet:bottom-6 right-4 tablet:right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full text-ink"
         whileTap={{ scale: 0.95 }}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
