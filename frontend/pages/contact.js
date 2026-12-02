@@ -7,7 +7,6 @@ import { t } from '../locales/translations';
 import Head from 'next/head';
 import ContactForm from '../components/contact/ContactForm';
 import PageBackdrop from '../components/layout/PageBackdrop';
-import { HandNote } from '../components/ui/HandNote';
 import { FiArrowUpRight, FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 
 export default function Contact() {
@@ -77,31 +76,31 @@ export default function Contact() {
         <PageBackdrop />
 
         {/* Content */}
-        <div className="relative z-10 container page-top">
+        <div className="relative z-10 container page-top laptop:!pt-28 laptop:!pb-10">
           {/* Header Section */}
-          <div data-reveal-group className="relative mb-5 tablet:mb-16">
-            <HandNote arrow="down" rotate={3} delay={1.4} className="absolute left-[46%] top-full -mt-1 z-10 hidden laptop:block">
-              {t('craft.contact', language)}
-            </HandNote>
+          <div data-reveal-group className="relative mb-5 tablet:mb-16 laptop:mb-10">
+            <p className="hand absolute right-0 top-0 hidden max-w-[16rem] -rotate-3 text-right text-bone laptop:block">
+              {isEnglish ? 'Available for freelance and technical consulting' : 'Disponível para freelance e consultoria técnica'}
+            </p>
             <h1
               data-reveal
-              className="font-display text-3xl tablet:text-5xl laptop:text-6xl font-semibold text-bone tracking-display leading-[0.98] text-balance laptop:text-center"
+              className="font-display text-3xl tablet:text-5xl laptop:text-5xl font-semibold text-bone tracking-display leading-[0.98] text-balance laptop:text-center"
             >
               {t('contact.title', language)}
             </h1>
-            <p data-reveal className="mt-3 tablet:mt-6 max-w-2xl laptop:mx-auto laptop:text-center text-sm tablet:text-lg text-bone/55 text-pretty">
+            <p data-reveal className="mt-3 tablet:mt-6 laptop:mt-4 max-w-2xl laptop:mx-auto laptop:text-center text-sm tablet:text-lg text-bone/55 text-pretty">
               {t('contact.subtitle', language)}
             </p>
           </div>
 
           {/* Main Content Grid */}
           <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 laptop:grid-cols-5 gap-8 laptop:gap-12">
+            <div className="grid grid-cols-1 laptop:grid-cols-5 gap-8 laptop:gap-8">
               {/* Form Section - Takes 3 columns */}
               <div data-reveal
                 className="laptop:col-span-3">
-                <div className="surface p-4 tablet:p-8">
-                  <div className="mb-6 hidden tablet:block">
+                <div className="surface p-4 tablet:p-8 laptop:p-6">
+                  <div className="mb-6 hidden tablet:block laptop:hidden">
                     <h2 className="text-2xl font-bold text-bone mb-2">
                       {t('contact.form.title', language)}
                     </h2>
@@ -117,18 +116,18 @@ export default function Contact() {
               <div data-reveal
                 className="laptop:col-span-2 space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold text-bone mb-6">
+                  <h2 className="text-2xl font-bold text-bone mb-6 laptop:mb-4 laptop:text-xl">
                     {isEnglish ? 'Connect with me' : 'Conecte-se comigo'}
                   </h2>
 
-                  <div className="space-y-4">
+                  <div className="space-y-4 laptop:space-y-3">
                     {contactLinks.map((item, index) => (
                       <a
                         key={item.title}
                         href={item.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`surface surface-interactive group flex items-center gap-4 p-4 [--surface-radius:1.1rem] ${item.bgColor}`}>
+                        className={`surface surface-interactive group flex items-center gap-4 p-4 laptop:p-3 [--surface-radius:1.1rem] ${item.bgColor}`}>
                         <div className={`flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-graphite text-bone/55 text-2xl transition-colors duration-300 ${item.color}`}>
                           {item.icon}
                         </div>
@@ -146,23 +145,10 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* Additional Info Card */}
-                <div data-reveal
-                  className="surface p-6">
-                  <h3 className="mb-3 font-display font-semibold text-bone">
-                    {isEnglish ? 'Available for' : 'Disponível para'}
-                  </h3>
-                  <ul className="space-y-2 text-sm text-bone/55">
-                    <li className="flex items-center gap-2">
-                      <span aria-hidden="true" className="text-ember">/</span>
-                      {isEnglish ? 'Freelance' : 'Freelance'} 
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <span aria-hidden="true" className="text-ember">/</span>
-                      {isEnglish ? 'Technical consulting' : 'Consultoria técnica'}
-                    </li>
-                  </ul>
-                </div>
+                {/* On a desktop this note sits in the top right corner instead. */}
+                <p className="hand -rotate-2 text-bone laptop:hidden">
+                  {isEnglish ? 'Available for freelance and technical consulting' : 'Disponível para freelance e consultoria técnica'}
+                </p>
               </div>
             </div>
           </div>

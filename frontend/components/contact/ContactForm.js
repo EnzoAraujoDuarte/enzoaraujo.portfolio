@@ -95,7 +95,7 @@ export default function ContactForm() {
   };
 
   const inputClasses = (fieldName) => `
-    field w-full pl-12 pr-4 py-2.5 tablet:py-3.5
+    field w-full pl-12 pr-4 py-2.5 tablet:py-3.5 laptop:py-2.5
     text-bone placeholder:text-ash
     focus:outline-none
     ${errors[fieldName]
@@ -149,10 +149,11 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 tablet:space-y-5">
-      {/* Name Field */}
+    <form onSubmit={handleSubmit} className="space-y-3 tablet:space-y-5 laptop:space-y-3">
+      {/* Name and email share a row on a desktop. */}
+      <div className="space-y-3 tablet:space-y-5 laptop:grid laptop:grid-cols-2 laptop:gap-3 laptop:space-y-0">
       <div>
-        <label htmlFor="name" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="name" className="sr-only tablet:not-sr-only tablet:block laptop:sr-only text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.name', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -186,7 +187,7 @@ export default function ContactForm() {
 
       {/* Email Field */}
       <div>
-        <label htmlFor="email" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="email" className="sr-only tablet:not-sr-only tablet:block laptop:sr-only text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.email', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -218,9 +219,11 @@ export default function ContactForm() {
         </AnimatePresence>
       </div>
 
+      </div>
+
       {/* Subject Field */}
       <div>
-        <label htmlFor="subject" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="subject" className="sr-only tablet:not-sr-only tablet:block laptop:sr-only text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.subject', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -254,7 +257,7 @@ export default function ContactForm() {
 
       {/* FiMessageSquare Field */}
       <div>
-        <label htmlFor="message" className="sr-only tablet:not-sr-only tablet:block text-sm font-medium text-bone/70 mb-2">
+        <label htmlFor="message" className="sr-only tablet:not-sr-only tablet:block laptop:sr-only text-sm font-medium text-bone/70 mb-2">
           {t('contact.form.message', language)} <span className="text-ember">*</span>
         </label>
         <div className="relative">
@@ -274,7 +277,7 @@ export default function ContactForm() {
             onBlur={() => setFocusedField(null)}
             rows={3}
             className={`
-              field w-full pl-12 pr-4 py-2.5 tablet:py-3.5 tablet:min-h-[9rem]
+              field w-full pl-12 pr-4 py-2.5 tablet:py-3.5 laptop:py-2.5 tablet:min-h-[9rem] laptop:min-h-[5.5rem]
               text-bone placeholder:text-ash
               focus:outline-none resize-none
               ${errors.message
