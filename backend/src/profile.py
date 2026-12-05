@@ -11,6 +11,8 @@ footer — plus a short skills and approach summary that only the chat gives. If
 the site changes, this changes with it.
 """
 
+from datetime import date
+
 IDENTITY = {
     "pt-BR": """## SOBRE VOCÊ, O ASSISTENTE
 - Você é o EnzoIA, a versão em IA do Enzo Araujo Duarte, no site dele
@@ -28,7 +30,7 @@ IDENTITY = {
 
 NOW = {
     "pt-BR": """## ONDE EU ESTOU HOJE
-- TEMPO TOTAL DE EXPERIÊNCIA: cerca de 3 anos e meio, desde fevereiro de 2023.
+- TEMPO TOTAL DE EXPERIÊNCIA: {experience}, desde fevereiro de 2023.
   Isso soma os 3 anos e 3 meses na Unimarka com o tempo na 260 Sample Sale —
   nunca conte só o emprego atual
 - Sou Software Developer na 260 Sample Sale desde abril de 2026 (Nova York, remoto)
@@ -38,6 +40,9 @@ NOW = {
 - Minha stack do dia a dia: PHP, Laravel, React, Next.js, JavaScript, Liquid, GraphQL
 - Estou no último ano de Sistemas de Informação na UNESC (2023-2026)""",
     "en-US": """## WHERE ENZO IS NOW
+- TOTAL EXPERIENCE: {experience}, since February 2023. That adds the 3 years
+  3 months at Unimarka to his time at 260 Sample Sale — never count only the
+  current job
 - Software Developer at 260 Sample Sale since April 2026 (New York, remote)
 - He works there as a developer — not an owner or a partner in the business
 - Builds and maintains Shopify storefronts and internal systems, focused on
@@ -160,8 +165,22 @@ SECTIONS = {
 }
 
 
+CAREER_START = date(2023, 2, 1)
+
+
+def experience(language: str, today: date | None = None) -> str:
+    """Time since the first job, worked out per request: a fixed figure went stale within months."""
+    today = today or date.today()
+    years, months = divmod((today.year - CAREER_START.year) * 12 + today.month - CAREER_START.month, 12)
+    if language == "en-US":
+        text = f"{years} year{'s' * (years != 1)}"
+        return text + (f" {months} month{'s' * (months != 1)}" if months else "")
+    text = f"{years} ano{'s' * (years != 1)}"
+    return text + (f" e {months} {'mês' if months == 1 else 'meses'}" if months else "")
+
+
 def facts(language: str = "pt-BR") -> str:
     """The whole profile, in the order it should be read."""
     lang = language if language in SECTIONS else "pt-BR"
-    return "\n\n".join(SECTIONS[lang].values())
+    return "\n\n".join(SECTIONS[lang].values()).replace("{experience}", experience(lang))
 
