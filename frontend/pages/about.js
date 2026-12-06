@@ -43,7 +43,7 @@ function AboutHero({ language, isEnglish }) {
 
         <div className="relative aspect-[4/5] overflow-hidden">
           <Image
-            src="/Images/enzo-profile.webp"
+            src="/Images/enzo-portrait.webp"
             alt="Enzo Araujo Duarte"
             fill
             sizes="(max-width: 768px) 304px, (max-width: 1024px) 272px, 336px"
