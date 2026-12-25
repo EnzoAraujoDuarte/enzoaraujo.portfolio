@@ -4,6 +4,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
 import Layout from '../components/layout/Layout';
+import GameDoor from '../components/home/GameDoor';
 import ScrollRevealStatement from '../components/home/ScrollRevealStatement';
 import { HandNote } from '../components/ui/HandNote';
 import { useLanguage } from '../hooks/useLanguage';
@@ -354,6 +355,7 @@ export default function Home() {
           eyebrow={t('home.statement.eyebrow', language)}
           text={t('home.statement', language)}
         />
+        <GameDoor />
         <ClosingCallToAction language={language} />
       </div>
 
