@@ -48,6 +48,10 @@ const translations = {
     'home.statement.eyebrow': 'O que me guia',
     'home.statement': 'Entender o *problema* a fundo, escolher a ferramenta certa e entregar algo prático, escalável e alinhado ao negócio.',
 
+    'door.title': 'Minha carreira também virou *jogo*.',
+    'door.text': 'Sete fases, de estagiário a fundador: os cargos que já tive e os que ainda quero ter. Você derruba bugs, prazos e código legado, no computador ou no celular.',
+    'door.button': 'Abrir a porta',
+    'door.note': 'entra, a casa é sua',
 
     'home.cta.title': 'Tem um problema interessante?',
     'home.cta.text': 'Estou disponível para freelance e consultoria técnica. Me conta o que você precisa resolver.',
@@ -150,6 +154,10 @@ const translations = {
     'home.statement.eyebrow': 'What drives me',
     'home.statement': 'Understand the *problem* deeply, choose the right tool and deliver something practical, scalable and aligned with the business.',
 
+    'door.title': 'My career is also a *game*.',
+    'door.text': 'Seven levels, from intern to founder: the jobs I have had and the ones I still want. You knock out bugs, deadlines and legacy code, on a computer or a phone.',
+    'door.button': 'Open the door',
+    'door.note': 'come in, make yourself at home',
 
     'home.cta.title': 'Got an interesting problem?',
     'home.cta.text': 'I am available for freelance and technical consulting. Tell me what you need to solve.',

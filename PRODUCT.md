@@ -36,7 +36,7 @@ A specialist and problem-solving developer with experience across several areas 
 ## Brand Commitments
 
 - Name and tone: first person, direct, bilingual, with humour that never undermines the competence.
-- The site stays simple: few pages, one clear path to contact. The mascot, the blog and the projects section were removed on 2026-12-02 to keep it that way; the about page holds only the photo, work experience and education.
+- The site stays simple: few pages, one clear path to contact. The mascot, the blog and the projects section were removed on 2026-12-02 to keep it that way; the mascot is back in one place only, the door to Career Brawl on the home page; the about page holds only the photo, work experience and education.
 - The signature typographic move is one italic serif accent word inside a display headline (`*word*` through `withAccent`).
 - Existing palette: ink, graphite, bone, ash and one ember accent.
 
